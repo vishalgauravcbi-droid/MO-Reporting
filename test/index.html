@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>MO Reporting - Test page</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0B2E59;--navy2:#163F7A;--gold:#C8962E;--gold2:#E7C477;--ink:#18212F;--mute:#5E6878;--line:#DCE2EB;--ok:#1E7B45;--okbg:#E7F5EC;--err:#B42318;--errbg:#FDECEA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;color-scheme:light only;background:#FFFFFF}
+body{margin:0;background:#FFFFFF;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Arial,sans-serif}
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='460' viewBox='0 0 440 460' fill='none' stroke='%230B2E59' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E  %3Cg transform='translate%2810,10%29'%3E  %3Cpath d='M4 200h192M10 200v-8h180v8M16 192v-8h168v8'/%3E  %3Cpath d='M30 184v-50M44 184v-50M156 184v-50M170 184v-50M24 134h40M136 134h40'/%3E  %3Cpath d='M24 134c0-14 9-22 20-26 11 4 20 12 20 26M136 134c0-14 9-22 20-26 11 4 20 12 20 26M44 108v-6M156 108v-6'/%3E  %3Cpath d='M64 184v-62h72v62'/%3E  %3Cpath d='M86 184v-30a14 14 0 0 1 28 0v30M90 184v-28a10 10 0 0 1 20 0v28'/%3E  %3Cpath d='M64 122h72M68 122c2-26 8-50 18-70h28c10 20 16 44 18 70'/%3E  %3Cpath d='M76 122c2-24 7-46 14-62M124 122c-2-24-7-46-14-62M100 122V54'/%3E  %3Cpath d='M70 104h60M73 86h54M78 68h44'/%3E  %3Cpath d='M84 52h32'/%3E%3Cellipse cx='100' cy='46' rx='18' ry='6'/%3E  %3Cpath d='M92 40c0-6 4-10 8-10s8 4 8 10M100 30v-6'/%3E%3Ccircle cx='100' cy='21' r='3'/%3E  %3Cpath d='M100 18V2l20 6-20 6'/%3E %3C/g%3E  %3Cg transform='translate%28230,10%29'%3E  %3Cpath d='M4 200h192'/%3E  %3Cpath d='M64 200V92l36-26 36 26v108'/%3E  %3Cpath d='M80 72V60h40v12M84 60l16-38 16 38'/%3E  %3Cpath d='M100 22V4M93 11h14'/%3E  %3Ccircle cx='100' cy='106' r='15'/%3E%3Ccircle cx='100' cy='106' r='5'/%3E  %3Cpath d='M100 91v30M85 106h30M89 95l22 22M111 95l-22 22'/%3E  %3Cpath d='M84 200v-34c0-10 7-18 16-22 9 4 16 12 16 22v34M100 144v56'/%3E  %3Cpath d='M22 200v-76l21-22 21 22M136 124l21-22 21 22v76M22 124h42M136 124h42'/%3E  %3Cpath d='M43 102V88M38 94h10M157 102V88M152 94h10'/%3E  %3Cpath d='M36 166v-16a7 7 0 0 1 14 0v16M150 166v-16a7 7 0 0 1 14 0v16'/%3E  %3Cpath d='M74 140v-12a6 6 0 0 1 12 0v12M114 140v-12a6 6 0 0 1 12 0v12'/%3E %3C/g%3E  %3Cg transform='translate%2810,240%29'%3E  %3Cpath d='M4 210h192M14 210v-8h172v8'/%3E  %3Cpath d='M28 202v-80h144v80'/%3E  %3Cpath d='M28 122h144M24 122h152v-6H24z'/%3E  %3Cpath d='M44 202v-30a10 10 0 0 1 20 0v30M90 202v-36a10 10 0 0 1 20 0v36M136 202v-30a10 10 0 0 1 20 0v30'/%3E  %3Cpath d='M44 150v-10a6 6 0 0 1 12 0v10M68 150v-10a6 6 0 0 1 12 0v10M120 150v-10a6 6 0 0 1 12 0v10M144 150v-10a6 6 0 0 1 12 0v10'/%3E  %3Cpath d='M64 116c0-30 16-48 36-58 20 10 36 28 36 58'/%3E  %3Cpath d='M82 116c0-26 8-44 18-56M118 116c0-26-8-44-18-56M100 116V58'/%3E  %3Cpath d='M100 58v-10M94 48h12M100 48c-3-4-3-8 0-12 3 4 3 8 0 12M100 36v-6'/%3E  %3Cpath d='M28 116v-10h20v10M152 116v-10h20v10M28 106c0-10 4-16 10-18 6 2 10 8 10 18M152 106c0-10 4-16 10-18 6 2 10 8 10 18M38 88v-6M162 88v-6'/%3E  %3Cpath d='M190 210V40M190 42l-16 9 16 9M190 40v-4'/%3E %3C/g%3E  %3Cg transform='translate%28230,240%29'%3E  %3Cpath d='M4 210h192'/%3E  %3Cpath d='M44 210v-78h112v78M40 132h120'/%3E  %3Cpath d='M58 132c0-34 20-54 42-64 22 10 42 30 42 64'/%3E  %3Cpath d='M76 132c0-28 10-46 24-58M124 132c0-28-10-46-24-58'/%3E  %3Cpath d='M100 68v-12M95 56h10'/%3E  %3Cpath d='M104 36a10 10 0 1 0 0 14 8 8 0 1 1 0-14z'/%3E  %3Cpath d='M84 210v-36c0-12 7-20 16-24 9 4 16 12 16 24v36'/%3E  %3Cpath d='M54 180v-18c0-6 3-10 7-12 4 2 7 6 7 12v18M132 180v-18c0-6 3-10 7-12 4 2 7 6 7 12v18'/%3E  %3Cpath d='M10 210V88h18v122M6 88h26M8 88l11-26 11 26M19 62v-10M8 136h22M6 140h26'/%3E  %3Cpath d='M172 210V88h18v122M168 88h26M170 88l11-26 11 26M181 62v-10M170 136h22M168 140h26'/%3E %3C/g%3E %3C/svg%3E ");background-size:300px auto;background-repeat:repeat;background-position:center top}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#F2F6FC 100%);color:var(--navy);padding:calc(14px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 26px 26px;box-shadow:0 6px 18px rgba(11,46,89,.10);position:relative;overflow:hidden;border-bottom:1px solid #E3E8F0}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dept{border:1.5px solid var(--navy);color:var(--navy);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo{background:#fff;border-radius:12px;padding:6px 8px;display:inline-block;border:1px solid #E3E8F0}
+.logo img{height:34px;display:block}
+.hero h1{margin:14px 0 2px;font-size:25px;letter-spacing:.3px;font-weight:800;color:var(--navy)}
+.hero h1 span{color:#B07D1F}
+.hero .hi{font-size:15px;color:#33415A}
+.hero .sub{margin-top:8px;font-size:13px;color:var(--mute)}
+.prog{position:sticky;top:0;z-index:5;margin:14px 12px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 4px 14px rgba(11,46,89,.08)}
+.prog .row{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--navy)}
+.prog .row span:last-child{color:var(--mute);font-weight:600}
+.bar{height:7px;background:#E8ECF2;border-radius:6px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:6px;transition:width .3s}
+.card{background:rgba(255,255,255,.90);margin:14px 12px 0;border-radius:18px;padding:18px 16px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(11,46,89,.07)}
+.ch{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ch b{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.ch div{font-weight:800;color:var(--navy);font-size:16px;line-height:1.2}
+.ch small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+label.f{display:block;font-weight:700;font-size:14.5px;margin:16px 0 6px}
+label.f.first{margin-top:0}
+.req{color:var(--err)}
+.sel{position:relative}
+.sel:after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select,input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:13px 40px 13px 14px;border:1.5px solid #C5CEDA;border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+input[type=text],textarea{padding-right:14px}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,46,89,.12)}
+select:disabled{background:#F0F2F6;color:#9AA3B0}
+.sel.dis:after{border-color:#B3BBC7}
+textarea{min-height:104px;resize:vertical}
+.other{margin-top:8px}
+.hidden{display:none!important}
+.q{padding:16px 0;border-top:1px dashed #DCE2EB}
+.q:first-of-type{border-top:0;padding-top:0}
+.qt{font-weight:700;font-size:15.5px;line-height:1.4;display:flex;gap:8px}
+.qn{flex:none;min-width:24px;height:24px;border-radius:7px;background:#EEF2F8;color:var(--navy);font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.qh{font-size:14px;color:var(--mute);margin:3px 0 0 32px;line-height:1.45}
+.yn{display:flex;gap:10px;margin:12px 0 0 32px}
+.yn label{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:1.5px solid #C5CEDA;border-radius:12px;font-weight:700;font-size:15px;background:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;transition:all .15s}
+.yn input{position:absolute;opacity:0;width:1px;height:1px}
+.yn label.on-yes{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.yn label.on-no{border-color:var(--err);background:var(--errbg);color:var(--err)}
+.yn label.on-yes:before{content:"✓"}
+.yn label.on-no:before{content:"✕"}
+.yn.tt{margin-left:0}
+.yn.tt label.on{border-color:var(--navy);background:#EAF0F8;color:var(--navy)}
+.yn.tt.bad-t label{border-color:#E9A39C}
+.hint{font-size:12.5px;color:var(--mute);margin-top:5px}
+.conv{margin:10px 0 0 32px;padding:12px;border:1.5px dashed #9DB3D3;border-radius:12px;background:#F5F8FD}
+.conv label.f{margin:0 0 6px;font-size:14px}
+.conv label.f+input{margin-bottom:12px}
+.conv .yn{margin:0 0 2px}
+.conv .yn.bad-t label{border-color:var(--err);background:var(--errbg)}
+input[type=date]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #C5CEDA;border-radius:12px;background:#fff;color:var(--ink);min-height:48px;-webkit-appearance:none;appearance:none}
+.q.na .yn{opacity:.35;pointer-events:none}
+.na-note{display:none;font-size:13px;color:var(--mute);margin:8px 0 0 32px;font-style:italic}
+.q.na .na-note{display:block}
+.bad{border-color:var(--err)!important;background:#FFF8F7!important}
+.q.bad-q .qt{color:var(--err)}
+.q.bad-q .yn label{border-color:#E9A39C}
+.err{color:var(--err);font-size:14px;margin:14px 16px 0;font-weight:700;text-align:center}
+.btn{display:block;width:calc(100% - 24px);margin:16px 12px 0;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0;border-radius:14px;padding:17px;font:inherit;font-size:17px;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 20px rgba(11,46,89,.28)}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.6}
+.btn.light{background:#fff;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none;width:100%;margin:18px 0 0}
+.done{text-align:center;padding:34px 20px}
+.tick{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;font-size:42px;line-height:76px;margin:0 auto 16px;box-shadow:0 0 0 10px var(--okbg)}
+.done h2{margin:0 0 6px;color:var(--navy);font-size:21px}
+.done p{margin:0;color:var(--mute)}
+.done p.thx2{color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
+.loading{text-align:center;padding:40px 16px;color:var(--mute)}
+footer{text-align:center;font-size:12.5px;color:#6E7787;margin:20px 16px 0}
+footer b{color:var(--navy)}
+
+.testbar{background:#FFF3D6;color:#6B4700;border-bottom:1px solid #E7C477;text-align:center;font-size:13.5px;font-weight:700;padding:8px 14px;position:relative;z-index:2}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cats button{min-height:50px;border:1.5px solid #C5CEDA;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;padding:8px 6px;cursor:pointer}
+.cats button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cats button:focus-visible,.yn label:focus-within,.chips label:focus-within{outline:3px solid #9DB3D3;outline-offset:1px}
+.cats.bad-t button{border-color:#E9A39C}
+.addr{margin-top:8px;padding:10px 12px;border-radius:10px;background:#EEF2F8;color:#33415A;font-size:14px;line-height:1.4}
+.fld{margin:10px 0 0 32px}
+.fld .sl{display:block;font-size:13.5px;font-weight:600;color:#33415A;margin-bottom:5px}
+.fld .yn{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid #C5CEDA;border-radius:22px;background:#fff;font-size:14.5px;font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label.on{border-color:var(--navy);background:#EAF0F8;color:var(--navy)}
+.chips.bad-t label{border-color:#E9A39C}
+input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #C5CEDA;border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.sub2{margin:10px 0 0 32px;padding:12px;border:1.5px dashed #9DB3D3;border-radius:12px;background:#F5F8FD}
+.sub2 .fld{margin:0 0 12px}.sub2 .fld:last-child{margin-bottom:0}
+.rules{margin:0 0 16px;padding:0 0 0 18px;font-size:14px;color:#33415A}
+.rules li{margin:4px 0}
+#cam{position:absolute;opacity:0;width:1px;height:1px}
+.cambtn{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px;padding:14px 16px;border-radius:22px;cursor:pointer;color:#fff;font-size:20px;font-weight:800;line-height:1.2;text-align:left;user-select:none;-webkit-user-select:none;
+ background:linear-gradient(180deg,#3E78CC 0%,#1E54A4 45%,#143F80 100%);
+ box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -4px 6px rgba(0,0,0,.22),0 10px 0 #0A2850,0 18px 22px rgba(11,46,89,.38);
+ text-shadow:0 2px 2px rgba(0,0,0,.35);margin-bottom:16px;transition:transform .08s,box-shadow .08s}
+.cambtn small{display:block;font-size:13.5px;font-weight:600}
+.cambtn svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.cambtn:active{transform:translateY(8px);box-shadow:inset 0 2px 1px rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.25),0 2px 0 #0A2850,0 5px 8px rgba(11,46,89,.4)}
+#cam:focus-visible+.cambtn{outline:3px solid var(--gold);outline-offset:3px}
+.cambtn.bad-c{outline:3px solid var(--err);outline-offset:3px}
+.pv img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+.pv .meta{font-size:13.5px;color:#33415A;margin:10px 0 0;overflow-wrap:anywhere}
+.pv .meta b{color:var(--navy)}
+.sum{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.sum h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.sum dl{margin:0;font-size:14px}.sum dt{color:var(--mute);margin-top:9px}.sum dd{margin:1px 0 0;font-weight:600;overflow-wrap:anywhere}
+.sum img{width:100%;border-radius:12px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="testbar">TEST PAGE · Entry sirf Test tab mein jayegi</div>
+<div class="wm hidden" id="wm" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="top"><div class="logo"><img alt="Central Bank of India" src="data:image/png;base64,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"></div><div class="dept">Marketing Deptt, CO</div></div>
+    <h1>Marketing Officers <span>- Reporting</span></h1>
+    <div class="hi">मार्केटिंग अधिकारी - रिपोर्टिंग</div>
+    <div class="sub">Fill this after every visit. · हर विज़िट के बाद भरें।</div>
+  </div>
+
+  <div class="prog" id="prog">
+    <div class="row"><span id="progT">Step 1 of 3: Visit details</span><span id="progN">0%</span></div>
+    <div class="bar"><i id="progB"></i></div>
+  </div>
+
+  <div id="loading" class="loading">Loading… / लोड हो रहा है…</div>
+
+  <form id="frm" class="hidden" autocomplete="off" novalidate>
+    <div class="card" id="c1">
+      <div class="ch"><b>1</b><div>Visit details<small>विज़िट विवरण</small></div></div>
+      <label class="f first" for="vdate">Date of Visit / विज़िट की तारीख <span class="req">*</span></label>
+      <input type="date" id="vdate">
+      <div class="hint">Change it if the visit was on an earlier day. / अगर विज़िट पहले की है तो तारीख बदलें।</div>
+
+      <label class="f" for="zone">Zone / ज़ोन <span class="req">*</span></label>
+      <div class="sel"><select id="zone"><option value="">Select Zone</option></select></div>
+
+      <label class="f" for="cac">CAC <span class="req">*</span></label>
+      <div class="sel dis"><select id="cac" disabled><option value="">Select CAC</option></select></div>
+
+      <label class="f" for="mo">Name of Marketing Officer / मार्केटिंग ऑफिसर का नाम <span class="req">*</span></label>
+      <div class="sel dis"><select id="mo" disabled><option value="">Select your name</option></select></div>
+      <input type="text" id="moOther" class="other hidden" maxlength="80" placeholder="Type your full name / अपना पूरा नाम लिखें">
+
+      <label class="f" id="catL">Category / श्रेणी <span class="req">*</span></label>
+      <div class="cats" id="cats" role="group" aria-labelledby="catL"></div>
+
+      <div id="placeBox" class="hidden">
+        <label class="f" for="place"><span id="placeL">Name</span> <span class="req">*</span></label>
+        <div class="sel dis" id="placeSel"><select id="place" disabled><option value="">Select</option></select></div>
+        <input type="text" id="placeOther" class="other hidden" maxlength="200" placeholder="Name / नाम">
+        <input type="text" id="addrOther" class="other hidden" maxlength="250" placeholder="Address / पता">
+        <div id="addr" class="addr hidden"></div>
+      </div>
+      <div id="statusBox" class="hidden">
+        <label class="f">Is the place functioning? / क्या यह जगह चालू है? <span class="req">*</span></label>
+        <div class="chips" id="status"></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="cq"><div class="ch"><b>2</b><div><span id="cqT">Questions</span><small>प्रश्न</small></div></div><div id="cqB"></div></div>
+
+    <div class="card hidden" id="res"><div class="ch"><b>3</b><div>Result of the visit<small>विज़िट का परिणाम</small></div></div><div id="resB"></div></div>
+
+    <div class="card hidden" id="qs">
+      <div class="ch"><b>2</b><div>Questions<small>प्रश्न · Tap Yes or No / हाँ या नहीं चुनें</small></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><b id="nOut">3</b><div>Brief outcome of the visit<small id="outS">विज़िट का संक्षिप्त परिणाम (optional / वैकल्पिक)</small></div></div>
+      <textarea id="outcome" maxlength="1500" placeholder="Write here if you wish / चाहें तो यहाँ लिखें"></textarea>
+    </div>
+
+    <div class="card" id="photo">
+      <div class="ch"><b id="nPh">4</b><div>Photo of the visit <span class="req">*</span><small>विज़िट की फोटो (mandatory / अनिवार्य)</small></div></div>
+      <ul class="rules">
+        <li>Take the photo with the person you met. / जिनसे मिले उनके साथ फोटो लें।</li>
+        <li>Do not photograph Aadhaar, PAN, passbook or any document. / कोई दस्तावेज़ की फोटो न लें।</li>
+        <li>Where photos are not allowed, take your own photo with the name board or gate. / जहाँ फोटो मना हो, वहाँ बोर्ड या गेट के साथ अपनी फोटो लें।</li>
+        <li>Your location is recorded only when you take the photo. / लोकेशन सिर्फ फोटो लेते समय ली जाएगी।</li>
+      </ul>
+      <input type="file" id="cam" accept="image/*" capture="environment">
+      <label for="cam" class="cambtn" id="camBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 9h14l3.5 6H41a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4h6.500z" fill="#fff"/><circle cx="24" cy="27.500" r="9.500" fill="#143F80"/><circle cx="24" cy="27.500" r="6" fill="#8DB7F0"/><circle cx="21.500" cy="25" r="2" fill="#fff"/><circle cx="39" cy="20.500" r="1.800" fill="#E7C477"/></svg><span><span id="camT">Click to Capture Image</span><small id="camS">फोटो लेने के लिए दबाएँ</small></span></label>
+      <div id="phMsg" class="hint"></div>
+      <button type="button" id="locBtn" class="btn light hidden" style="margin:10px 0 14px">Get Location / लोकेशन लें</button>
+      <div id="pv" class="pv hidden"><img id="pvI" alt="Captured visit photo with location strip"><p class="meta" id="pvM"></p></div>
+    </div>
+
+    <div id="err" class="err"></div>
+    <button type="submit" id="btn" class="btn">Submit Visit Report / सबमिट करें</button>
+    <footer><b>Central Bank of India</b><br>Marketing &amp; Sales Department, Central Office</footer>
+  </form>
+
+  <div id="done" class="card done hidden">
+    <div class="tick">✓</div>
+    <h2 id="thx">Thank You</h2>
+    <p class="thx2">Your report has been submitted.</p>
+    <p>आपकी रिपोर्ट सबमिट हो गई है। धन्यवाद।</p>
+    <div class="sum" id="sum"></div>
+    <button type="button" id="again" class="btn light">Report another visit / अगली विज़िट दर्ज करें</button>
+  </div>
+</div>
+
+<script>
+var LIVE=false;
+var MAPPING={"Bhopal":{"Bhopal":{"places":["Bhojpur Digambar Jain Atishay Kshetra","Sheetal Nath Digamber Jain, Mandakini Colony","Gufa Mandir, Lal Ghati","Shree Sidhdatri Durga Mata Mandir, Lal Ghati","Mahaveer Giri Swetamber Jain Temple, Lal Ghati","Gurudwara Punjabi Bhag, Punjabi Colony","Nandishwar Deeop Jinalay Trust, Lal Ghati","Balaji Vatika Dham Aashram, Mp Nagar","Isckon Mandir, Raisen Road","Shri Kankalika Devi Mandir, Jahangirabad","Shree Khedapati Hanuman Mandir, TT Nagar","The Bengali Association Bhopal, TT Nagar","Prachin Mata Mandir, TT Nagar","Shree Banke Bihari Mandir, TT Nagar","Kamleshwar Mahadev Mandir, Professor Colony","Gayatri Mandir, MP Nagar","Shree Shiv Sai Mandir, 1100 Quarters","Shree 1008 Vardhman Digambar Jain Mandir, 1100 Quarters","Shree Sai Dham Mandir, Chaar Imli","Ved Purishwar Shiv Mandir, Chaar Imli","Akash Ganga Siddh Shiv Shakti Mandir, Shahpura","Shri Siddheshwar Hanuman Mandir, Gulmohar Colony","Shri Siddheshwar Mahadev Mandir, Gulmohar Colony","Ankita Gaushala, Gulmohar Colony","1100 Quarter Hanuman Mandir","Mehandipur Balaji Hanuman Mandir, Char Imli","Sheetala Mata Mandir, Char Imli","Birla Mandir, Arera Hills","Vitthalesh Sewa Samiti, Sehore","Sri Krishna Paranami Mandir, Shivaji Nagar","Shri Adinath Jain Swetamber Mandir, Tulasi Nagar","Shri Sai Kripa Sewa Mandir, Nehru Nagar","Chandraprabh Digamber Jain Mandir, Nehru Nagar","Karuna Dham Mandir, Gomti Colony","Prachin Shri Ram Mandir, South TT Nagar","Shri Mahavir Digambar Jain Mandir, TT Nagar","Telugu Sanskritit Parisar, Priya Darshan Nagar","Shree Radha Krishn Mandir, Barkhedi","Uttar Mukhi Hanuman Ji Mandir, Patara","Shree Taran Tarn Digamber Jain Mandir, Ibrahimpura Market","Shree Radhavallabh Ji Mandir, Itwar Bazar","Shree Aadinath Digambar Jain Mandir, Itwar Bazar","Shree Curfew Bali Mata Mandir, Azad Market","Shree Vishwnath Mandir, Shivaji Nagar","Shri Guru Teg Bahadur Sahib Ji Gurudwara, Saket Nagar","Ram Krishan Mission, MP Nagar","Digambar Jain Mandir, Jahangirabad","Shri Adinath Digambar Jain Mandir, Rani Kamlapati","Arya Samaj Mandir TT Nagar","Gurudwara Shri Guru Singh Sabha, TT Nagar","Gurudwara Sahib, Arera Colony","Taj Ul Masjid, Hamidia","Shree Bhagwan Parshuram Mandir, Char Imli","Shree Krishan Pranami Mandir, Arera Colony","Shree Radha Krishna Mandir, Peer Gate","Gurudwara Nankana Sahib, Hamidia","Shri Ram Mandir Trust, Hamidia"],"mos":{"Abhijeet Singh Bhadouriya":[0,1,2,3,4,5,6,7,8],"Satish":[0,1,2,3,4,5,6,7,28],"Atul":[9,10,11,12,13,14,15],"Chandresh":[9,10,11,12,13,14,15],"Gaurav Ojha":[16,17,18,19,20,21,22,23,24,25,26],"Gopal":[16,17,18,19,20,21,22,23,24,25,26],"Nimisha Gupta":[16,17,18,19,20,21,22,23,24,25,26],"Sakshi Shrivastava":[27],"Saumitr Shukla":[29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],"Saurabh Yadav":[29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],"Amit Sahu":[44,45,46,47,48,49,50,15,51,52,53,54,55,56],"Tarun Khatri":[44,45,46,47,48,49,50,15,51,52,53,54,55,56]}},"Jabalpur":{"places":["Pishanhari Ki Madiya Jain Mandir, Medical Chowk , Tilwaraghat","Bajnamath Mandir, Garha Jabalpur","Badi Khermai Temple, Anwar Ganj","Shri Supteshwar Ganesh Temple, Ratan Nagar","Gurudwara Gurunanak Darbar, Madan Mahal","Sawam Sidh Shree Hanuman Mandir, Ranital","Iskcon Temple, Lametaghat Road","Swayam Sidh Hanuman Mandir, Adarsh Nagar","Bajrang Math, Supatal","Tripuri Sundari Mandir, Bhedaghat Road Jabalpur","Kali Mandir, Sadar","Shri Sidh Ganesh Temple, Gwarighat","Sidh Peeth Ram Lala Mandir, Gwarighat","Patbaba Mandir, Gun Carriage Factory (gcf)","Narmadeshwar Mahadev Mandir, Ranital","Shri Guru Sindh Sabha Gurudwara, Marhatal","Barela Sharda Mandir"],"mos":{"Akshay Chourasia":[0,1,2,3,4,5,6,7],"Somesh Goutam":[8,9,10,11,12,13,14,15,16]}},"Indore":{"places":["Khajrana Ganesh Temple, Indore","Shri Sitaram Sarveshwar RAM Madir, Indore","Aarya Samaj Mandir Malharganj, Indore","Bijasann Mata, Indore","Kali Mata Mandir Idore, Indore","Shri RAM Mandir, Indore","Geeta Bhavaa Trust, Indore","Shri Sidheshwar Mahadev Mandir, Indore","Garib Navaj Well Fare Society, Indore","Shri Jeen Dham Trust, Indore","Anapurana Madir, Indore","Shree Mahakaleshwar Jyotirlinga, Indore","Shree Omkareshwar Jyotirlinga, Indore","Seth Manik Chand Digmber Trust (kanch Mandir), Indore","Ujjain Kumbh Mela Kshetra, Indore","Gomath Giri Tirtha Kshetra, Indore","Digmaber Jain Adinath Trust, Indore","Shatinath Digamber Jinalay, Indore","Sumati Dham Digamber Jain Mandir, Indore","Bada Ganpati Temple, Indore","Vaishnav Dham Madir, Indore","Shri Guruanak Satsag Darbar, Indore","Radhakrisha Premani Mandir, Indore","Pitra Parvat Idore, Indore","Shri RAM Akhand Seva Samiti, Indore"],"mos":{"Gaesh Amkare":[0,1,2,3],"Jajavalya Holkar":[4,5,6,7,8,9,10],"Jajvalya Holkar":[11],"Sakshi Jain":[12,13,14,15,16,17,18],"Sudhansoo Soni":[19,20,21,22,23,24]}},"Chhindwara":{"places":["Shri Hanuman Mandir JAM Sawli, Sausar Chhindwara","Hanuman Mandir, Kaliputli Chowk Balaghat","Purana RAM Mandir, Circuit House Road Balaghat","Vishnu Dham (tallest Hanuman JI Statue IN India IN Under Process,committee Registered), Bharveli District Balaghat","SAI Mandir, Balaghat","Sacchidanand Seva Samiti Shri Shirdi SAI Mandir, Vivekanand Colony Chhindwara","Gayatri Shakti Pith, Madhuwan Colony Chhindwara","Shashthi Mata Mandir, Parasiya Road Chhindwara","Shri Angadh Hanuman Mandir, Beside District Hospital Chhindwara","Shri Durga Mata Mandir, Chandangaon","Shri Sidheshwari Mata Mandir, Near Chhota Talab Chhindwara"],"mos":{"Rohit Muley":[0,1,2,3,4],"Vishakha Valkey":[5,6,7,8,9,10]}}},"MMZO":{"MMZO":{"places":["Shri Vitthalnath Sansthan, Virar West","Shree Mumbadevi Mandir Charities, Kalbadevi","Iskcon Temple Mumbai, Juhu","Mount Mary Church, Bandra West","Our Lady Of Egypt Church, Kalina, Santacruz East","Jain Mandir, Bandra West","Kashi Math, Dahisar East","Sri Sringeri Shankara Math Sharda Temple, Chembur","Sri Ahobila Math, Chembur","Shri Gavdevi Mandir, Govandi","Jay Mahakali Devalay Trust, Plot No 9B Sector 19 Kamothe Panvel Maharashtra","Shree Swami Samartha Adyatmik Kendra, Sector 20","Shree Varadvinayak Temple, Sector 15","Shree Shidheshwar Ganesh Temple, Plot 5A Sector 11","Shri Dakshinmukhi Hanuman Mandir, 204 Near Agra Road, Kalyan 421301","Shri Mahalaxmi Devstan, 64 Datta Ali, Kalyan 421301","Shri Sidhivinayak Mandir, 862 Titwala, Kalyan 421605","Shri Kopineshwar Mahadev Mandir, Kala Nikita, Jambli Naka, Thane 400601","Shree Gavdevi Maruti Mandir, Jambli Naka, Thane 400601","Swami Narayan Mandir Dadar, Tilak Colony, Dadar 400014","Sri Pejavar Math, Santacruz East","Jain Mandir, Bandra East","Shree Ghanteswar Hanuman Mandir, Khar Road","Laxmi Narayan Mandir, Khar Road","Church Of St Antony, Vakola","Sacred Heart Church, Santacruz West","St. Thomas' Cathedral, Fort","Makhdoom Ali Mahimi Dargah","The Asthika Samaj Kochu Guruvayoor Sree Ram Mandir, Matunga East","Aayapa Temple, Kharghar","Iscon Temple, Kharghar","Balaji Temple, Aairoli","Mahadeo Mandeer Trust, Thane East","Shree Rajasthani Jain Sangh, Tembhi Naka Thane East","Shri Simandhar Swami Jain Derasar, Lower Parel","Shree Saidham Devalaya Sansthan, Lower Parel","Sheth Motisha Adeshwarji Jain Temple, Love Lane, Byculla East","UBM Sushanthi Church, Byculla West","Taylor Memorial Methodist Church, Ashadham Colony Byculla","Matharpacady Holy Cross Oratory, Mazgaon","Parel Buddha Vihar Bahujan Vihar Trust, Dadar East","Prabhadevi Mata Mandir, Prabhadevi Road","Sad-tad Kadim Mosque Trust, Masjid Bandar","Minara Masjid Darul Uloom Mohammadia, Masjid Bandar","Shri Mumba Devi Charities, Kalbadevi, Mumbai","Nar Narayan Mandir, Kalbadevi,mumbai","Chand Prabh Digamber Jain Mandir Mumbai, Kalbadevi, Mumbai","Trimandir, Thane West","Chaitanya Kanif Nath Mandir Trust, Thane","Kalibari Trust, Thane","Bhudhvihar Sanstha, Thane","Nilkantheshwar Mandir Trust, Vasant Vihar Thane","Lokeshwer Mandir Lok Seva Trust, Vasant Vihar","Shre Lakshmi Venkat Ramana Mandir Trust, Shashtri Nagar Thane","Shree Datta Mandir, Vartak Nagar Thane","Swaminarayan Temple, Utsav Chowk","Sai Baba Mandir Kharghar","Shree Jagganath Temple, Utsav Chowk Kharghar","Mahalakshmi Temple, Utsav Chowk Kharghar","Cent Malankara Catholic Charch, Utsav Chowk Kharghar","Shree Aatma Kamal Labdhi Surishwarji Jain Gyan Mandir Trust, Dadar","Om Shri Dadar Aradhana Bhuvan Jain Sangh","Shri Akkalkot Swami Samarth Maharaj Dadar Math","Navmitra Trust, Dadar","Shree Dadar Digamber Jain Mumukshu Mandal","Our Lady Of Salvation Church, Dadar","Shri Shantinathaji Maharaj Trust, Dadar","Shri Vagad Oswal Shwetambar Jain Trust, Thane","Vardhman Sthanak Jain Trust, Thane","Shri Kopineshwar Temple Committee Trust, Thane","Haji Ali Trust","Cathedral Of The Holy Name, Fort, Mumbai","Wesley Church, Colaba, Mumbai","Bowen Memorial Methodist Church (bowmen), Colaba, Behind Taj Hotel, Apollo Bandar","St. Thomas Cathedral Church, Fort, Mumbai","Babulnath Temple Trust Office, Babulnath, Mumbai","Shri. Gokuleshwar Mandir, Virar West","Mangal Murti Ganpati Mandir Trust, Virar West","Siddhivinayak Mandir Trust, Virar West","Sri Om Sai Dham Mandir Trust, Virar West","Jeevdani Mandir Trust, Virar East","Santoshi Mata Mandir, Virar West","Omkareshwar Mandir Trust, Virar West"],"mos":{"Abhijeet Pawar":[0],"Abhijit Pawar":[1,2,3],"Abhishek Tiwari":[4,5,6],"Amol Ingle":[7,8,9],"Ankush Lonkar":[10,11,12,13,29],"Rahul Kamble":[10,11,12,13,29,30,31,32,33,55,56],"Danesh Udmale":[14,15,16,17,18,19],"Shivam Mishra":[14,15,16,17,18,19],"Himanshu":[20,21,22,23,24,25],"Jami Aditya":[20,21,22,23,24,25],"Likhil Gondane":[26,27,28],"Yogeshwar Gawal":[30,31,32,33,55,56,57,58,59],"Anurag Pandey":[34,35,36,37,38,39,40,41],"Rohan Vidhate":[34,35,36,37,38,39,40,41],"Ashish Maurya":[42,43,44,45,46],"Debabrat Sahoo":[42,43,44,45,46],"Saurabh Mishra":[42,43,44,45,46],"Shantanu Ughade":[47,48,49,50,51,52,53,54],"Swapnil Bhadane":[47,48,49,50,51,52,53,54],"Danesh Madgule":[14],"Akshay Patade":[57,58,59],"Saurabh Aghadte":[60,61,62,63,64,65,66,67,68,69],"Vishwajeet Shrikhande":[60,61,62,63,64,65,66,67,68,69],"Charlette Pereira":[70,71,72,73,74,75],"Ruchira Khairnar":[76,77,78,79,80,81,82]}}},"Kolkata":{"Kolkata":{"places":["Tollygunge Sambodhi Buddhist Monastery, 46, Moore Avenue, Near Dassani Film Studio, Moor Avenue, Barua Para, Ashok Nagar, Regent Park, Kolkata, West Bengal 700040","Khatu Samji Mandir- City Centre, FC Cricket Ground, Falguni Road, Near City Centre Metro","Mota Ganesh Mandir, Nawab Ln , Raja Katra Bara Bazar Jorasanko Kolkata West Bengal 700007","Siddeswari Kali Temple, 485, Diamond Harbour Rd, Auddy Bagan Basti, Behala, Kolkata, West Bengal 700034.","EC Kalibari-city Center, EC 71 Fourth Avenue EC Block Sector 1","Queen Of Peace Church, F9g5+2vq, Ashok Ave, Regent Grove, Bansdroni, Kolkata, West Bengal 700047","Panchanan Mandir-mahishbathan, 240/1 Near- Mahisbathan Bus Stand Near By Bharat Gas Godown","Behala Satsang Bihar, 33-2, Sashi Bhushan Mukerjee Rd, Auddy Bagan Basti, Behala, Kolkata, West Bengal 700034.","Shri Baikunthnath Temple, 12/a Kali Krishana Tagore , Malapara Sntoshpur Jorabagan","Iskon Temple , Newtown, Saaporji Bus Terminus , Ekajul Action Area 3 Newtown 700135","Sri Mahalakshmi Temple, 4, Khiddirpur Bodyguard Laksmi Mandir, Kolkata- 700023","Jaganath Temple, Khidderpore , Dock East Bounadry Road , Near 36 Tram Depot Opp Kolkata 700034","Sri Sri Karunamoyee Kali Temple, 32, Mahatma Gandhi Rd, Haridevpur, Paschim Putiary, Kolkata, West Bengal 700082","Sri Narsingh Ji Mandir Raja Katra, 4-2 Mirbahar St Raja Katra , Jorasanko Kolkata 700007","Infant Jesus Church, 3, Sourin Roy Road, Auddy Bagan Basti, Behala, Kolkata, West Bengal 700034.","Mahakaleshwar Mandir, Khidderpore , Dock East Bounadry Road , Near 36 Tram Depot Opp Kolkata 700034","Jaganath Temple, 19/1, Netaji Subash Rd, Panchanan Tala, Behala, Kolkata, West Bengal 700034.","Iskon Temple, Minto Park , 3c Albert Road , Near Birla High School , Elgin Road , Kolkata 700017","Express Diary - Bhupen Roy Rd, Indrajit Pally, Behala, Kolkata, West Bengal 700034","Kali Ghat Temple, Anami Sangha , Kalighat Kolkata 700026","Jaganath Temple, UEM College Near St. Xavier Bus Stop , New Town Kolkata 743502","Shri Chaitanya Ashram, 23, Bhupen Roy Rd, Manton, Behala, Kolkata, West Bengal 700034","Birla Mandir, 29 Ashutosh Chowdhary Avenue Ballygangue , Kolkata"],"mos":{"Abhijit Benjamin Lakra":[0,1,2],"Ankita Saha":[3,4],"Anuj Shaw":[5,6],"Bibhabasu Barman":[7,8,9],"Krishna Saha":[10,11],"Priyanka":[12,13],"Rabindranath Kumar":[14,15],"Ravi Ranjan Kumar":[16,17],"Rupam Dey":[18,19,20],"Suvendu Mondal":[21,22]}},"Siliguri":{"places":["Iskcon Siliguri, Iskcon Rd, Ward 40, Gitalpara, Siliguri, West Bengal 734006","Arya Samaj Mandir, Gurung Basti","Gurudwara, Ashram Para Siliguri","Sevokeshwari Kali Temple, NH 31a, Siliguri, West Bengal 734008","Shri Krishna Pranami Temple, Pranami Mandir Rd, Ward 40, Punjabi Para, Siliguri, West Bengal 734001","Shree Shyam Mandir Siliguri, Ward 43, Siliguri, West Bengal 734001","Bhubaneswari Kali Temple, Satyapriya Roy Sarani, Nabagram, Ward 33, Sukanta Sarani, Siliguri, West Bengal 734007","Salugara Monastery, Ward 42, Shanti Para, Salugara, Siliguri, West Bengal 734008","Gorkha Shiv Mandir, Near Panjabi Para Chowk Shiv Mandir Road","Maya Maya Kali Bari, Ashram Para Siliguri","Shiv Mandir, Shiv Mandir, Siliguri","Durga Mandir Kadamtala, Kadamtala Siliguri","Digli Jote Sarbaji Sannyasi Mandir, Chandbarjote Diglijote,matigara Siliguri","Satyam Shivam Sundram Mandir, Pradhan Nagar Siliguri"],"mos":{"Abhishek":[0,1,2],"Suraj Ishwar":[0,1,2],"Amit Pandey":[3,4,5,6,7,8,9,10,11,12,13],"Ranjan Kumar":[3,4,5,6,7,8,9,10,11,12,13]}},"Durgapur":{"places":["Eidgah Wali Masjid, Railpar,asansol","Mata Ghgar Buri Chandi Mata Temple, Kalipahari,asansol","Godhuli Gurudwara, Asansol","Tarapith Mandir, Rampurhat","Sarba Mangala Temple, Burdwan","Shree Shree Maa Kanakaswari Temple, Burdwan","St.john Church, Asansol","Shiv Mandir, Burdwan","Shree Kankaleshwar Vridha Temple & Ashram, Burdwan","Rasikpur Jama Masjid, Burdwan","Christ Church, Burdwan","Kali Bari Mandir, Bhiringi More,durgapur","Naim Nagar Jama Masjid, Naim Nagar ,durgapur","Iskon Temple Durgapur, A Zone,durgapur","Shree Shyam Mandir, Raniganj","Sitaramji Temple, Raniganj","Shiv Shakti Dham, Durgapur","St.michael's Church, Bidhannagar,durgapur","Jagat Sudhar Gurudrwar, Benachity,durgapur","Ram Krishna Mission, Asansol","Iskcon Temple Asansol","Chandrachud Temple, Asansol","Ghous-e-bangla Dargah, Raniganj"],"mos":{"Branch Head":[0,1,2,3],"Elish Raj":[4,5,6,7,8,9,10],"Shahrukh Azam":[11,12],"Soubhagya Bikash Sahoo":[13,14,15,16,17,18,19,20,21,22],"Sharaukh Azam":[17,18,19,20,21,22]}}},"Patna":{"Patna":{"places":["Sanklat Mochan Hanuman Mandir, Machcharatta Gali, Patna City","Shri Kaale Hanuman Mandir, Machcharatta Gali, Patna City","Pahari Mandir, Upper Bazar, Ranchi","SRI RAM Mandir,main Road, Ranchi","Sri Takhat Shaib Mandir Ji Patna Sahib, Gaighat Patna City","Gayatri Shakti Peeth Mandir, Kankarbagh, Patna","Hanuman Mandir, Rajbanshi Nagar","Jagannath Mandir, Ranchi","Sadguru Sai Mandir, Kadamkuan","Shree Panch Shiv Mandir, Kankarbagh, Patna","Catholic Church, Purnea","Singheswar Mandir, Singheswar, Gauripur","Kali Mandir, Araria","Astha Mandir, Purnea","Madarsa Dar-ul_uloom Zakar, Banmankhi","Madarsa Ishlahul Muslemin, Banmankhi","Maa Kali Mandir Kushaha, Banmankhi","Maa Dakshineshwari Kali Mandir, Banmankhi","Durga Mandir, Madhepura","Durga Mandir, Rajni Chowk, Purnea","Kali Mandir, Palasi","Koshi Mandir, Madhepura","Gurudwara, Mahabir Marg, Kishanganj","Catholic Church, Kishanganj","Sai Mandir, Tegharia, Tegharia, Kishanganj","Radha Krishna Mandir, City Gate, Khishanganj","Vasukinath Mandir, Basukinath","Baba Baidhnath Dham, Deoghar","Satsang, Satsangnagar","Shakti Mandir, Dhanbad","Topchanchi Shiv Mandir","Hari Mandir, Hirapur","Maha Prajapati Vipasana, Vaishali","Wat Thai Temple, Vaishali","Shree Radha Krishna Mandir, Sitamarhi","Baba Garib Nath Mandir, Muzaffarpur","Bagla Mukhi Mandir, Muzaffarpur","Sarvmangla Durga Asthan, Katihar","ST Stephen Church,kokar, Ranchi","Nageshwar Asthan, Pupri","Thakurbari, Thakurbari,langartoli","Shiv Mandir Bhadraghat, Patna City","Shree Mangla Gauri Madir, Gaighat Patna City","Shree Chitragupt Aadi Mandir, Gaighat Patna City","Jalla Hanuman Mandir, Patna City","Sri Rashu Sawami Manas Mandir Nayas Samiti, Thawe","Kokar Prachin Shiv Mandir, Kokar, Ranchi","Shiv Mandir Gola Road","Maa Sidheshwari Kali Mandir, Bas Ghat","Sri Sri Ma Durga Mandir Nayas Samiti, Thawe","Jama Masjid ,sakchi, Jamshedpur","SRI Mahavir Mandir,hinoo, Ranchi","SRI Guru Singh Sabha, Gurudwara, Ranchi","Sri Durga Mandir, Rajednra Path","Baba Mahendranath","RAM Mandir, Bistupur, Jamshedpur","Chhoti Patan Devi Ji Mandir, Patna City","Shree Shyam Mandir, Patna City","Gaytri Shakti Peeth, Kankarbagh, Patna","Maa Ambika Maharani Nyassamiti","Hanuman Mandir, Governor House, Ranchi","Durga Mandir, Bhatacharya Road","Devi Sthan Mandir, St Colombus,nala Road","Name Of The Religious Places, Location","Shri Bari Patan Devi Mandir, Patna City","Chhoti Patan Devi Mandir, Patna City","Shitala Mata Mandir, Patna City","Gurudwara Shri Gaighat Sahib, Gaighat Patna City","Panchmukhi Hanuman Mandir, Boring Road","Kali Ghat, Darbhanga House","Harihar Nath Mandir, Sonpur/saran","Ashok Nagar Temple, Ranchi","Mata Asthaan, Chunapur, Purnea","Gurudwara Sri Gurunanak Satsang Sabha, Purnea","Maa Puran Devi Mandir, Chimni Bazar, Purnea","Shree Ram Janki Mandir, Thakurbari, Bhatta Bazar, Purnea","Catholic Church, Banmankhi","Shiv Mandir Trust, Shivpuri, Bahadurganj","Iskon Temple, Buddhmarg","Pardi Ki Haveli, Patna City","Maa Mahakali Prachin Mandir, Biscouman Golambar","Shiv Shakti Mandir, Langar Toli","Girdhari Mandir, Rajednra Path","Dewri Mandir, Ranchi","Hanuman Mandir, Main Road, Ranchi","Sri Mahavir Asthan, Khazanchi Road","Durga Mandir, Katihar","Hanuman Mandir, Mirchaib","Ram Gopal Krishna Mandir, Choudhary Tola","Durga Mandir, Bhattacharya Road","Kali Mandir, Langar Toli","Durga Mandir, Machhua Toli","Sri Sai Mandir, Patliputra","Gopalpur Mashjid","Hanuman Temple, Booty More, Ranchi","Bhootnath Mandir, Bhootnath Road,kankarbagh","Hanuman Mandir, Patna Junction","Shiva Mandir, Bording Road","Shree Akhandwasni Mandir, Goalghar","MAA Chhinnamastika Mandir, Rajrappa","ST Mary Cathedral, Church, Ranchi"],"mos":{"Abhimanyu Kumar":[0,1,2,3],"Amit Gautam":[4,5],"Amit Kumar Gautam":[6,7],"Avinash Kumar":[8,9],"Chandra Shekher Panda":[37,38,39],"Dhiraj Kr Gupta":[40,41,42],"Manikant Kumar":[43,8,44,45,46],"Manish Singh":[47,48,49,50],"Naved Quraishi":[51,52],"Pritam Kumar":[53,54,55],"Rahul Kumar":[56,57,58,59,60],"Rahul Kumar 150723":[61],"Rahul Kumar 150724":[62],"Raj Gaurav":[63,64,65,66,67,68,69,70,71],"Saurabh Kr":[72,73,74,75,76,77],"Shashi Ranjan":[78,79,80,81,82,83,84],"Shiv Kumar":[85,86,87],"Sumit Kumar":[88,89,90,91,92,93,94],"Vikram Kumar":[95,96,97,98,99,100]}},"Gaya":{"places":["Markanday Temple, Gaya","Surya Mandir, Gaya","SRI Indradamneshwar Mahadev, Gaya","MAA Tarachandi Trust, Gaya","Takshal Sangat(gurudwara), Gaya","Mahayog Foundation, Gaya","Mata Umeshwari, Gaya","Iskon Temple, Gaya","Mangleshwari Temple, Gaya","Mahabodhi Temple, Gaya","Vishnupad, Gaya","Sri Karpuri Sthan, Gaya","Mundeshwari Mandir, Gaya","Sri Kali Sthan, Gaya","Baptist Union Church, Gaya","Sri Durga Sthan, Gaya","Gupta Dham Dharmik Nyas Board, Gaya","SRI SAI Sera Saimlu, Gaya","ST Thomas Church, Gaya","Tutla Bhawani, Gaya","Sahee Masjid, Gaya"],"mos":{"Abhishek Kumar":[0,1,2,3,4,5,6,7,8,9,10],"Dhiraj Gupta":[11,12,13,14,15,16,17,18,19,20]}},"Ranchi":{"places":["Kokar Prachin Shiv Mandir, Kokar, Ranchi","Ashok Nagar Temple, Ranchi","Hanuman Temple, Booty More, Ranchi","ST Mary Cathedral, Church, Ranchi","SRI RAM Mandir,main Road, Ranchi","SRI Guru Singh Sabha, Gurudwara, Ranchi","Hanuman Mandir, Main Road, Ranchi","MAA Chhinnamastika Mandir, Rajrappa","Pahari Mandir, Upper Bazar, Ranchi","SRI Mahavir Mandir,hinoo, Ranchi","ST Stephen Church,kokar, Ranchi","Jagannath Mandir, Ranchi","Hanuman Mandir, Governor House, Ranchi","Jama Masjid ,sakchi, Jamshedpur","RAM Mandir, Bistupur, Jamshedpur"],"mos":{"Gopi Choudhary":[0,1,2],"Nishi Priya":[3,4,5,6],"Nitika Sharma":[7,8,9,10],"Somil Setu":[11,12],"Visited BY Branch":[13,14]}},"Siwan":{"places":["Khanquah World Organisation, Siwan","Sri Rashu Sawami Manas Mandir Nayas Samiti, Thawe","Baba Mahendranath","Harihar Nath Mandir, Sonpur/saran","Gopalpur Mashjid","Radha Madhav Seva Trust (iskcon), Siwan","Sri Sri Ma Durga Mandir Nayas Samiti, Thawe","Maa Ambika Maharani Nyassamiti"],"mos":{"Kalidas Kumar Kushwaha":[0,1,2,3,4],"Mritunjay Singh":[5,6,7,0]}}},"Chandigarh":{"Rohtak":{"places":["Gufa Wala Mandir","Shri Kalja Dham","Bhiwani, Radhe Swami Satsang ( Starmonument)","Chamunda Devi Temple","Khawja Khizr Dargah","Dhamtan Sahib Gurudwara","Shri Durga Bhawan","Panchmukhi Hamuman","Gaurhi Bhawani( Mini Kashi)","Rewari, Baba Talab Temple Area","Jind, Jayanti Devi Temple","Jhajjar, Mata Bhieshwari Devi","Rohtak, Asthal Bohar","Hisar, Agroha Dham","Shiv Kameshwar Dham","Narnaul, Dhosi Hills In Chyawan Rishi Temple","Charkhi Dadri, Ranila Jain Mandir","Bhutneshwar Temple","Baba Mastnath Temple","Mata Bhanbhori Devi","Dargah Char","Modawala Mandir","Sonipat, Mata Murti Devi Temple","Rani Talab"],"mos":{"Abhinav":[0,1,2,3,4,5],"Anjana Devi Kamboj":[6,7,8,9,10,11],"Himalaya":[12,13,14,15,16,17],"Mohit":[18,19,20,21,22,23]}},"Chandigarh":{"places":["Gurudwara Sahib Sec 8 C, Chandigarh","Shiv Mandir Sec 23, Chandigarh","Shiv Mandir Sec 8, Chandigarh","S S Jain Sabha SEC 18, Chandigarh","Gurudwara Sahib Sec 19, Chandigarh","Hanuman Mandir Sec 20, Chandigarh","Christ Church Sec 19, Chandigarh","Gurudwara Manji Sahib Manimajra, Chandigarh","Sheetla Mata Mandir Manimajra, Chandigarh","Manimesh Shiv Mandir Manimajra, Chandigarh","Sanatan Dharam Mandir Sec 11, Chandigarh","Sanatan Dharam Mandir Sec 15, Chandigarh","Arya Samaj SEC 22, Chandigarh","Christ Church Sec 18, Chandigarh","Shani Dev Mandir Sec 13, Chandigarh","Koshalender Ram Mandir Sec 19, Chandigarh","Gurudwara Sahib Sec 22, Chandigarh","Shri Krishna Radha Mandir Sec 18, Chandigarh","Laxmi Narayan Mandir Sec 20, Chandigarh","Guru Gauraknath and Hanuman Mandir Sec 19, Chandigarh","Gurudwara Sahib Sec 11, Chandigarh","Sanatan Dharam Mandir Sec 23, Chandigarh","Seva Bharti Trust SEC 29, Chandigarh","Arya Samaj SEC 7, Chandigarh","Temple SEC 7, Chandigarh","Baba Balak Nath SEC 29, Chandigarh","Temple Radha Krishna SEC 44 B, Chandigarh","Gurudwara Sahib SEC 42, Chandigarh","Gurudwara Sahib SEC 44 A, Chandigarh","Gurudwara Sahib SEC 41, Chandigarh","Shri Mahaviray Namah Mandir 27 B, Chandigarh","Gurudwara Sahib SEC 40 B, Chandigarh","Sachida Nand Mandir SEC 41 B, Chandigarh","Church SEC 41 B, Chandigarh","Gurudwara Sahib SEC 7, Chandigarh","Gurudwara Sahib SEC 35 C, Chandigarh"],"mos":{"Akash Kalta":[0,1,3,4,5,6,7,8,9,10,11,13,14],"Priya Sharma":[0,13,14,15,16,17,18,19,20,21],"Manohar":[1,2,12,15,16,17,18,19,20],"Nitin Goel":[2,3,4,5,6,7,8,9,10,11,12,21],"Amit Kumar":[22,23,24,25,26,27,28,29,30,31,32,33,34,35],"Sahil Soni":[22,23,24,25,26,27,28,29,30,31,32,33,34,35]}},"Ludhiana":{"places":["Gurudwara Charan Kanwal Sahib","Shri Kali Devi Temple, Patiala","Shree Jwalaji Temple","Baba Balak Nath Temple","Gurudwara Paonta Sahib, Sirmour","Gurudwara Sri Fatehgarh Sahib","Shri Naina Devi Temple","Shree Chamunda Devi Temple","Mata Shri Baglamukhi Temple","Tsuglagkhang Complex & Namgyal Monastery, Dharamshala","Takht Sri Kesgarh Sahib, Anandpur Sahib","Jakhu Temple (lord Hanuman)","Shree Bajreshwari Devi Temple","Hadimba Devi Temple, Manali","Gurudwara Shri Manikaran Sahib, Kullu","Gurudwara Shri Dukhniwaran Sahib, Patiala","Mata Shri Chintpurni Temple","Shree Shiv Baijnath Temple","Mata Bala Sundari Temple, Sirmour","Christ Church Shimla"],"mos":{"Devansh Kumar":[0,1,2,3,4],"Nishant Premi":[5,6,7,8,9],"Prabal Kochhar":[10,11,12,13,14],"Sahil":[15,16,17,18,19]}},"Amritsar":{"places":["Dharmant Trust, Jammu","Chinmay Mission, Ranjeet Avenue,amritsar","Gurudwara Aman Singh Baba Jeevan Singh, Circular Road,amritsar","Gurudwara Medical College, Circular Road,amritsar","Shree Ram Krishna Mandir, Ranjeet Avenue,amritsar","Gurudwara Singh Sabha, Majitha Road","Siddhivinayak Mandir, Rani Ka Bagh","St Joseph Church, Court Road,amritsar","Mata Lal Devi Mandir, Rani Ka Bagh","Gurudwara Guru Nanak Prakash, D Block Ranjeet Avenue","Central Gurudwara, Putlighar,amritsar","Gurudwara Chevvi Padshehi, Ranjeet Avenue,amritsar","Gurudwara Santokhsar Sahib, Katra Aluwalia,amritsar","Shri Durgiana Temple, Hathi Gate Chowk,amritsar","Shivala Bhaiyaan Temple, Tilak Nagar,amritsar"],"mos":{"Dipty":[0,1,2,3,4,5,6],"Harshna":[7,8,9,10,11,12,13,14]}},"Karnal":{"places":["Jain Mandeer Karnal","Gurudwara Dera KAR Sewa, Karnal","Gurudwara Budha Khera, Karnal","Hanuman Mandir Karnal","Sanatan Dharma Mandir, Karnal","Shirdi Sai Mandir, Karnal","Shri Karanswaram Mahadev Mandir, Karnal"],"mos":{"Manoj":[0,1,2,3],"Manvi Chawla":[4,5,6]}},"Jalandhar":{"places":["Gurdwara Diwan Asthan, Central Town , Jalndhar","Tirrupati Balaji Mandir, Jalandhart Cantt","St Cartholic Church, BMC Chowk","Geeta Mandir, Model Tpwn","Devi Talab Mandir, Jalandhar","Geeta Mandir, Urban Estate Phase 1","Guru Amar Das, Defence Colony, Jalandhar","Gurdwara Nanak Sahib, Bharat Colony","Church Of Divine Helper, Bharata Colony","St Mary Church, Jalandhar Cant","Ram Mandir, Defence Colony , Jalandhar","Satya Naryan Mandir, Gobindgarh Jalandhar","Jama Masjid, BMC Chowk","Shree Ram Mandir Yag Shala, Defence Colony , Jalandhar"],"mos":{"Rohit":[0,1,2,3,4,5],"Sumit":[0,1,6,7,8,9],"Udayvir":[0,1,10,11,12,13]}}},"Delhi":{"Delhi":{"places":["Moti Masjid, CP, Delhi, Delhi Central","Pracheen Hamuman Mandir, CP","Birla Mandir, CP","Sacred Heart Church, CP","Guru Dwara Rakabganj, CP","Harki Pauri, Haridwar","Kalkaji Mandir, Delhi South","Jhandewalan Mata Mandir, Delhi South","Chatarpur Mandir, Delhi South","Iskcon Temple, Delhi South","Iskcon Temple, Nehru Place","Iskon Temple, Faridabad","Shri Tapkeshwar Mahadev Mandir, Dehradun","Iskcon Temple, Noida Sector 32","Iskcon Temple, Sector 33, Noida","Shree Shiv Mandir, Greater Noida","Jhandewalan Mandir, Greater Noida","Shitala Mata Mandir, Gurgaon","Shri Jagannath Temple, Sector-11, Rohini, Delhi, Delhi North","Iskcon Temple, Sector-25, Rohini, Delhi, Delhi North"],"mos":{"Abhishek":[0],"Dikshit":[0],"Ankit Singh":[1,2,3,4],"Malay Mandi":[1,2,3,4],"Bhaarthan R":[5],"Harsh Shukla":[6,13],"Vishal Kumar":[6],"Kirti":[7,8,9],"Vijay":[7,8,9],"Krishna":[10],"Kuldeep Singh":[11],"Mithilesh":[12],"Sumit":[12],"Prince":[13],"Rishabh":[13],"Kushagra":[14,15,16],"Rahul":[14,15,16],"Prabhanshu":[17],"Rajat":[17],"Vishal Sharma":[18,19]}}},"Hyderabad":{"Bangalore":{"places":["Shree Doddabasavana Temple, Basvanguddi","Shrunagiri Shree Shanmukha Swami, R R Nagar","Iskon Temple, Mahalakshmi","Shree Rajarajeshwari Nagar Temple, R R Nagar","Bannnashakari Devi Temple","Nimishamba Temple, Kumar Swami Layout","Shree Bande Mahakali Temple, Basvanguddi","Ragigudda Anjaneya Temple, Sarakki Layout","Shrunagiri Shree Shanmukhi Swami, Rajarajeshwari","ST Mary Basilica Church, Shivaji Nagar","Shree Someshwara Temple, Halahuru","Shivoham Temple, Ramagiri","ST Barnabus Church, Ramagiri","Shree Suryanarayan Temple, Domlur","Shree Murugan Temple, Kaveri Nagar","Prasanna Swamy Temple, Mahalakshmi"],"mos":{"Abhishek Kumar":[0,1],"Anand Kishor":[2,3],"Dayananda K":[4,5],"Nilesh Vyas":[6,7],"Pankaj Keshwani":[8,9],"Rahul Jain":[10,11,12],"Vikash Sharma":[13,14,15]}},"Hyderabad":{"places":["Sree Sita Ramanjaneya Swamy Temple","St Joseph's Cathedral","Centenary Wesley Church","Baptist Church","Diocese Church CSI Main Branch","Shri Jagamatha Swami Temple","Sri Venkateswara Swamy Temple TTD","St George's Church","Iskon Temple","Sri Peddamma Thalli Temple","Dattatreya Swamy Temple","Shivalayam","Calvery Church, Hafeezpet, Hyd","Iskon Temple, Abids","Sri Ashtalakshmi Temple, Kothapeta","Sri Karmanghat Hanuman Temple, Champapet","Sri Kanch Kamakoti Peetam, Kachiguda","Birla Temple, Khairtabad,hyderabad","Masjid E Ayesha (ahle Hadees)","Masjid E Ibrahim","Masjid E Bilqis","Masjid E Mecca","Sri Annapurna Rajarajeshwara Swamy Devalayam","Masjid E Mohsin"],"mos":{"Gavireddy Venkata Reddy":[0,1,2],"Gudala Sonia":[3,4,5,12],"Mane Eswara Anjaneya Satya Surya Naidu":[6,7],"MD Zunaid":[8,9],"Mukkamalla Jahnavi Reddy":[10,11],"Pothula Nagaraju":[13,18,19],"Ravuri Divya Jyothi":[14,20,21],"Prasanna Kumari Kotte":[15,16,17,6],"Syam Prakash Harther":[22,23]}},"Vijayawada":{"places":["Sri Kanaka Durga Devi Temple, Durga Agraharam","Sri Subrahmanya Swamy Temple, Kothapeta","Sri Ramalingeswara Swamy Temple, Yanamalakuduru","Puttaparthi Sai Baba Temple, 30-22-105, Eluru Road, Sitarampuram","Gunadhala Mary Matha Church, Gunadala","Santoshi Matha Temple, Vijayawada","Anugraha Durga Devi Temple, Vijayawada","Iskcon Sri Radha Shyam Sundar Mandir, Amaravati Karakatta Road, Undavalli","Sai Baba Temple, Currency Nagar","Shri Gayatri Ammavari Temple, Vijayawada","Saraswati Devi Temple, Vijayawada","Sri Daasaanjaneya Swamy Vaari Temple, Machavaram, Eluru Road, Maruthi Nagar","Dwaraka Sri Venkateswara Swamy Temple","Maranatha Temple(church), Vijayawada","Sri Kanyaka Parameswari Temple, Vijayawada","Sri Venkateswara Swamy Temple, Labbipet","Kalki Aalayam, Durga Agraharam, Governorpet"],"mos":{"K Prem Kumar":[0,1,2,3,4,5,6,7],"Prasad Vanga":[5,6,7,8,9,10,11,12],"Uma Chapa":[13,14,15,16,0,1,2,3,8],"Vaddadi Venkatesh":[9,10,11,12,13,14,15,16,4]}}},"Jaipur":{"Kota":{"places":["Shivpuri Dham, Kota","Raktiya Bheru Ji, Kota","AC Wale Ganesh Ji, Kota","Mathura Dheesh Ji, Kota","Shri Sateshvar Mandir, Kota","Nag Nangin Mandir, Kota","Sankat Mochan Hanuman Aerodram, Kota","Maa Gayatri Mandir, Kota","Ayyapa Temple, Kota","Shri Durga Mandir, Kota","Radha Krishna Mandir, Kota","Manshapuran Hanuman Keshavpura, Kota","Ram Janki Mandir, Kota","Shri Dhokde Wale Hanuman Mandir Opp AC Wale Ganesh Ji, Kota","Gurudwara Dadawadi, Kota","Gurudwara Nayapura, Kota","Trikuta Mata Mandir, Kota","Gurudwara Badgaon, Kota","Bhora Communitee Masjid, Kota","Sai Baba Mandir, Kota","Geeta Satsangh Ashram Samiti, Kota","Khade Ganesh Ji -, Kota"],"mos":{"Abhishek Pawar":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],"Pankaj":[15,16,17,18,19,20,21]}},"Jodhpur":{"places":["Barmer, Shiv Shakti Dham","Geetanjali School Branch, Mehrangarh Fort Temple","Borunda, Ganesh Mandir","Borunda, Shri Veer Hanuman Mandir Seva Samiti Borunda","Hanwant School, Pal Balaji Mandir","Shastri Nagar, Gurudwara Shri Guru TEJ Bahadur Sahib","Sujangarh, Salasar Mandir","Sujangarh, Bhihari JI Temple","Ssps, Bikaner, Karni Mata Temple","Bhojasar Chhota, Shree Balalji Hanuman Mandir"],"mos":{"Arti Sharma":[0,1,2,3,4,5,6,7,8,9]}},"Jaipur":{"places":["Khole K Hanumanji, Jaipur","Gurudwara, Raja Park, Jaipur","Hanumanji Mandir JAN Samiti Ashram, Jaipur","Digamber Jain Mandir, Jaipur","Govind DEV JI, Jaipur","ALL Saints Church, Jaipur","Tarkeshwar Mahadev Temple, Jaipur","Kali Mata Temple, Jaipur","Akshardham Temple, Jaipur","Iskcon Temple, Jaipur","Laxmi Narayan Mandir, Jaipur","Shri Radha Damodar Temple, Jaipur","Motidungri, Jaipur","Jharkhand Mahadev, Jaipur","Birla Mandir, Jaipur","Galta JI, Jaipur"],"mos":{"Gaurav Baghel":[0,1],"Lovish Kukreja":[2,3],"Hritik Soni":[4,5,6,7,8,9],"Ramleen Kaur":[10,11],"Saurav Sharma":[12,13],"Yash Rana":[14,15]}},"Udaipur":{"places":["Paltan Masjid, Udaipur","Bohra Ganesh Ji, Udaipur","Ambamata Mandir, Udaipur","Sanwaliya Ji (sawariya Seth) Temple, Udaipur","Shephered Memorial Church","Shri Padmanabha Swami Jain Teerth, Udaipur","Gurudwara Govind Sahib Ji, Udaipur","Sachkhand Darbar Sahib Ji, Udaipur","Mahakaleshwar Mandir, Udaipur","Shrinathji Temple (temple Board)"],"mos":{"Indrajeet Singh Biswal":[0,1,2,3,4],"Sagar Mal Jajoo":[5,6,7,8,9]}}},"Ahmedabad":{"Ahmedabad":{"places":["Iscon Temple, Iscon Cross Road Ahmedabad","Shree Vaijnath Mahadev Mandir, Sec 21, Gandhinagar","Digambar Jain Temple, C.g.road","Gangeshwer Mahadev Temple, Adajan","Vrujraameshwer Mahadev Temple, Udhna","CNI Christ Church Mirzapur, Mirjapur Road","Jalaram Mandir, Paldi","Girnar Darshan Temple, Junagadh","Shyam Mandir, VIP","Khijadaa Mandir, Jamnagar","Shwetamber Jain Temple, CG Road","Mahavir Swami Jain Mandir, Paldi","Swami Narayan Vasana Sanstha(smvs), Simada","Prem Prakash Mahadev Manidr Trust, Ghod Doad","Dwarkesh Puri Mandir, Jamnagar","Mount Carmel Cathderal, Mirjapur Road","Bhadrakali Mandir","Shree Kapila Hanuman Temple, Bhupendra Road 360001","Siddhkutir Mahadev Temple, Kapodara","Baps Swaminarayn Temple, Jamnagar","Gurdwara Gobind Dham,thaltej, SG Highway","Prernatirth Jain Derasar, Sattelite","Umiya Dham Trust, Varachha","Ram Manidr Trust, Ghod Doad","Shree Panchdev Mandir, Sec 22, Gandhinagar","Omkareshwar Mahadev Temple, Sattelite","Jain Shwetamber Murti Punjank Sangh, Athwa","Shree Ambika Niketan Trust, Athwa","Swaminarayan Temple, Hathijan","Nagarvel Hanuman Temple, Nagarvel Ahmedabad","Shankeshwar Paraswanath Jain Derasar, Sec 22, Gandhinagar","Aaradhna Bhavan, Vesu","Hemeshwar Mahadev Mandir, Jamnagar","Shree Sidhhivinayak Mandir, Sec 21, Gandhinagar","Swaminarayana Temple, Jivrajpark","Guru Nanak Gurudawra, Udhna","Ichhanath Mahadev Mandir, Athwa","Hutheesing Jain Temple, Mirjapur Road","Svms Swami Narayan Temple, Virat Nagar","Swaminarayan Temple, Sec 23, Gandhinagar","Ambaji Temple, Dindoli","Ramesht Hanumanji Mandir, Jamnagar","Gurudwara Guru Nanak Dev Ji, Sec 10, Gandhinagar","Shree Gajanan Maharaj Mandir, Gota","Mahavideh Dham Trust, Vesu","Bhidbhanjan Mahadev Mandir, Udhna","Jama Masjid, LAL Darwaja","Methodist Church, Maninagar","Hanuman Mandir, Adalaj","Siddhi Vinayak Temple, Adajan","Iscon Temple, Jamnagar","Sidi Saiyyed Jali","Satya Sahitya Mudralaya Trust, Khadia","Limbach Mata Temple, Sec 13, Gandhinagar","Baps Swami Narayan Manidir, Katargam","Tri Mandir, Jamnagar"],"mos":{"Abhishek Saini":[0,1,2,3,4],"Arun Teli":[5,6,7,8,9],"Dave Sagar Nareshbhai":[10,11,12,13,14],"Dhanishth Gaur":[15,16,17,18,19],"Drashty Sanjaykumar Agrawal":[20,21,22,23],"Faizali Hazeeali Saiyed":[24,25,26,27],"Hiral Vaghela":[28,29,30,31,32],"Kartikey Srivastava":[33,34,35,36],"Maurya Manish Ramashre":[37,38,39,40,41],"Shashank Soni":[42,43,44,45],"Solanki Karankumar Natvarlal":[46,47,48,49,50],"Udita Singh":[51,52,53,54,55]}},"Surat":{"places":["Umiya Dham Trust, Varachha","Mahavideh Dham Trust, Vesu","Ambaji Temple, Dindoli","Siddhkutir Mahadev Temple, Kapodara","Ram Manidr Trust, Ghod Doad","Bhidbhanjan Mahadev Mandir, Udhna","Swami Narayan Vasana Sanstha(smvs), Simada","Guru Nanak Gurudawra, Udhna","Aaradhna Bhavan, Vesu","Baps Swami Narayan Manidir, Katargam","Prem Prakash Mahadev Manidr Trust, Ghod Doad","Ichhanath Mahadev Mandir, Athwa","Mehedipur Balaji Mandir Althan","Jain Shwetamber Murti Punjank Sangh, Athwa","Gangeshwer Mahadev Temple, Adajan","Siddhi Vinayak Temple, Adajan","Shyam Mandir, VIP","Shree Ambika Niketan Trust, Athwa","Vrujraameshwer Mahadev Temple, Udhna"],"mos":{"Ankit Katiyar":[0,1,2,3,4,5],"Gulshan Dehariya":[6,7,8,9,10,11,12],"Rahul Rajeshbhai Vaghela":[13,14,15,16,17,18]}},"Rajkot":{"places":["Iskcon Temple Rajkot, Kalavad Rd Rajkot 360005","Shree Chamatkarik Hanuman Dham, Kalwad Road Rajkot 360001","Baps Swaminarayan Mandir Rajkot, Kalavad Rd Rajkot 360007","Shree Panchnath Mahadav Mandir, Panchnath Road Rajkot 360001","Prem Mandir Rajkot, Kalawad Rd Rajkot 360005","Trimandir Rajkot, Maliyasan Rajkot 360003","Shree Trimurti Balaji Temple, 150 Ft Ring Road Rajkot","Shree Balaji Hanuman Maharaj Tample, Karanpara Rajkot 360001","Shree Jagnath Mahadev Temple, Jagnath Plot Rajkot 360001","Shree Ramkrishna Ashram Rajkot, Dr Yagnik Rd Rajkot 360001","Shree Khodaldham Temple Rajkot, Sardar Patel Bhavan Rajkot 360004"],"mos":{"Bochiya Dineshkumar Naranbhai":[0,1],"Kishor Padiyar":[2,3,4,5,6],"Sandeep Kumar":[7,8],"Yuvraj Chandra Mauli Singh":[9,10]}},"Jamnagar":{"places":["Patel Colony, Kasturba Vikash Gruh School","Jamnagar, Vibhaji Govt School","Patel Colony, A K Doshi Mahila College","Station Road, Swaraswati Vidhya Mandir","Station Road, ITI College Jamnagar","Porbandar Main Branch, Victoria Jubeli Mothersa","Infantrylines Branch, Humantorch School OF Nursing","Naghedi, Baps Swaminarayan School","Jamnagar, Govt School Shala NO 26","Jamnagar, Govt Dental College"],"mos":{"Rajendra Ansal":[0,1,2,3,4,5,6,7,8,9]}}},"Lucknow":{"Agra":{"places":["Guru KA Taal Gurudwara, Sikandra Agra","Shri Shri Jagannath Mandir, Kamlanagar","Shree Radha Krishna Mandir, Khandari","Shree Mankameshwar Temple, Mantola Agra","Shree Khati Shyam Mandir Agra, Civil Lines Agra"],"mos":{"Aditya Sagar":[0,1],"Dushyant Singh":[2],"Nikhil Sharma":[3],"Prabal Kaushal":[4]}},"Lucknow":{"places":["Khatu Shyam, New Haidarabad","Ashiyana Gurudwara","Hanumant Dham, Hasanganj","Shri Hari Shakti Dham, Ashiyana","Hanuman Setu, University Road","Jama Masjid, Indiranagar","Hari Musjid, Babuganj","Shree Mahadev Ram Krishna Trust, Indira Nagar","Shiv Bhole Mandir, Vishal Khand","Shankat Mochan Hanuman, Ashiyana","Mankamneshwar Temple, Daliganj","Hanuman Mandir Nirala, Lucknow","Maa Chandrika Devi, Banglabazar","Shree Bade Baba Mandir, Ashiyana","Maa Vaishno Devi, Ruchi Khand","Dua Ka Ghar Church, Faizabad Road","Sai Chetna Sanathan Dharm Mandir, Hairhar Nagar Indira Nagar","Sai Mandir, Kapoorthala","Sai Ashram Trust, C-block Indira Nagar","Lok Kalayaneshwar Mahadev Mandir, Rashmi Khand","Bhootnath Temple Trust, Bhootnath Indira Nagar","Dakshinmukhi Hanuman Mandir, Hazratganj","Golacheen Mandir, Vikas Nagar","Masjid Medico, Ismailganj Lucknow","Darul Uloom Nadwa, Daliganj","Digambar Jain Temple, Amarpali Chauraha"],"mos":{"Alok Saroj":[0,1],"Ankita Tiwari":[2,3],"Deepak Verma":[4,5],"Dhananjay Pandey":[6,7],"Mohammad Kumail Zaidi":[8,9],"Mohd Aftab":[10,11],"Pankaj Ram":[12,13],"Sakshi Pal":[14,15,16],"Sarthak Saxena":[17,18],"Satender Kumar Yadav":[19,20],"Vivek Shukla":[21,22,23],"Yasharth Chauhan":[24,25]}},"Varanasi":{"places":["Tulsi Manas Mandir, Durgakund , Varanasi","Mrityunjay Mahadev Temple, Kotwali Bagh Varanasi","Baba Kinaram Krikund, Rajendravihar Varanasi","Kedar Mandir Trust, Rajendravihar Varanasi","Kshtrapaleshwar Mahadev Mandir, Durgakund , Varanasi","Mani Temple Shri Dharma Sangh Snthan, Durgakund , Varanasi","Iskon Temple, Gurudham Chauraha Durgakund","Gayatri Mata Mandir, Lahurabir","Maha Bodhi Society Temple, Sarnath","Maa Kamakhya Mandir, Kamacha , Varanasi","Jhuelala Mandir, Pandeypur","Durga Kund Mandir, Durgakund , Varanasi","Kal Bharav Mandir, Bisesserganj Varanasi","Annapurna Devi Mandir, Vishwanath Gali ,lahori Tola Varanasi","Lete Hanuman Mandir, Sangam Khetra , Prayagraj","Tirupati Balaji, Prayagraj","Jain Mandir, Prayagraj","Batuk Bhairav Mandir, Kamacha , Varanasi","Kashivshwanath Temple, Varanasi Chowk","Sankat Mochan Mandir, Saket Nagar , Varanasi","Shooltankeshwar Mahadev Temple, Madhopur ,varanasi","Vindhaychal Mandir, Vindhyachal Mirzapur","Shri Digambar/svetambar Jain Temple, Sarnath","Astha Bhuja Mandir, Vindhayachal Mirzapur","Klikhoha Mandir, Vindhayachal Mirzapur"],"mos":{"Chandra Shekhar Singh":[0,1,2,3,4,5],"Rahul Singh":[7,8,9,10],"Shivam Verma":[11,18,19,20,21,22,23,24],"Shiva Prasad":[12,13,14,15,16,17]}},"Kanpur":{"places":["Baba Anandeshwar Dham (parmat Mandir), Parmat Ghat, Civil Lines, Kanpur","Brahmavart Ghat Mandir Complex, Bithoor, Kanpur","Brahmeshwar Mahadev Mandir, Bithoor Ghat Road, Kanpur","Dhruva Teela / Dhruva Cave, Bithoor, Kanpur","Iskcon Temple (sri Sri Radha Madhav Mandir), Mainavati Marg, Bithoor Road, Kanpur","Panki Panchmukhi Hanuman Mandir, Panki Dham, Kanpur","Patthar Ghat, Bithoor, Kanpur","Ram Lala Mandir, Rawatpur Gaon, Kanpur","Shri Shri Luvkush Ashram, Bithoor, Kanpur","Sudhanshu Ashram, Bithoor, Kanpur","Valmiki Ashram / Sita Kund, Bithoor, Kanpur","Sarsaiya Ghat, Civil Lines, Kanpur","Rajeshwari Mandir, Nana Rao Ghat, Kanpur","Gurudwara Sahib Shree Kirtangadh Ji, GT Road, Gumti No. 5, Kanpur","Shri Mahavira Digambar Jain Temple, Kaushalpuri, Kanpur","IIT Kanpur Gurudwara, Gooba Gardens, Kalyanpur, Kanpur","Assembly Of God Church, Civil Lines, Kanpur","Central Methodist Church, Parade, The Mall, Kanpur","Christ Church, 37/17 The Mall, Phool Bagh, Kanpur","Emmanuel Baptist Church, Civil Lines, Kanpur","St. Francis Xavier Catholic Church, Ashok Nagar / Harsh Nagar, Kanpur","Cawnpore Pentecostal Mission Church, James Princep Street Kanpur Nagar","Cni, Gwaltoli, Gwaltoli, Kanpur","New Life Fellowship Asembly Of God, Swaroop Nagar Kanpur","Emanuel Pentecostal Church, Benjhabar Lane Swaroop Nagar Kanpur","All Souls Church, Kanpur Cantt","Seventh-day Adventist Church, Civil Lines, Kanpur","Lljm Methodist Church, Bada Chauhraha, Kanpur","The Pentecostal Mission Church, Ramadevi, Kanpur","Believers Eastern Church, Kalyanpur, Kanpur","Bethel Pentecostal Church, Govind Nagar, Kanpur","Geeta Nagar Gurudwara, Near Railway Crossing, Geeta Nagar, Kanpur","Chintaharan Hanuman Mandir, Sarvodaya Nagar, Kanpur","Dwarkadhish Temple, Kamla Tower, General Ganj, Kanpur","Geeta Mandir, Gumti No. 5, Kanpur","Jageshwar Mahadev Mandir, Nawabganj, Kanpur","Jain Glass Temple, Maheshwari Mohal, General Ganj, Kanpur","Kali Mathia Mandir, Shastri Nagar / Kakadeo, Kanpur","Kalka Mandir, Shastri Nagar, Kanpur","Kherepati Sheetla Mata Mandir, Mall Road, Phool Bagh, Kanpur","Shiv Mandir Shastri Nagar, Central Park, Shastri Nagar, Kanpur","Shri Siddhivinayak Temple, Canal Road, Dhankutti / Mirpur, Kanpur","Tapeshwari Devi Temple, Birhana Road / Patkapur, Kanpur","Vaibhav Lakshmi Mandir, Swaroop Nagar, Kanpur","Gurudwara Pandu Nagar, Pandu Nagar Kanpur","Ram Krishna Mission Ashram, Gumti No. 5, Kanpur","Sai Darbar Mandir, Baidani, Mandhana-bithoor Road, Kanpur","Shri Luv Kush Janmsthan Mandir, Bithoor, Kanpur","Shri Radha Krishna Temple (j.k. Temple), Sarvodaya Nagar, Kanpur","Shri Shri Jagganath Mandir, Bithoor, Kanpur"],"mos":{"Devesh Kumar":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"Joy Singh":[16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"Rajat Verma":[32,33,34,35,36,37,38,39,40,41,42,43],"Vishal Verma":[44,45,46,47,48,49]}},"Gorakhpur":{"places":["Hanuman Mandir, Betiahata, Gorakhpur","Gayatri Shakti Peeth, Gorakhpur","Shree Mangla Mata Mandir, Betiahata, Gorakhpur","Gorakhnath Mandir, Rajendra Nagar Gorakhpur","Geeta Vatika Mandir, Ashuran Road","Bala Ji Hanuman Mandir, Taramandal","Vishanu Mandir, Ashok Nagar"],"mos":{"Amit Kumar":[0,1,2],"Amit Singh":[0,1,2],"Payal Kaushik":[3,4,5,6],"Vaibhav Mishra":[3,4,5,6]}},"Meerut":{"places":["Gurudwara, Shastri Nagar Meerut","Sheeshe Wala Gurudwara, Meerut Cantt","GOL Mandir, Shastri Nagar Meerut","MAA Chandi Devi, Hapur","Arya Samaj Mandir, Hapur","Shri Balaji Maharaj Mandir, Hapur","Gurudwara, Hapur","Shree Hanuman Mandir, Chandi Road Hapur","Shri Baba Aughadnath Shiv Mandir, Begambagh Cantonment Meerut","Shri RAM Krishna Seva Trust (annapurna Charitable), Sadar Meerut","Iskcon Temple Shastri Nagar, Shastri Nagar Meerut","Iskcon Temple Supertech Modipuram, Supertech Modipuram, Meerut","Mansa Devi Temple, Opposite Medical College Garh Road","Shree Digambar Jain Mandir, Meerut Saket","OM Hari Shri Nath Mandir, Lalkurti Market Begumpul Meerut","Brahaspati DEV Mandir, Suraj Kund Park Meerut","Darul Uloom Deoband","Muslim Fund Trust, Deoband","Muslim Imadi Society Trust, Deoband","MAA Shri Tripur Bala Sundari Devi Mandir, Deoband","Shri Baba Balgiri Madadeo Mandir Sewa Trust, Deoband","Manav Mandir, Saharanpur","Sankalp Society, Saharanpur","Shiv Mandir, Naveen Nagar Saharanpur","Shri Balaji Dham Mandir, Saharanpur","Hanuman Tilla, Shamli","Mata Mandir, Gaushala Road Shamli","Mukhteshwar Mahadev, Shamli","Gurudwara Shree Guru Singh, Shamli","Shree Ganesh Mandir, Muzaffarnagar","Jamila Masjid, Muzaffarnagar","Jamia Islamia Arabia Madarsa Masjid, Muzaffarnagar","Shani Dham and Bala JI Mandir, Muzaffarnagar","Shree Diganber Jain, Muzaffarnagar","Balaji Dham, Muzaffarnagar"],"mos":{"Pankaj Jindal":[0,1,2,3,4,5,6,7],"Pinki Soni":[8,9,10,11,12,13,14,15],"Shubham Pandey":[16,17,18,19,20,21,22,23,24],"Vivek Bhardwaj":[25,26,27,28,29,30,31,32,33,34]}}},"Pune":{"Nagpur":{"places":["Gurudwara, Kamptee Road","ST Francis DE Sales Catheral, Mohan Nagar","Koradi Mandir","Dhammakirti Buddh Vihar, Wadi","Diksha Bhumi, Laxmi Nagar","Swami Narayan Temple, Wathoda Layout","Shri Parshunath Digambhar Jain Mandir, Sadar","Shri Maruti Mandir, Lohapur","Sumati Nath Swami Jain Mandir, Ramdaspeth","Shayam Dhham Mandir, Nandanwan","Jatashankar Devsthan, WCL Road","Durga Mata Mandir, Mankapur Road","Tajdham Pagal Khana Darbar, Chhoni Road","Shri RAM Mandir Temple, Ramnagar","Ganesh Tekdi Mandir, Ganesh Tekdi Area,railway Station","Telankhedi Hanuman Temple, Semenary Hills","Lourd Church, Semenary Hills","Iskcon Temple, Empress City","Ramna Maruti Mandir, Shri Prabhu Nagar","Buddha Vihar, Kapil Nagar Nagpur","ALL Cent Cathedrel, Kapil Nagar Nagpur","Gayatri Shaktipeeth, Ganesh Nagar","ST Anthony Catholic Church, Civil Lines Wardha","Mahadev Pura Mandir, Wardha","Shri Mata Mandir, Lohapur","Shri Hanuman Tempel, Rachana Ring Road","Buddha HAQ Parishad, Somthana","SAI Mandir, Hingna Road","Hajrat Tajjudin Baba Darga, TAJ BAG","Tirupati Balaji, Seminary Hills","ADI Shakti Shitla Mata Mandir, Bhandara","Agyaram Devi Mandir, Ganesh Peth","Tulja Bhawani Mandir, Bhandara","Adishakti Shitla Mata Mandir, Bhandara","Lakshami Narayan Mandir, Bhandara","Sarvajanik Ganpati Mahavir Samadhi Devsthan, Bhandara","Podareshwar RAM Mandir, Bajariya Area","Shri Venkatesh Mandir, Itwari","Radhakrushna Mandir, Sitabuldi","RAM Mandir, Monimpura Nagpur","Shani Mandir, Sitaburdi"],"mos":{"Aishwarya Wanjari":[0,1,2,3,4,5],"Asha Dekate":[6,7,8,9,10,11,12],"Ashlesha Bagade":[13,14,15,16,17,18],"Dyaneshwar Deshmukh":[19,20,0,21,22,23],"Payal Kuril":[24,25,26,27,28,29],"Pravin Gaidhane":[30,31,32,33,34,35],"Rohit Barde":[36,37,38,39,40]}},"Nashik":{"places":["Shri Kapaleshwar Mahadev Mandir, Panchvati Nashik","Shri Vitthal Rukmai Mandir, Panchvati Nashik","Shri Swami Samarth Kendra, Gangapur RD Nashik","Janaki Mata Mandir, Panchvati Nashik","Gurudwara Shri Gurusingh Sabha, Panchvati Nashik","Shri Jagadguru Shankarcharya Mahasansthanamah, Panchvati Nashik","Shri Someshwar Mahadev Mandir, Gangapur RD Nashik","Shrine OF THE Infant Jesus, Pune Nashik RD Nashik","DON Bosco Church, College RD Nashik","Muktidam Mandir, Mahatma Gandhi RD Nashik","Sundar Narayan Mandir, Ravivar Peth Nashik","Kalaram Mandir, Panchvati Nashik","Prachin Shri Goraram Mandir, Panchvati Nashik","Tulja Bhavni Mandir, Gangapur RD Nashik","Shri Swami Narayan Mandir, Tapovan RD Nashik","Navshya Ganpati Mandir, Gangapur RD Nashik","Restoration Revival Felloship, Kamgar Nagar Nashik","Shri Vitthal Rukmini Mandir, Anandwalli Nashik","Mahabodhi Buddha Vihar, Shivaji Chowk OLD Nashik RD","Shri Laxman Mandir, Vaishnavi Park Nashik"],"mos":{"Ajay Nikalje":[0,1,2,3,4,5,6,7,8,9,10],"Vaibhav Jadhav":[11,12,13,14,15,16,17,18,19]}},"Pune":{"places":["Shrimant Dagdusheth Halwai Ganpati Mandir, Ganpati Bhavan, 250, Budhwar Peth, Pune 411002","Kasba Ganapati, Kasba Peth, Pune","Tambdi Jogeshwari Temple, Budhwar Peth, Pune","Shree Chaturshrungi Mata, 16, Senapati Bapat Road, Chattushringi, Gokhalenagar, Pune 411016","Sarasbaug Ganpati, Sarasbaug, Pune","Shree Nageshwar Shiv Mandir, Somwar Peth, Pune 411011","Baps Shri Swaminarayan Mandir, Mumbai-bengaluru National Highway 4, Narhe-ambegaon Road, Narhe, Pune 411046","Iskcon Nvcc Pune, Katraj-kondhwa Road, Tilekar Nagar, Kondhwa Budruk, Pune 411048","Katraj Jain Temple, Aagam Mandir, Jain Mandir Road, Sai Colony, Vadgaon Budruk, Pune 411046","Shree Shatrunjay Bhaktamar Jain Swetambar Temple, 57, Katraj-kondhwa Road, Gokul Nagar, Anand Tirth Nagar, Kondhwa, Pune 411048","Venuvan Buddha Vihar, 39, Anand Nagar, Bopodi, Pune 411020","Gurudwara Sri Guru Singh Sabha, Khadki, 486, Elphinston Road, Opposite Kirloskar Company, Anupam Nagar, Khadki, Pune 411003","Gurudwara Dasmesh Darbar, 178, Deccan College Road, Jai Jawan Nagar, Dashmesh Nagar, Yerawada, Pune 411006","Gurudwara Guru Teghbahadur Saheb Ji Hadapsar, Hadapsar Gaon, Hadapsar, Pune 411028","Magarpatta Sikh Centre Gurudwara, Tilekar Vasti, North Hadapsar, Pune 411013","Gurudwara At Viman Nagar Pune, Plot No. 84, Peshwa Complex, Clover Park, Viman Nagar, Pune 411014","Tirumal Murugan Mandir Seva Trust, Aundh Pune","Shree Omkareshwar Temple, 233/241, Chandrashekhar Govind Aapte Road, Shaniwar Peth, Pune 411030","Baneshwar Mahadeo Mandir, Baner Pune","Shri 1008 Munisuvratnath Digamber Jain Mandir Chinchwad, Survey No. 248, Digambar Jain Temple Road, Empire Estate Phase 1, Chinchwad, Pcmc 411033","Nalanda Buddha Vihar, Behind Om Super Market, Yashoda Housing Society, Laxmi Society, Model Colony, Shivajinagar, Pune 411016","Gurudwara Guru Nanak Darbar Camp Pune, Pattinson Road, Camp, Pune 411001"],"mos":{"Atul Khule":[0,1,2,3],"Dnyaneshwar Jaybhay":[3,4,5,6,7,8,9],"Nikhil Kamble":[4,5,6,7,8,9],"Avdhoot Durge":[10,11,12,13,14,15],"Nitesh Aptekar":[10,11,12,13,14,15],"Sahil Jadhav":[16,17,18,19,20,21],"Kailash Thite":[17,18,19,20,21]}}},"Chennai":{"Madurai":{"places":["Meenakshi Amman Temple, Madurai","Arulmigu Subramania Swamy Temple (lord Murugan), Madurai","Our Lady Of Ransom Shrine, Madurai","Arulmigu Prasanna Venkatachalapathi Temple, Madurai","Church Of South India, Madurai & Ramnad Diocese","The Society Of St. Mary's, Madurai","Shirdi Sai Baba Temple, Madurai","Masjid Wakf, Madurai"],"mos":{"Albert":[0,1,2,3,4,5,6,7],"Prasanna":[0,1,2,3,4,5,6,7]}},"Coimbatore":{"places":["Koniamman Temple, Town Hall ,coimbatore","Perur Pateeswarar Temple","Gandipuram Murugan Temple, R S Puram","Vinayakar Temple, Eachanari,coimbat-ore","Anuvavi Subramanyam Swami Temple, Periya Thadakam","C.s.i Church, Trichy Road","St.antony's Shrine, Ramanathapuram","Sri Naga Sai Mandir, Saibaba Coil","Sri Srinivasa Perumal Temple, Siddhapudur","Vishnu Maya Temple,coimbatore, Sundakkamuthur","Sidhapudur Ayyappan Temple","Sri Arulmigu Mundhi Vinayagar Temple, Puliakulam","Sri Dhanwandhari Temple, Ramanathapuram","Sri Jaganatha Perummal Kovil, Sidhapudur","Veerpandi Mariamman Kovil, Veerapandi","St. Michael's Cathedral, Town Hall ,coimbatore","Arulmigu Sri Lakshmi Narasimha Swamy Temple, Ukkadam","Arulmigu Sri Rathna Vinayagar Temple","Kottaimedu Eshwaran Temple, Ukkadam","Sri Annapoorneshwari Temple, R S Puram"],"mos":{"Anusha M M":[0,1,2,3,4,5,6,7,8,9],"Bhaarthan R":[10,11,12,13,14,15,16,17,18,19]}},"Chennai":{"places":["SRI Chinnasadaiyamman Thirukovil, Pudupet","Ahobila Mutt, Tripilicane","CSI ALL Saint's Church, Tripilicane","Bharakath HAJ, George Town","C.u.shah Bhavan, Vepery","CSI Egmore Wesley Church, Vepery","Srilankan Bhuddist Temple, Egmore","Muthumariamman Temple, Purasaiwakkam","Ngmp Methodist Church, Periamet","Makka Masjid and Lstamic Center, Anna Salai","Arulmigu Pachayyaman Thirukovil, Komaleeswaranpet","CSI Head Quarters, Royapet","Tali Maha Shiva Kshetram, Tali,kozhikode, 673002","Sree Valayanad Devi Temple, Govindapuram, Kozhikode, 673007","Sreekanteshwara Temple, Tazhekkod, Kozhikode, 673001","Varakkal Sri Durga, Devi Temple, Westhill, Kozhikode,673005","Sree Thallikkunu Maha, Mankave, Kozhikode, 673004","Azhakodi Devi, Thiruthiyad. Kozhikode 673004","Society OF Sisters OF ST Anne ST Annes C Onvent Unit II, G N T Road Ponniammanmedu Madhavaram Chennai Chennai 600110","Adhiparasakthi Lodging, Adhiparasakthilodging Gstroad Melmaruvathur Melmaruvathur","Khasi Jaintia Presbyterian Synod Sepngi, NO 37 Abdullapuram Village Panchayat Vellore Block Vellore","Sufidar Trust, Mylapore","Masjid Mosque, Triplicane","Isckon, ECR","Santhome Basilica Church Adyar, Mylapore","All India Sai Samaj, Mylapore","Ramakrishna Mutt, Mylapore","Arulmigu Kamakshi Amman Temple, Mogapper","Sri Varasiddhi Vinayagar Temple, Anna Nagar","Valluvar Kottam, Valluvar Kottam Chennai","Tamil Nadu Religious Chairatable Trust, Nugambakkam","Vadapalani Murugan Temple","ST. Stephens Orthodox Church, Pathanamthitta","ST. Peters Malankara Catholic Church, Pathanamthitta","ST. George Orthodox Valyapalli, Pathanamthitta","Pathanamthitta Jama ATH","Sacred Heart Malankara Catholic Church, Pathanamthitta","ST. Simones Stylites Orthodo Church, Pathanamthitta","Vellorvatoom Sree Maha Devi Temple, CMC 13, Cherthala","St.mary Roman Catholic, Church, Thankey, Cherthala","St.maty Church Muttom, Muttom Market","Kreupasanam Marian Shrine, Kalavoor, Alappuzha","Christ Church, Anna Salai","Arulmigu Parthasarathyswamy Temple, Triplicane","Kapaleeshwarar Temple, Mylapore","Sree Krishna Madam, Triplicane","SRI Ganesh Mahotsav Mandal, NO 12/17 Periyanaickan Street Sowcarpet Chennai","Shri Asthalakshmi Temple, Besant Nagar","Shri Ramakrishna Math, Mylapore","Sai Baba Temple, Mylapore","Tirumala Tirupati Devasthanam Venkateshwara Temple- Tnagar, Venkatanarayana Road, T Nagar, Chennai"],"mos":{"Arunprasath":[0,1,2,3,4,5,6,7,8,9,10,11],"Atheeth":[0,1,2,3,4,5,6,7,8,12,13,14,15,16,17],"Branch Team":[18,19,20],"Parivarthanam":[21,22,23,24,25,26],"Unni Krishnan":[24,25,26,38,39,40,41,42,43,44,45],"Rakesh":[27,28,29,30,31],"Aravind":[29,30,31,47,48,49,50],"Thushar Santhosh":[32,33,34,35,36,37],"Vijayakumar V":[42,43,44,45,46,47,48,49,50]}},"Thiruvananthapuram":{"places":["Travancore Devasom Board (administrating Many Temples In The State Of Kerala), Nandancode, Kawadiyar","Padmanabha Swamy Temple, East Fort","Udannoor Devi Temple, Maruthumkuzhi","St George Orthodox Syrian Cathedral Church, Palayam","Mateer Memorial CSI Cathedral Church, Trivandrum","Attukal Bhagavathy Temple, Manacaud","Palayam Juma Masjid, Trivandrum","Avittam Thirunal Ayyapa Temple, Manacaud","Sree Gandhari Amman Temple, Pulimoodu","Sree Bala Subramanya Swamy Temple, East Fort","Ananthankadu Nagaraja Temple, East Fort","Sree Kulashekharaperumal Sree Venkitachalapathy Devasthanam Temple, East Fort","St Josephs Roman Catholic Metropolitian Church, Palayam","\"do\""],"mos":{"Arun Krishnan U M":[0,1,2],"Litty Aenose":[3,4,5,6,7,8,9,10,11,12,13],"Maneesha Ramesan":[3,4,5,6,7,8,9,10,11,12]}},"Kochi":{"places":["Sree Pisharikavu Remple, Kozhikode","Azhakodi Devi Temple, Kozhikode","Thali Maha Siva Temple, Kozhikode","National Shine Bascilica Valarpadam, Valarpadam,kochi","Ernakkulam Temple, Ernakulam","Ravipuram Sree Krishna Temple, Ravipuram, Ernakulam","Valanjambalam Sree Devi Kshethram, Ravipuram, Ernakulam","St. Francis Xaviers Roman Caholic Church, Kathrikadavu","St. Antony Of Padua Roman Catholic Church, Kaloor, Kaloor,ernakulam","Noor Juma Masjid, Market Road Ernakulam","Madeena Majid, Pullepady"],"mos":{"Sandeep R":[0,1,2,3,4],"Vishnu V":[5,6,7,8,9,10]}},"Trichy":{"places":["SRI Renganathaswamy Temple, Srirangam, Trichy","SRI Jambugeswarar Temple, Tiruvanaikoil, Trichy","SRI Thayumanaswamy Temple, NSB Road, Trichy","SRI Mariyamman Temple, Samayapuram, Trichy","SRI Vekkaliyammman Temple, Woraiyur, Trichy","SRI Uthhamar Temple, NO1 Tollgate, Trichy","South Shiradi SAI Baba Temple, Akkaraipatti, Trichy","Lady OF Lourdes Church, Trichy","ST May’s Cathedral, Trichy"],"mos":{"Vignesh":[0,1,2,3,4,5,6,7,8]}}},"Guwahati":{"Guwahati":{"places":["Gorokhia Gokhain Than","Balaji Temple,guwahati","Kamakhya Temple, Guwahati","Satsang Vihar,guwahati","Barpeta Satra Kirtanghar","Tripurasundari Temple,agartala"],"mos":{"Arijit Banik":[0,1],"Arshad Parvez Barbhuiya":[2,3],"Bishwa Koch":[4,5]}},"Upper Assam":{"places":["Durga Mandir Sivasagar, Astc Bus Stand,sivasagar","Nirla Dham Syam Mandir, Station Charali,sivasagar","Dhekiakhowa Bornamghar, Teok, Jorhat, Assam","Auniati Satra, Teok, Jorhat, Assam","Siva Dol, Dolomukh Charali,sivasagar"],"mos":{"Probuddha Borthakur":[0,1,2,3,4]}}},"Raipur":{"Bhubaneswar":{"places":["Jagannath Temple, Puri, Odisha","Ram Mandir, Bhubaneswar, Odisha","Bata Bhuasuni Temple, Jatni","MAA Damunei Temple, Jatni","Somnath Temple, Jatni","MAA Mangala Temple, Kjatni","Nilakantheswar Temple, Kalinga Vihar","Shree Nilakantheswar, Badaraghunathpur","Sidha Mahaveer Temple, Harekrushnapur","MAA Lata Bhuasuni Temple, Gangapada","Shree Nageswara Temple, Jatani","Bhagavati Mandir, Jaydev Vihar","Rameshwaram Temple, Jaydev Vihar","RCM Jagannath Temple, Acharya Vihar","Nilakathaswar Temple, Care Hospital Road","Radhakrishnan Jiu Temple, Niladri Vihar","Ishaneswar Temple, Niladri Vihar","Hanuman Mandir, Niladri Vihar","Ram Mandir, Niladri Vihar (new Temple)","Tarini Maa Temple, Niladri Vihar","Sanicharaya Mandir, Niladri Vihar","Maa Mangala Temple, Niladri Vihar","Sailashree Vihar Jagannath Temple","Sai Temple, Infocity","Kiit Jagannath Temple, Sikhar Chandi","Patia Jagannath Temple","Kananeswar Temple, Patia","Jagannath Temple, Nandan Vihar","Raghunathpur Shiva Temple","Nandankanan Jagannath Temple","Shiddhi Vinayak Temple, Nalco","Bata Vuashuni Temple, Jatani Gate","Radhakrishna Temple, Pitapalli","Siddhaswar Temple, Niladri Vihar","Konark Sun Temple, Nimapada, Puri","Mukteswar Temple, Old Town, Bbsr","Kapileswar Temple, Old Town, Bbsr","Shri Guru Sangha Bhajan Kutir, Samatara Pur","Shrio Shri Baruneshwar Temple, Samatara Pur","Maa Bhuasuni Temple, Samatara Pur","Devi Mata Temple, Samatara Pur","Purveshwar Temple, Oldtown","Hanuman Temple, Samatara Pur","Maa Durgeswar Temple, Lingipur","Kalki Mandir, Lingipur","Shree Shree Baba Tarkeswara Nathpur Temple, Uttara","Lokanath Temple, Puri, Odisha","Rajarani Temple, Bhubaneswar, Odisha","Ananta Basudev Temple, Old Town, Bbsr","Rama Mandir, Unit 8, Bbsr","Bimala Temple, Unit 8, Bbsr","Jagannath Temple, Sundar Pada, Bbsr","Anant Basudev Temple, Old Town, Bbsr","Kedar Gouri Temple, Old Town, Bbsr","Shri Jagannath Temple, Secreteriate Back Sie, Unit 1","Shri Shri Satya Kali Temple Trust, Satya Nagar","Maa Sunadei Development and Cultural Association, Near Kalinga Stadium, Bbsr","Hanuman Temple, Unit 8, Bbsr","Omakareswar Temple, Nayapali","Sai Temple, Nilakantheswar Nagar","Jaganath Temple, Nayapali","Kapilash Temple, Dhenkanal","Jungalee Mahavir Temple, Nayapalli","Sri Shiridi Sai Temple, Nayapalli","Shyamakali Temple, Nayapalli","Shree Shree Chadrasekharpur Temple, Chandrasekharpur","Shiridi Sai Temple, Chandrasekharpur","Sakahiogopal Temple, Puri, Odisha","Maa Kali Temple, Baramunda","Jagannath Temple, Khandagiri","Maa Banadurga Temple, Unit 8, Bbsr","Jaleswar Temple, Unit 8, Bbsr","Radhakrishna Temple, Nayapalli","Mahaveer Temple, Hanspal","Omkar Jagannath Temple, Pahal","Shiva Temple, Pahal","Maa Kali Temple, Pahal","Siridi Sai Temple, BJB Nagar, Bbsr","Chausathi Yogini Temple, Bhubaneswar, Odisha","Vishnu Mandir, Saheed Nagar","Shri Saisthan Charitable Trust, Saheed Nagar","Shri Akhandalmani Charitable Trust, Saheed Nagar","Shri Sanschara Maharaj Temple, Saheed Nagar","Kanaka Durga Mandir Trust, Acharya Bihar","Shri Venkateshaya Swami Temple, Jayadev Bihar","Vishwakarma Temple Trust, Jayadev Bihar","Shri Shri Kalpataru Sevasharam, Saheed Nagar","Laxmi Narayana Temple, Nilakantha Nagar","Nilakanthesswara Temple,, Nayapalli, Unit 8, Bbsr","Tarini Temple, Nayapalli","Nilakantheswara Sanskrutika Samaithi, Nayapalli","Nilamadhaba Temple, Saheed Nagar","Kali Temple, Satya Nagar","Arch_bishop, Bhubaneswar, Odisha","Lingaraj Temple, Bhubaneswar, Odisha"],"mos":{"Ashish Kumar":[0],"Asish Kumar Behera":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,93,94],"Sabyasachee Sahoo":[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,61,62,63,64,65,66],"Asish Thapa":[34,35,36,37,38,39,40,41,42,43,44,45],"Jyoti Prasad Jena":[46,47,48,49,50,51,52,53,54,55,56,57,58,59,60],"Sarojini Rath":[67,68,69,70,71,72,73,74,75,76,94],"Suresh Kumar Sahu":[77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94]}},"Raipur":{"places":["Raipur, St. Paul Church","Raipur, Shri Teg Bahadur Gurudwara","Raipur, Ramana Mandir","Sambalpur, Maa Samleshwari Temple, Sambalpur, Odisha.","Ambikapur, Maa Mahamaya Mandir","Ambikapur, Noorani Mosque","Ambikapur, Madarsha Faizul Anwar","Ambikapur, Hanuman Mandir","Raipur, Maa Bamleshwari Temple","Raipur, Dakshin Mukhi Hanuman Mandir","Raipur, Shree Shiv Sankat Mochan Mandir","Raipur, Shree Shitla Mata Seva Samiti","Raipur, Khatu Shyam Mandir","Raipur, Baps Swami Narayan Mandir","Raipur, Shree Ram Mandir","Raipur, Shankeshwar Paraswanath Jain Mandir","Ambikapur, Maheshpur Temple (shailodbhava Period)","Raipur, Mahamaya Temple","Raipur, Dudhadhari Math Temple","Raipur, Prachin Mauli Mandir, Raipur, Chhattisgarh.","Raipur, Ayyapan Temple","Raipur, Shri Hatkeshwar Mahadev Mandir","Raipur, Sheetla Mata Mandir","Raipur, Shri Narhareshwar Mahadev Mandir","Raipur, Holy Cross Church","Raipur, Shri Guru Singh Sabha","Raipur, St. Mathew Church","Raipur, St. Joseph Cathedral","Sambalpur, Patora Jogeswar Temple","Sambalpur, ST Josephs Catholic Church","Sambalpur, Odia Baptist Church","Sambalpur, Shyama Kali Temple","Sambalpur, Radha Krishna Temple","Sambalpur, Jagganath Temple","Sambalpur, Jagganath Temple Trust","Raipur, Guru Singh Sabha Gurudwara","Raipur, Manokamna Siddh Hanuman Mandir","Raipur, TCG Church Of GOD","Raipur, Rani Sati Mandir","Raipur, Shree Maa Mahakali Mandir Trust","Raipur, Shiv Sai Mandir","Raipur, Marhi Mata Vikas Samiti","Raipur, Shiva Mandir","Raipur, Shyam Nagar Trust Gurudwara","Raipur, Jaganath Seva Samiti Telibandha","Raipur, Sureshwar Mahadev Peeth"],"mos":{"Akash Ruhama":[0,1,2],"Amit Gohil":[3],"Anand Minj":[4,5,6,7],"Ashutosh":[8],"Gourav Raisane":[9,10,11],"Jay Choudhary":[12,13,14,15],"Neeraj Kumar":[16],"Parag Neware":[17,18,19,20,21],"Prashant Shukla":[22,23,9],"Rubin Peter":[24,25,26,27],"Sabyasachi Mishra":[28,29,30,31,32,33,34],"Sanjay Singh":[35,36,37,38],"Shubham Garg":[39,40,41,42],"Shubhansh Patel":[43,44,45]}}}};
+var API='';
+var OTHER_MO='__OTHER_MO__', OTHER_PLACE='__OTHER_PLACE__';
+var QUESTIONS=[
+ ['Is a QR code displayed at the place for receiving donations?','क्या दान के लिए वहाँ QR कोड लगा है?'],
+ ['Is there a facility to receive donations through online transfer (UPI / NEFT)?','क्या ऑनलाइन ट्रांसफर (UPI / NEFT) से दान लेने की सुविधा है?'],
+ ['Does the trust / management have an account with any bank?','क्या ट्रस्ट / प्रबंधन का किसी बैंक में खाता है?'],
+ ['Is that account with a Public Sector Bank? (No = Private Sector Bank)','क्या यह खाता सरकारी (पब्लिक सेक्टर) बैंक में है? (नहीं = प्राइवेट सेक्टर बैंक)'],
+ ['Did you meet the person who takes banking decisions for the trust (President / Secretary / Treasurer)?','क्या आप ट्रस्ट के उस व्यक्ति से मिले जो बैंक का निर्णय लेता है (अध्यक्ष / सचिव / कोषाध्यक्ष)?'],
+ ['Does the place receive large donations regularly (hundi, offerings, festivals, melas)?','क्या वहाँ हुंडी, चढ़ावा, त्योहार या मेले से नियमित रूप से बड़ा दान आता है?'],
+ ['Does the trust have FDs or surplus funds that can be kept with a bank?','क्या ट्रस्ट के पास FD या अतिरिक्त धनराशि है जो बैंक में रखी जा सकती है?'],
+ ['Is the trust willing to change its present bank or consider another bank?','क्या ट्रस्ट अपना मौजूदा बैंक बदलने या दूसरा बैंक देखने को तैयार है?'],
+ ['Has the trust agreed to open an account / keep funds with Central Bank of India, or agreed to give documents?','क्या ट्रस्ट ने सेंट्रल बैंक में खाता खोलने या राशि रखने की हामी भरी, या दस्तावेज़ देने की बात हुई?'],
+ ['Conversion of Lead: has the lead been converted?','लीड कन्वर्ज़न: क्या लीड कन्वर्ट हो गई?']
+];
+var T={}, $=function(id){return document.getElementById(id);};
+function wrapOf(sel){return sel.parentNode;}
+function opts(sel,first,items,extra){
+  sel.innerHTML='';
+  var o=document.createElement('option');o.value='';o.textContent=first;sel.appendChild(o);
+  items.forEach(function(it){var o=document.createElement('option');o.value=it;o.textContent=it;sel.appendChild(o);});
+  if(extra){var e=document.createElement('option');e.value=extra[0];e.textContent=extra[1];sel.appendChild(e);}
+  sel.disabled=false;wrapOf(sel).classList.remove('dis');
+}
+function reset(sel,first){sel.innerHTML='<option value="">'+first+'</option>';sel.disabled=true;wrapOf(sel).classList.add('dis');}
+function sortA(a){return a.slice().sort(function(x,y){return x.localeCompare(y);});}
+function clearQrsb(){var g=document.getElementsByName('qrsb');for(var j=0;j<g.length;j++){g[j].checked=false;g[j].parentNode.className='';}$('qrsbBox').classList.remove('bad-t');}
+function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
+
+function todayISO(){var td=new Date(),z=function(x){return (x<10?'0':'')+x;};return td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());}
+function setVdate(){$('vdate').max=todayISO();$('vdate').min='2025-01-01';$('vdate').value=todayISO();}
+function buildQs(){
+  var box=$('qs');
+  QUESTIONS.forEach(function(q,i){
+    var n=i+1,d=document.createElement('div');d.className='q';d.id='qq'+n;
+    d.innerHTML='<div class="qt"><span class="qn">'+n+'</span><span>'+q[0]+' <span class="req">*</span></span></div>'+
+      '<div class="qh">'+q[1]+'</div>'+
+      '<div class="yn"><label><input type="radio" name="q'+n+'" value="Yes">Yes / हाँ</label>'+
+      '<label><input type="radio" name="q'+n+'" value="No">No / नहीं</label></div>'+
+      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acno">Account No / खाता संख्या <span class="req">*</span></label><input type="text" id="acno" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Account number / खाता संख्या"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"><label class="f" style="margin-top:12px">Has the QR Code / Sound Box been delivered? / क्या QR कोड / साउंड बॉक्स दे दिया गया है? <span class="req">*</span></label><div class="yn" id="qrsbBox"><label><input type="radio" name="qrsb" value="Yes">Yes / हाँ</label><label><input type="radio" name="qrsb" value="No">No / नहीं</label></div></div>':'')+
+      (n===4?'<div class="na-note">Not applicable, as the trust has no bank account. / लागू नहीं, क्योंकि ट्रस्ट का कोई बैंक खाता नहीं है।</div>':'');
+    box.appendChild(d);
+  });
+  box.addEventListener('change',function(e){
+    if(e.target.type!=='radio')return;
+    var grp=document.getElementsByName(e.target.name);
+    for(var k=0;k<grp.length;k++){var r=grp[k];r.parentNode.className=r.checked?(r.value==='Yes'?'on-yes':'on-no'):'';}
+    var qd=e.target.closest?e.target.closest('.q'):e.target.parentNode.parentNode.parentNode;qd.classList.remove('bad-q');
+    if(e.target.name==='qrsb'){$('qrsbBox').classList.remove('bad-t');}
+    if(e.target.name==='q10'){
+      var cb=$('convBox');
+      if(e.target.value==='Yes'){cb.classList.remove('hidden');var td=new Date(),z=function(x){return (x<10?'0':'')+x;};$('acdate').max=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());$('acdate').min='2000-01-01';}
+      else{cb.classList.add('hidden');$('acno').value='';$('acdate').value='';$('acno').classList.remove('bad');$('acdate').classList.remove('bad');clearQrsb();}
+    }
+    if(e.target.name==='q3'){
+      var q4=$('qq4');
+      if(e.target.value==='No'){q4.classList.add('na');q4.classList.remove('bad-q');var g=document.getElementsByName('q4');for(var j=0;j<g.length;j++){g[j].checked=false;g[j].parentNode.className='';}}
+      else q4.classList.remove('na');
+    }
+    progress();
+  });
+}
+
+var MOR='https://script.google.com/macros/s/AKfycbwH2oI-XhI4mqASaU1QtpEvEg5nYXypmQju8WF3yKm4FnvXTkNx4H4jeqq0pLRH3jBT/exec';
+var BANKS=['Central Bank of India','State Bank of India','Punjab National Bank','Bank of Baroda','Canara Bank','Union Bank of India','Bank of India','Indian Bank','Indian Overseas Bank','UCO Bank','Bank of Maharashtra','Punjab & Sind Bank','HDFC Bank','ICICI Bank','Axis Bank','Kotak Mahindra Bank','IndusInd Bank','IDFC First Bank','Yes Bank','Federal Bank','Bandhan Bank','Co-operative Bank','NBFC / Housing Finance Co.','Other bank','No bank / None'];
+var YN={t:'yn'};
+function B(l){return {t:'sel',o:BANKS,l:l};}
+function N(l,ph){return {t:'num',l:l,ph:ph||'Number / संख्या'};}
+function M(o,l){return {t:'multi',o:o,l:l};}
+function X(ph,l,opt){return {t:'txt',ph:ph,l:l,opt:opt};}
+function O(o,l){return {t:'one',o:o,l:l};}
+var STAFF=[N('Number of staff / कर्मचारियों की संख्या'),B('Salary account bank / सैलरी अकाउंट किस बैंक में')];
+var CATS=[
+{k:'ARPAN',s:'ARPAN',n:'Religious place visited / विज़िट किया गया धार्मिक स्थल'},
+{k:'Builders',s:'Builder',n:'Name of Builder / बिल्डर का नाम',q:[
+ ['Name of the project and RERA number?','प्रोजेक्ट का नाम और RERA नंबर?',[X('Project name / प्रोजेक्ट का नाम'),X('RERA number (if available) / अगर हो तो','',1)]],
+ ['How many units are still unsold?','कितनी यूनिट अभी बिकनी बाकी हैं?',[N()]],
+ ['With which bank is the home loan tie-up?','होम लोन टाई-अप किस बैंक से है?',[B()]],
+ ['In which bank is the project account?','प्रोजेक्ट अकाउंट किस बैंक में है?',[B()]],
+ ['Are they ready for a tie-up with our bank?','क्या वे हमारे बैंक से टाई-अप के लिए तैयार हैं?',[YN]]]},
+{k:'Vehicle Dealers',s:'Vehicle Dealer',n:'Name of Dealer / डीलर का नाम',q:[
+ ['Which vehicles do they sell?','कौन से वाहन बेचते हैं?',[M(['2 Wheeler','4 Wheeler','Commercial','Tractor','EV'])]],
+ ['How many vehicles are sold in a month?','महीने में कितने वाहन बिकते हैं?',[N()]],
+ ['Which bank / NBFC gives the finance at present?','अभी फाइनेंस किस बैंक / NBFC से होता है?',[B()]],
+ ['In which bank is the current account?','करंट अकाउंट किस बैंक में है?',[B()]],
+ ['Are they ready for a vehicle loan tie-up?','क्या वे व्हीकल लोन टाई-अप के लिए तैयार हैं?',[YN]]]},
+{k:'TASC',s:'TASC',n:'Name of Institution / संस्था का नाम',q:[
+ ['Type of institution?','संस्था का प्रकार?',[O(['Trust','Association','Society','Club','Other'])]],
+ ['How many members are there?','कितने सदस्य हैं?',[N()]],
+ ['In which bank is the account?','खाता किस बैंक में है?',[B()]],
+ ['Surplus funds / FD (Rs in lakh)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Rs in lakh / लाख में')]],
+ ['Are they ready to open an account or FD with us?','क्या वे हमारे यहाँ खाता या FD के लिए तैयार हैं?',[YN]]]},
+{k:'Transport Operators',s:'Transport Operator',n:'Name of Transport Operator / ट्रांसपोर्ट ऑपरेटर का नाम',q:[
+ ['How many vehicles do they own?','कितने वाहन हैं?',[N()]],
+ ['Do they plan to buy new vehicles? How many?','क्या नए वाहन लेने की योजना है? कितने?',[N('Write 0 if no plan / योजना न हो तो 0 लिखें')]],
+ ['Which bank / NBFC has given the present vehicle loan?','अभी व्हीकल लोन किस बैंक / NBFC से है?',[B()]],
+ ['Drivers / staff and their salary account?','ड्राइवर / कर्मचारी और उनका सैलरी अकाउंट?',STAFF],
+ ['Do they need FASTag or a current account?','क्या FASTag या करंट अकाउंट की ज़रूरत है?',[O(['FASTag','Current account','Both','None'])]]]},
+{k:'Schools',s:'School',n:'Name of School / स्कूल का नाम',q:[
+ ['How many students are there?','कितने विद्यार्थी हैं?',[N()]],
+ ['How are the fees collected?','फीस कैसे ली जाती है?',[M(['Cash','Online / UPI','At bank','Cheque'])]],
+ ['In which bank is the school account?','स्कूल का खाता किस बैंक में है?',[B()]],
+ ['Staff and their salary account?','कर्मचारी और उनका सैलरी अकाउंट?',STAFF],
+ ['Do they need a bus or building loan?','क्या बस या बिल्डिंग लोन की ज़रूरत है?',[O(['Bus loan','Building loan','Both','None'])]]]},
+{k:'Colleges',s:'College',n:'Name of College / कॉलेज का नाम',q:[
+ ['How many students are there?','कितने विद्यार्थी हैं?',[N()]],
+ ['How are the fees collected, and in which bank?','फीस कैसे ली जाती है और किस बैंक में?',[M(['Cash','Online / UPI','At bank','Cheque']),B('Fee account bank / फीस किस बैंक में')]],
+ ['Staff and their salary account?','कर्मचारी और उनका सैलरी अकाउंट?',STAFF],
+ ['With which bank is the education loan tie-up?','एजुकेशन लोन टाई-अप किस बैंक से है?',[B()]],
+ ['Will they allow an account opening camp on campus?','क्या कैंपस में खाता खोलने का कैंप लगाने देंगे?',[YN]]]},
+{k:'Hospitals',s:'Hospital',n:'Name of Hospital / अस्पताल का नाम',q:[
+ ['How many beds are there?','कितने बेड हैं?',[N()]],
+ ['In which bank is the current account?','करंट अकाउंट किस बैंक में है?',[B()]],
+ ['Staff and their salary account?','कर्मचारी और उनका सैलरी अकाउंट?',STAFF],
+ ['Which bank has given the QR / POS machine?','QR / POS मशीन किस बैंक की है?',[B()]],
+ ['Do they need an equipment or building loan?','क्या उपकरण या बिल्डिंग लोन की ज़रूरत है?',[O(['Equipment loan','Building loan','Both','None'])]]]},
+{k:'Trusts',s:'Trust',n:'Name of Trust / ट्रस्ट का नाम',q:[
+ ['What is the work of the trust?','ट्रस्ट का काम क्या है?',[M(['Religious','Education','Health','Social service','Other'])]],
+ ['In which bank is the account?','खाता किस बैंक में है?',[B()]],
+ ['Surplus funds / FD (Rs in lakh)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Rs in lakh / लाख में')]],
+ ['How are donations received?','दान कैसे आता है?',[M(['Cash','QR code','Online / NEFT','Cheque'])]],
+ ['Are they ready for an account, FD or QR code with us?','क्या वे हमारे यहाँ खाता, FD या QR कोड के लिए तैयार हैं?',[YN]]]},
+{k:'Chartered Accountants',s:'Chartered Accountant',n:'Name of CA / Firm / सीए या फर्म का नाम',q:[
+ ['About how many clients do they have?','लगभग कितने क्लाइंट हैं?',[N()]],
+ ['Who are most of the clients?','ज़्यादातर क्लाइंट कौन हैं?',[M(['Traders','MSME','Professionals','Companies','Individuals'])]],
+ ['To which bank do they send loan cases at present?','अभी लोन के लिए किस बैंक में भेजते हैं?',[B()]],
+ ['Will they refer clients to us?','क्या वे हमें क्लाइंट रेफर करेंगे?',[YN]],
+ ['Does any client need a loan now?','क्या अभी किसी क्लाइंट को लोन चाहिए?',[YN]]]},
+{k:'Financial Consultants',s:'Financial Consultant',n:'Name of Consultant / कंसल्टेंट का नाम',q:[
+ ['Which products do they deal in?','कौन से प्रोडक्ट का काम करते हैं?',[M(['Home loan','Vehicle loan','MSME loan','Insurance','Mutual fund'])]],
+ ['How many cases do they do in a month?','महीने में कितने केस करते हैं?',[N()]],
+ ['With which bank / NBFC do they work at present?','अभी किस बैंक / NBFC के साथ काम है?',[B()]],
+ ['Are they interested in working with us?','क्या वे हमारे साथ काम करना चाहते हैं?',[YN]],
+ ['Is any case ready now?','क्या अभी कोई केस तैयार है?',[YN]]]},
+{k:'Other',s:'Other',n:'Name of place / firm / जगह या फर्म का नाम',q:[
+ ['What type of place is it?','यह किस प्रकार की जगह है?',[X('Hotel, petrol pump, factory, housing society…')]],
+ ['What is their work / business?','उनका काम / व्यवसाय क्या है?',[X('Work or business / काम या व्यवसाय')]],
+ ['In which bank is the account?','खाता किस बैंक में है?',[B()]],
+ ['Staff and their salary account?','कर्मचारी और उनका सैलरी अकाउंट?',STAFF],
+ ['What do they need?','उन्हें क्या ज़रूरत है?',[M(['Current account','Salary accounts','QR / POS','Loan','FD','Nothing now'])]]]}
+];
+var PRODUCTS=['Current account','Savings / Salary accounts','TASC account','FD / Deposit','Home loan','Vehicle loan','Education loan','MSME / Business loan','QR / POS','Tie-up','Other'];
+var RESULT=[
+ ['Whom did you meet?','आप किनसे मिले?',[X('Name / नाम'),{t:'sel',o:['Owner / Partner / Director','President / Secretary / Trustee','Principal / Administrator','Manager','Accountant / Finance officer','Staff','Other'],l:'Designation / पद'},{t:'tel',ph:'10 digit mobile (optional / वैकल्पिक)',opt:1}]],
+ ['What was their response?','उनका जवाब क्या रहा?',[O(['Ready / तैयार हैं','Interested, will decide later / बाद में बताएँगे','Not interested / मना किया','Decision-maker not met / निर्णय लेने वाले नहीं मिले'])]],
+ ['Was a lead received?','क्या लीड मिली?',[YN],[M(PRODUCTS,'Product / प्रोडक्ट'),N('Expected amount, Rs in lakh / अनुमानित राशि, लाख में','Rs in lakh / लाख में')]],
+ ['Has an account been opened or a tie-up done?','क्या खाता खुला या टाई-अप हुआ?',[YN],[O(['Account opened','Tie-up done','Both'],'What was done / क्या हुआ'),{t:'txt',ph:'Account number / खाता संख्या',l:'Account No (if account opened) / खाता संख्या',opt:1,ac:1},{t:'date',l:'Date / तारीख'}]],
+ ['Next follow-up date','अगली फॉलो-अप तारीख',[{t:'date',opt:1,fut:1,l:'Optional / वैकल्पिक'}]]
+];
+var cat='',DATA={},ROWS=[],photo=null,shot=null,outBlob=null,serial=1;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function C(){for(var i=0;i<CATS.length;i++)if(CATS[i].k===cat)return CATS[i];return null;}
+function slug(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+
+/* one answer field; returns its element. Values are read back by getF(id) */
+function field(id,f){
+  var w=el('div','fld');w.id='w_'+id;w._f=f;
+  if(f.l)w.appendChild(el('span','sl',f.l));
+  if(f.t==='yn'||f.t==='one'||f.t==='multi'){
+    var g=el('div',f.t==='yn'?'yn':'chips'),o=f.t==='yn'?['Yes','No']:f.o;
+    o.forEach(function(v,i){var L=el('label'),n=el('input');n.type=f.t==='multi'?'checkbox':'radio';n.name=id;n.value=v;n.id=id+'_'+i;
+      L.appendChild(n);L.appendChild(document.createTextNode(f.t==='yn'?(v==='Yes'?'Yes / हाँ':'No / नहीं'):v));g.appendChild(L);});
+    g.addEventListener('change',function(){paint(g,f.t);g.classList.remove('bad-t');});
+    w.appendChild(g);
+  }else if(f.t==='sel'){
+    var b=el('div','sel'),q=el('select');q.id=id;q.setAttribute('aria-label',f.l||'Select bank');b.appendChild(q);w.appendChild(b);
+    opts(q,f.o===BANKS?'Select bank / बैंक चुनें':'Select / चुनें',f.o);
+  }else{
+    var n=el('input');n.id=id;n.type=f.t==='num'?'number':f.t==='tel'?'tel':f.t==='date'?'date':'text';
+    if(f.t==='num'){n.min=0;n.step='any';n.inputMode='decimal';}
+    if(f.t==='date'){if(f.fut)n.min=todayISO();else n.max=todayISO();}
+    if(f.ac)n.inputMode='numeric';
+    n.maxLength=f.t==='tel'?10:f.ac?18:200;if(f.ph)n.placeholder=f.ph;n.setAttribute('aria-label',f.l||f.ph||'Answer');
+    w.appendChild(n);
+  }
+  w.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad');});
+  return w;
+}
+function paint(g,t){[].forEach.call(g.querySelectorAll('input'),function(r){r.parentNode.className=!r.checked?'':t==='yn'?(r.value==='Yes'?'on-yes':'on-no'):'on';});}
+function getF(id){
+  var w=$('w_'+id);if(!w)return '';var t=w._f.t;
+  if(t==='yn'||t==='one'||t==='multi')return [].map.call(w.querySelectorAll('input:checked'),function(r){return r.value;}).join(', ');
+  return $(id).value.trim();
+}
+function okF(id){
+  var f=$('w_'+id)._f,v=getF(id);
+  if(!v)return !!f.opt;
+  if(f.t==='num')return isFinite(+v)&&+v>=0&&(/lakh/.test((f.l||'')+f.ph)||+v%1===0);
+  if(f.t==='tel')return /^[6-9]\d{9}$/.test(v);
+  if(f.ac)return /^\d{9,18}$/.test(v.replace(/\s/g,''));
+  if(f.t==='date')return f.fut?v>=todayISO():v<=todayISO()&&v>='2000-01-01';
+  return true;
+}
+function markF(id){var w=$('w_'+id),g=w.querySelector('.yn,.chips');(g||$(id)).classList.add(g?'bad-t':'bad');if(g&&g.classList.contains('yn'))[].forEach.call(g.children,function(l){l.style.borderColor='#E9A39C';});}
+function render(box,list,pre){
+  box.textContent='';
+  list.forEach(function(q,i){
+    var d=el('div','q'),h=el('div','qt');h.appendChild(el('span','qn',i+1));
+    var opt=q[2].every(function(f){return f.opt;}),t=el('span','',q[0]+' ');if(!opt)t.appendChild(el('span','req','*'));h.appendChild(t);
+    d.appendChild(h);d.appendChild(el('div','qh',q[1]));
+    q[2].forEach(function(f,j){d.appendChild(field(pre+(i+1)+'_'+j,f));});
+    if(q[3]){
+      var s=el('div','sub2 hidden');s.id=pre+(i+1)+'_sub';
+      q[3].forEach(function(f,j){s.appendChild(field(pre+(i+1)+'_s'+j,f));});d.appendChild(s);
+      d.querySelector('.yn').addEventListener('change',function(e){s.classList.toggle('hidden',e.target.value!=='Yes');});
+    }
+    box.appendChild(d);
+  });
+}
+/* ids that must be answered now, in screen order, with their question text */
+function active(){
+  var r=[];
+  function add(list,pre){list.forEach(function(q,i){
+    q[2].forEach(function(f,j){r.push([pre+(i+1)+'_'+j,q[0]+(f.l&&q[2].length>1?' ('+f.l.split(' / ')[0]+')':'')]);});
+    if(q[3]&&getF(pre+(i+1)+'_0')==='Yes')q[3].forEach(function(f,j){r.push([pre+(i+1)+'_s'+j,(f.l||f.ph).split(' / ')[0]]);});
+  });}
+  if(cat&&cat!=='ARPAN'&&!closed()){add(C().q,'c');add(RESULT,'r');}
+  return r;
+}
+function closed(){var v=getF('st');return cat&&cat!=='ARPAN'&&!!v&&v.indexOf('Functioning')!==0;}
+
+CATS.forEach(function(c){var b=el('button','',c.k);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){setCat(c.k);});$('cats').appendChild(b);});
+(function(){var w=field('st',O(['Functioning / चालू','Closed / बंद','Address wrong / पता गलत']));w.style.margin='0';$('status').className='';$('status').appendChild(w);w.addEventListener('change',layout);})();
+buildQs();
+
+function setCat(k){
+  if(k===cat)return;cat=k;
+  [].forEach.call($('cats').children,function(b){var on=b.textContent===k;b.className=on?'on':'';b.setAttribute('aria-pressed',on);});
+  $('cats').classList.remove('bad-t');
+  var st=$('w_st').querySelectorAll('input');[].forEach.call(st,function(r){r.checked=false;});paint($('w_st').querySelector('.chips'),'one');
+  if(k&&k!=='ARPAN'){render($('cqB'),C().q,'c');render($('resB'),RESULT,'r');$('cqT').textContent=k+' - Questions';}
+  clearArpan();$('outcome').value='';$('err').textContent='';
+  layout();fillPlace();
+}
+function layout(){
+  var a=cat==='ARPAN',o=!!cat&&!a,cl=closed();
+  $('wm').classList.toggle('hidden',!a);$('qs').classList.toggle('hidden',!a);
+  $('cq').classList.toggle('hidden',!o||cl);$('res').classList.toggle('hidden',!o||cl);
+  $('statusBox').classList.toggle('hidden',!o);$('placeBox').classList.toggle('hidden',!cat);
+  $('nOut').textContent=a?3:cl?2:4;$('nPh').textContent=a?4:cl?3:5;
+  $('outS').textContent=cl?'विज़िट का संक्षिप्त परिणाम (write what you found / क्या मिला लिखें)':'विज़िट का संक्षिप्त परिणाम (optional / वैकल्पिक)';
+  progress();
+}
+function clearArpan(){
+  var rs=document.querySelectorAll('#qs input[type=radio]');for(var k=0;k<rs.length;k++){rs[k].checked=false;rs[k].parentNode.className='';}
+  var b=document.querySelectorAll('#qs .bad-q');for(k=0;k<b.length;k++)b[k].classList.remove('bad-q');
+  $('qq4').classList.remove('na');$('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';clearQrsb();
+}
+function fillPlace(){
+  var z=$('zone').value,c=$('cac').value,m=$('mo').value,k=C();
+  ['placeOther','addrOther','addr'].forEach(function(i){$(i).classList.add('hidden');});$('placeOther').value='';$('addrOther').value='';ROWS=[];
+  $('placeSel').classList.toggle('hidden',cat==='Other');
+  if(k)$('placeL').textContent=k.n;
+  if(cat==='Other'){reset($('place'),'Select');$('placeOther').classList.remove('hidden');$('addrOther').classList.remove('hidden');progress();return;}
+  reset($('place'),m?'Select / चुनें':'Select your name first / पहले अपना नाम चुनें');
+  if(!k||!z||!c||!m){progress();return;}
+  if(cat==='ARPAN'){
+    var P=T[z][c],l=m===OTHER_MO?P.places:P.mos[m].map(function(i){return P.places[i];});
+    opts($('place'),'Select religious place',sortA(l),[OTHER_PLACE,'Other religious place (not in the list)']);progress();return;
+  }
+  reset($('place'),'Loading… / लोड हो रहा है…');
+  var want=c+'|'+cat;
+  load(c).then(function(d){
+    if($('cac').value+'|'+cat!==want||!$('mo').value)return;
+    ROWS=d.filter(function(r){return r[0]===cat;});
+    opts($('place'),ROWS.length?'Select from '+ROWS.length+' names / नाम चुनें':'No names in the list / सूची में नाम नहीं',ROWS.map(function(r){return r[1];}),[OTHER_PLACE,'Other (name not in the list) / सूची में नहीं']);
+    if(PENDING){$('place').value=PENDING;PENDING='';$('place').dispatchEvent(new Event('change'));}
+    progress();
+  }).catch(function(){
+    if($('cac').value+'|'+cat!==want)return;
+    opts($('place'),'List did not load / सूची नहीं खुली',[],[OTHER_PLACE,'Other (type the name) / नाम लिखें']);
+  });
+}
+var PENDING='';
+function load(c){
+  if(!DATA[c])DATA[c]=fetch('data/'+slug(c)+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(e){delete DATA[c];throw e;});
+  return DATA[c];
+}
+$('zone').addEventListener('change',function(){
+  var z=this.value;
+  if(z)opts($('cac'),'Select CAC',sortA(Object.keys(T[z])));else reset($('cac'),'Select CAC');
+  reset($('mo'),'Select your name');$('moOther').classList.add('hidden');fillPlace();stampSoon();
+});
+$('cac').addEventListener('change',function(){
+  var z=$('zone').value,c=this.value;
+  if(c){opts($('mo'),'Select your name',sortA(Object.keys(T[z][c].mos)),[OTHER_MO,'Other (my name is not in the list)']);load(c).catch(function(){});}else reset($('mo'),'Select your name');
+  $('moOther').classList.add('hidden');fillPlace();stampSoon();
+});
+$('mo').addEventListener('change',function(){
+  $('moOther').classList.toggle('hidden',this.value!==OTHER_MO);fillPlace();stampSoon();
+  try{if(this.value&&this.value!==OTHER_MO)localStorage.setItem('mor_me',JSON.stringify([$('zone').value,$('cac').value,this.value]));}catch(e){}
+});
+$('place').addEventListener('change',function(){
+  var o=this.value===OTHER_PLACE,v=this.value,r=ROWS.filter(function(x){return x[1]===v;})[0];
+  $('placeOther').classList.toggle('hidden',!o);$('addrOther').classList.toggle('hidden',!o||cat==='ARPAN');
+  $('placeOther').placeholder=cat==='ARPAN'?'Name and location of the place / स्थल का नाम और जगह':'Name / नाम';
+  $('addr').classList.toggle('hidden',!r);if(r)$('addr').textContent=r[2]||'Address not available / पता उपलब्ध नहीं';
+  progress();stampSoon();
+});
+['zone','cac','mo','place','moOther','placeOther','addrOther','outcome'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');progress();if(/Other$/.test(id))stampSoon();});});
+$('frm').addEventListener('input',progress);$('frm').addEventListener('change',progress);
+
+function moName(){return $('mo').value===OTHER_MO?$('moOther').value.trim():$('mo').value;}
+function placeName(){return cat==='Other'||$('place').value===OTHER_PLACE?$('placeOther').value.trim():$('place').value;}
+function address(){
+  if(cat==='Other'||$('place').value===OTHER_PLACE)return $('addrOther').value.trim();
+  var r=ROWS.filter(function(x){return x[1]===$('place').value;})[0];return r?r[2]:'';
+}
+function missing(){
+  var m=[];
+  function need(id,ok){if(!ok)m.push(id);}
+  var vd=$('vdate').value;need('vdate',/^\d{4}-\d{2}-\d{2}$/.test(vd)&&vd<=todayISO()&&vd>='2025-01-01');
+  need('zone',$('zone').value);need('cac',$('cac').value);need('mo',$('mo').value);
+  if($('mo').value===OTHER_MO)need('moOther',$('moOther').value.trim());
+  need('cats',cat);
+  if(cat){
+    if(cat!=='Other')need('place',$('place').value);
+    if(cat==='Other'||$('place').value===OTHER_PLACE){need('placeOther',$('placeOther').value.trim());if(cat!=='ARPAN')need('addrOther',$('addrOther').value.trim());}
+    if(cat!=='ARPAN')need('f:st',getF('st'));
+  }
+  if(cat==='ARPAN'){
+    for(var i=1;i<=10;i++){if(i===4&&val('q3')==='No')continue;need('qq'+i,val('q'+i));}
+    if(val('q10')==='Yes'){need('acno',/^\d{9,18}$/.test($('acno').value.replace(/\s+/g,'')));var d=$('acdate').value;need('acdate',d&&d<=todayISO()&&d>='2000-01-01');need('qrsbBox',val('qrsb'));}
+  }
+  active().forEach(function(a){need('f:'+a[0],okF(a[0]));});
+  if(getF('r4_0')==='Yes'&&/Account|Both/.test(getF('r4_s0'))&&!closed()&&cat!=='ARPAN'&&!getF('r4_s1')&&m.indexOf('f:r4_s1')<0)m.push('f:r4_s1');
+  if(closed())need('outcome',$('outcome').value.trim());
+  need('camBtn',outBlob);
+  if(outBlob)need('locBtn',geo||gTry>=2);
+  if(gBusy&&m.indexOf('locBtn')<0)m.push('locBtn');
+  return m;
+}
+function progress(){
+  var m=missing(),tot=7+(cat==='ARPAN'?10:cat&&!closed()?active().length:2),p=Math.max(0,Math.min(100,Math.round(100*(1-m.length/tot))));
+  if(!m.length)p=100;else if(p>99)p=99;
+  $('progB').style.width=p+'%';$('progN').textContent=p+'%';
+  var f=m[0]||'';
+  $('progT').textContent=!m.length?'Ready to submit':/^(vdate|zone|cac|mo|moOther|cats|place|placeOther|addrOther|f:st)$/.test(f)?'Visit details':f==='camBtn'?'Photo is pending':f==='locBtn'?'Location is pending':/^f:r/.test(f)?'Result of the visit':f==='outcome'?'Brief outcome':(cat||'')+' questions';
+}
+
+/* photo: camera, shrink to 800 px, strip with place, address, lat-long, time */
+var geo=null,gaddr='',gTry=0,gBusy=false,gRun=0;
+function getGeo(){
+  return new Promise(function(done){
+    if(!navigator.geolocation)return done('no');
+    var best=null,end=false,w,fin=function(e){if(end)return;end=true;clearTimeout(t);try{navigator.geolocation.clearWatch(w);}catch(x){}done(best||e||'no');};
+    var t=setTimeout(function(){fin('time');},15000);
+    w=navigator.geolocation.watchPosition(function(p){
+      if(!best||p.coords.accuracy<best[2])best=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];
+      if(best[2]<=30)fin();
+    },function(e){if(e.code===1||!best)fin(e.code===1?'deny':'no');},{enableHighAccuracy:true,timeout:14000,maximumAge:0});
+  });
+}
+function withTime(p,ms){return Promise.race([p,new Promise(function(r,j){setTimeout(function(){j(new Error('time'));},ms);})]);}
+function locate(){
+  var run=++gRun;gBusy=true;geo=null;gaddr='';$('locBtn').classList.add('hidden');$('phMsg').textContent='Getting location… / लोकेशन ली जा रही है…';progress();
+  return getGeo().then(function(r){
+    if(run!==gRun)return;
+    if(!Array.isArray(r)){
+      gTry++;gBusy=false;stamp();progress();
+      $('phMsg').textContent=(r==='deny'?'Location is blocked. Allow location for this page in the browser settings, then press the button below. / लोकेशन बंद है। ब्राउज़र सेटिंग में Allow करें और नीचे का बटन दबाएँ।':'Location was not found. Turn on GPS and press the button below. / लोकेशन नहीं मिली। GPS चालू करें और नीचे का बटन दबाएँ।')+(gTry>=2?' You can also submit without it. / इसके बिना भी सबमिट कर सकते हैं।':'');
+      $('locBtn').classList.remove('hidden');return;
+    }
+    geo=r;stamp();
+    return withTime(fetch(MOR+'?action=address&lat='+r[0].toFixed(6)+'&lng='+r[1].toFixed(6)).then(function(x){return x.json();}),12000).then(function(j){if(run===gRun&&j.ok)gaddr=j.address;}).catch(function(){}).then(function(){
+      if(run!==gRun)return;gBusy=false;$('phMsg').textContent='';return stamp();
+    });
+  });
+}
+$('locBtn').addEventListener('click',function(){if(!gBusy)locate();});
+$('cam').addEventListener('change',function(){
+  var f=this.files&&this.files[0];this.value='';if(!f)return;
+  $('phMsg').textContent='Preparing photo… / फोटो तैयार हो रही है…';$('camBtn').classList.remove('bad-c');
+  var img=new Image(),u=URL.createObjectURL(f),size=f.size;
+  img.onload=function(){
+    var k=Math.min(1,800/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+    var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    shot={c:c,at:new Date(),orig:size};
+    gTry=0;stamp();locate();
+  };
+  img.onerror=function(){URL.revokeObjectURL(u);$('phMsg').textContent='This photo could not be opened. Please take it again. / फोटो नहीं खुली, दोबारा लें।';};
+  img.src=u;
+});
+var sT;function stampSoon(){clearTimeout(sT);sT=setTimeout(stamp,250);}
+function p2(n){return (n<10?'0':'')+n;}
+function wrapText(x,t,w,max){
+  var out=[],l='';t.split(/\s+/).forEach(function(q){if(l&&x.measureText(l+' '+q).width>w){out.push(l);l=q;}else l=l?l+' '+q:q;});if(l)out.push(l);
+  if(out.length>max){out=out.slice(0,max);var z=out[max-1];while(z&&x.measureText(z+'…').width>w)z=z.slice(0,-1);out[max-1]=z+'…';}
+  return out;
+}
+function fname(){
+  var d=$('vdate').value.split('-'),cl=function(v){return String(v).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();};
+  return cl((moName()||'MO')+'-'+($('cac').value||'CAC')+'-'+(C()?C().s:'Category')+'-'+d[2]+d[1]+d[0]+'-'+serial)+'.jpg';
+}
+function folder(){var d=$('vdate').value.split('-');return 'MO Reporting → '+(cat||'Category')+' → '+d[2]+'-'+d[1]+'-'+d[0];}
+function toBlob(c,q){return new Promise(function(r){c.toBlob(r,'image/jpeg',q);});}
+var job=0;
+function stamp(){
+  if(!shot)return;var me=++job;
+  function draw(scale){
+    var W=Math.round(shot.c.width*scale),H=Math.round(shot.c.height*scale),c=document.createElement('canvas'),x=c.getContext('2d');
+    var fs=Math.max(13,Math.round(W*.031)),pad=Math.round(fs*.8),ff='px Arial,"Noto Sans Devanagari",sans-serif',L=[],at=shot.at,h=at.getHours();
+    x.font='bold '+(fs+2)+ff;
+    wrapText(x,(cat?C().s+': ':'')+(placeName()||'Name of place'),W-2*pad,2).forEach(function(t){L.push([t,1]);});
+    x.font=fs+ff;
+    var ad=address();
+    if(gaddr)wrapText(x,'Address: '+gaddr,W-2*pad,3).forEach(function(t){L.push([t]);});
+    else if(ad)wrapText(x,'Address (as per list): '+ad,W-2*pad,3).forEach(function(t){L.push([t]);});
+    L.push([geo?'Lat '+geo[0].toFixed(6)+', Long '+geo[1].toFixed(6)+' ('+Math.round(geo[2])+' m)':gBusy?'Location: please wait…':'Location not captured']);
+    L.push([p2(at.getDate())+'-'+p2(at.getMonth()+1)+'-'+at.getFullYear()+', '+p2(h%12||12)+':'+p2(at.getMinutes())+(h<12?' AM':' PM')]);
+    wrapText(x,'MO: '+(moName()||'-')+' | CAC: '+($('cac').value||'-'),W-2*pad,2).forEach(function(t){L.push([t]);});
+    var lh=Math.round(fs*1.38);c.width=W;c.height=H+L.length*lh+pad*2-4;
+    x.drawImage(shot.c,0,0,W,H);x.fillStyle='#0A0F18';x.fillRect(0,H,W,c.height-H);x.fillStyle='#C8962E';x.fillRect(0,H,W,3);
+    x.textBaseline='top';L.forEach(function(t,i){x.fillStyle=t[1]?'#FFD98A':'#fff';x.font=(t[1]?'bold '+(fs+2):fs)+ff;x.fillText(t[0],pad,H+pad+i*lh);});
+    return c;
+  }
+  var tries=[[1,.72],[1,.62],[1,.52],[1,.44],[.88,.5],[.88,.42],[.76,.45],[.66,.42]],i=0,cv=null,cs=0;
+  function next(){
+    var t=tries[i++];if(t[0]!==cs){cv=draw(t[0]);cs=t[0];}
+    toBlob(cv,t[1]).then(function(b){
+      if(me!==job)return;
+      if(b&&b.size>68*1024&&i<tries.length)return next();
+      if(!b){$('phMsg').textContent='Photo could not be prepared. Please take it again.';return;}
+      outBlob=b;if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(b);
+      $('pvI').src=photo;$('pv').classList.remove('hidden');
+      var o=shot.orig,M=$('pvM');M.textContent='';
+      (LIVE?[]:[['Size: ',(o>1048576?(o/1048576).toFixed(1)+' MB':Math.round(o/1024)+' KB')+' → '+Math.round(b.size/1024)+' KB'],['File name: ',fname()],['Folder: ',folder()]]).forEach(function(r,j){if(j)M.appendChild(el('br'));M.appendChild(el('b','',r[0]));M.appendChild(document.createTextNode(r[1]));});
+      $('camT').textContent='Retake Image';$('camS').textContent='दोबारा फोटो लें';progress();
+    });
+  }
+  next();
+}
+function clearPhoto(){job++;gRun++;gBusy=false;gTry=0;gaddr='';shot=null;outBlob=null;geo=null;$('locBtn').classList.add('hidden');if(photo)URL.revokeObjectURL(photo);photo=null;$('pv').classList.add('hidden');$('pvI').removeAttribute('src');$('camT').textContent='Click to Capture Image';$('camS').textContent='फोटो लेने के लिए दबाएँ';$('phMsg').textContent='';$('camBtn').classList.remove('bad-c');}
+
+$('frm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=missing();
+  if(m.length){
+    m.forEach(function(id){if(id.slice(0,2)==='f:')markF(id.slice(2));else $(id).classList.add(/^qq/.test(id)?'bad-q':id==='cats'||id==='qrsbBox'?'bad-t':id==='camBtn'?'bad-c':'bad');});
+    $('err').textContent=m.length===1&&m[0]==='locBtn'?(gBusy?'Please wait, location is being taken. / कृपया रुकें, लोकेशन ली जा रही है।':'Please press the Get Location button below the photo. / फोटो के नीचे Get Location बटन दबाएँ।'):m.length===1&&m[0]==='camBtn'?'Please capture the photo of the visit. / कृपया विज़िट की फोटो लें।':'Please fill all required fields marked *. / कृपया * वाले सभी विवरण भरें।';
+    var f=m[0].slice(0,2)==='f:'?$('w_'+m[0].slice(2)):$(m[0]);f.scrollIntoView({behavior:'smooth',block:'center'});return;
+  }
+  $('err').textContent='';
+  var d=$('vdate').value.split('-'),R=[['Date of Visit',d[2]+'.'+d[1]+'.'+d[0]],['Zone / CAC',$('zone').value+' / '+$('cac').value],['Marketing Officer',moName()],['Category',cat],['Name',placeName()]];
+  if(address())R.push(['Address',address()]);
+  if(cat==='ARPAN'){for(var i=1;i<=10;i++)R.push([QUESTIONS[i-1][0],i===4&&val('q3')==='No'?'NA':val('q'+i)]);if(val('q10')==='Yes')R.push(['Account No',$('acno').value],['Date of A/c Open',$('acdate').value.split('-').reverse().join('.')],['QR Code / Sound Box delivered',val('qrsb')]);}
+  else{R.push(['Is the place functioning?',getF('st')]);active().forEach(function(a){var v=getF(a[0]);if(v)R.push([a[1],$('w_'+a[0])._f.t==='date'?v.split('-').reverse().join('.'):v]);});}
+  if($('outcome').value.trim())R.push(['Brief outcome',$('outcome').value.trim()]);
+  R.push(['Photo file',fname()],['Photo folder',folder()]);
+  send(R);
+});
+var SID='';
+function newId(){return 'v'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
+function b64(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.onerror=no;r.readAsDataURL(b);});}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function dmy(v){return v?v.split('-').reverse().join('.'):'';}
+function payload(ph){
+  var o={id:SID,test:!LIVE,cat:cat,vdate:$('vdate').value,zone:$('zone').value,cac:$('cac').value,mo:moName(),moOther:$('mo').value===OTHER_MO,name:placeName(),geo:geo,gaddr:gaddr,photo:ph};
+  if(cat==='ARPAN')return o;
+  var cl=closed();o.nameOther=cat==='Other'||$('place').value===OTHER_PLACE;o.addr=address();o.status=getF('st').split(' / ')[0];o.outcome=$('outcome').value.trim();
+  o.q=cl?[]:C().q.map(function(q,i){return q[2].map(function(f,j){return getF('c'+(i+1)+'_'+j);}).filter(Boolean).join('; ');});
+  var y=getF('r3_0')==='Yes',v=getF('r4_0')==='Yes',e=function(x){return x.split(' / ')[0];};
+  o.r=cl?{}:{met:getF('r1_0'),desig:getF('r1_1'),mobile:getF('r1_2'),resp:e(getF('r2_0')),lead:getF('r3_0'),prod:y?getF('r3_s0'):'',amt:y?getF('r3_s1'):'',conv:getF('r4_0'),what:v?getF('r4_s0'):'',acno:v?getF('r4_s1').replace(/\s/g,''):'',acdate:v?dmy(getF('r4_s2')):'',follow:dmy(getF('r5_0'))};
+  return o;
+}
+function arpanBody(){
+  var f={vdate:$('vdate').value,zone:$('zone').value,cac:$('cac').value,mo:$('mo').value,moOther:$('moOther').value.trim(),place:$('place').value,placeOther:$('placeOther').value.trim(),outcome:$('outcome').value.trim()};
+  for(var i=1;i<=10;i++)f['q'+i]=val('q'+i);if(f.q3==='No')f.q4='NA';
+  var y=f.q10==='Yes';f.acno=y?$('acno').value.replace(/\s+/g,''):'';f.acdate=y?$('acdate').value:'';f.qrsb=y?val('qrsb'):'';
+  return f;
+}
+var arpanSent='';
+function post(o,n){
+  return withTime(fetch(MOR,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}),45000).then(function(j){
+    if(j.ok)return j;if(j.error==='busy'||j.error==='server')throw new Error('again');var e=new Error(j.error);e.stop=1;throw e;
+  }).catch(function(e){if(e.stop||n<=1)throw e;return wait(2000+Math.random()*3000).then(function(){return post(o,n-1);});});
+}
+function busy(on){$('btn').disabled=on;$('btn').textContent=on?'Submitting… / सबमिट हो रहा है…':'Submit Visit Report / सबमिट करें';[].forEach.call(document.querySelectorAll('#cats button'),function(b){b.disabled=on;});$('cam').disabled=on;}
+function send(R){
+  if($('btn').disabled)return;if(!SID)SID=newId();busy(true);
+  var nm=moName();
+  b64(outBlob).then(function(ph){return post(payload(ph),3);}).then(function(j){
+    if(cat!=='ARPAN'||!LIVE||arpanSent===SID)return j;
+    return withTime(fetch(API,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(arpanBody())}),25000).then(function(){arpanSent=SID;return j;});
+  }).then(function(j){if(j.file)R[R.length-2][1]=j.file;finish(R,nm);}).catch(function(e){
+    busy(false);$('err').textContent=e.stop?'The report could not be saved ('+e.message+'). Please check the form. / रिपोर्ट सेव नहीं हुई, फॉर्म जाँचें।':'Not submitted. Please check internet and press Submit again. / सबमिट नहीं हुआ, इंटरनेट देखकर दोबारा सबमिट करें।';
+  });
+}
+function finish(R,nm){
+  busy(false);SID='';
+  if(!LIVE){  var S=$('sum');S.textContent='';S.appendChild(el('h3','','Ye save hua (Test tab aur Test folder mein)'));var dl=el('dl');R.forEach(function(r){dl.appendChild(el('dt','',r[0]));dl.appendChild(el('dd','',r[1]));});S.appendChild(dl);
+  var im=el('img');im.alt='Visit photo';S.appendChild(im);var fr=new FileReader();fr.onload=function(){im.src=fr.result;};fr.readAsDataURL(outBlob);
+  }
+  $('thx').textContent='Thank You '+firstName(nm)+',';
+  $('frm').classList.add('hidden');$('prog').classList.add('hidden');$('done').classList.remove('hidden');window.scrollTo(0,0);
+}
+function firstName(nm){
+  var ws=String(nm).trim().split(/\s+/),fn='';for(var w=0;w<ws.length;w++){var x=ws[w].replace(/\./g,'');if(x.length>2&&!/^(mr|ms|mrs|dr|shri|smt|sh)$/i.test(x)){fn=x;break;}}
+  if(!fn)fn=String(nm).trim();if(fn===fn.toUpperCase()||fn===fn.toLowerCase())fn=fn.charAt(0).toUpperCase()+fn.slice(1).toLowerCase();return fn;
+}
+$('again').addEventListener('click',function(){
+  serial++;setCat('');clearPhoto();setVdate();$('vdate').classList.remove('bad');
+  $('done').classList.add('hidden');$('frm').classList.remove('hidden');$('prog').classList.remove('hidden');progress();window.scrollTo(0,0);
+});
+
+setVdate();
+['acno','acdate','vdate'].forEach(function(id){['input','change'].forEach(function(ev){$(id).addEventListener(ev,function(){this.classList.remove('bad');if(id==='vdate'&&this.value)stampSoon();progress();});});});
+T=MAPPING;
+opts($('zone'),'Select Zone',sortA(Object.keys(T)));
+function pick(z,c,m){
+  if(!T[z]||!T[z][c])return;
+  $('zone').value=z;$('zone').dispatchEvent(new Event('change'));$('cac').value=c;$('cac').dispatchEvent(new Event('change'));
+  if(m&&(m===OTHER_MO||T[z][c].mos[m])){$('mo').value=m;$('mo').dispatchEvent(new Event('change'));}
+}
+/* keep a half-filled form when a new version of the page loads; the photo has to be taken again */
+function snap(){var v={};[].forEach.call(document.querySelectorAll('#frm input,#frm select,#frm textarea'),function(e){if(!e.id||e.type==='file'||e.id==='acno'||e.id==='r4_s1')return;if(/radio|checkbox/.test(e.type)){if(e.checked)v[e.id]=true;}else if(e.value)v[e.id]=e.value;});
+  [].forEach.call(document.querySelectorAll('#qs input:checked'),function(e){v['@'+e.name]=e.value;});return {cat:cat,v:v};}
+function start(d){
+  var me=null;try{me=JSON.parse(localStorage.getItem('mor_me'));}catch(e){}
+  if(d&&d.v&&d.v.zone){
+    var v=d.v;pick(v.zone,v.cac,v.mo);if(d.cat){PENDING=v.place&&d.cat!=='ARPAN'&&d.cat!=='Other'?v.place:'';setCat(d.cat);}
+    Object.keys(v).forEach(function(i){if(/^(zone|cac|mo)$/.test(i)||(i==='place'&&PENDING))return;
+      var e=i[0]==='@'?document.querySelector('#qs input[name="'+i.slice(1)+'"][value="'+v[i]+'"]'):$(i);if(!e)return;
+      if(v[i]===true||i[0]==='@'){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}));}else{e.value=v[i];e.dispatchEvent(new Event('change',{bubbles:true}));}});
+  }else if(me&&me.length===3)pick(me[0],me[1],me[2]);
+  $('loading').classList.add('hidden');$('frm').classList.remove('hidden');layout();
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(snap);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+</script>
+</body>
+</html>
