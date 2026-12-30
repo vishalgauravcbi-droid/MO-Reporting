@@ -306,6 +306,7 @@ var CATS=[
 {k:'Builders',s:'Builder',n:'Name of Builder / बिल्डर का नाम',q:[
  ['Name of the project and RERA number?','प्रोजेक्ट का नाम और RERA नंबर?',[X('Project name / प्रोजेक्ट का नाम'),X('RERA number (if available) / अगर हो तो','',1)]],
  ['How many units are still unsold?','कितनी यूनिट अभी बिकनी बाकी हैं?',[N()]],
+ ['What is the average ticket size of one unit (Rs in lakh)?','एक यूनिट की औसत कीमत (टिकट साइज़) कितनी है, रुपये लाख में? जो लागू हो वही भरें।',[{t:'num',l:'One flat / एक फ्लैट',ph:'Rs in lakh / लाख में',opt:1,any:1},{t:'num',l:'One villa / एक विला',ph:'Rs in lakh / लाख में',opt:1,any:1}]],
  ['With which bank is the home loan tie-up?','होम लोन टाई-अप किस बैंक से है?',[B()]],
  ['In which bank is the project account?','प्रोजेक्ट अकाउंट किस बैंक में है?',[B()]],
  ['Are they ready for a tie-up with our bank?','क्या वे हमारे बैंक से टाई-अप के लिए तैयार हैं?',[YN]]]},
@@ -427,7 +428,7 @@ function render(box,list,pre){
   box.textContent='';
   list.forEach(function(q,i){
     var d=el('div','q'),h=el('div','qt');h.appendChild(el('span','qn',i+1));
-    var opt=q[2].every(function(f){return f.opt;}),t=el('span','',q[0]+' ');if(!opt)t.appendChild(el('span','req','*'));h.appendChild(t);
+    var opt=q[2].every(function(f){return f.opt&&!f.any;}),t=el('span','',q[0]+' ');if(!opt)t.appendChild(el('span','req','*'));h.appendChild(t);
     d.appendChild(h);d.appendChild(el('div','qh',q[1]));
     q[2].forEach(function(f,j){d.appendChild(field(pre+(i+1)+'_'+j,f));});
     if(q[3]){
@@ -531,7 +532,7 @@ $('place').addEventListener('change',function(){
   progress();stampSoon();
 });
 ['zone','cac','mo','place','moOther','placeOther','addrOther','outcome'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');progress();if(/Other$/.test(id))stampSoon();});});
-$('frm').addEventListener('input',progress);$('frm').addEventListener('change',progress);
+$('frm').addEventListener('input',progress);$('cqB').addEventListener('input',function(e){if(cat==='Builders'&&/^c3_/.test(e.target.id)){$('c3_0').classList.remove('bad');$('c3_1').classList.remove('bad');}});$('frm').addEventListener('change',progress);
 
 function moName(){return $('mo').value===OTHER_MO?$('moOther').value.trim():$('mo').value;}
 function placeName(){return cat==='Other'||$('place').value===OTHER_PLACE?$('placeOther').value.trim():$('place').value;}
@@ -556,6 +557,7 @@ function missing(){
   }
   active().forEach(function(a){need('f:'+a[0],okF(a[0]));});
   if(getF('r4_0')==='Yes'&&/Account|Both/.test(getF('r4_s0'))&&!closed()&&cat!=='ARPAN'&&!getF('r4_s1')&&m.indexOf('f:r4_s1')<0)m.push('f:r4_s1');
+  if(cat==='Builders'&&!closed()&&!(+getF('c3_0')>0)&&!(+getF('c3_1')>0)&&m.indexOf('f:c3_0')<0){var ix=m.findIndex(function(v){return /^f:(c[4-9]|r)/.test(v);});m.splice(ix<0?m.length:ix,0,'f:c3_0');}
   if(closed())need('outcome',$('outcome').value.trim());
   need('camBtn',outBlob);
   if(outBlob)need('locBtn',geo||gTry>=2);
@@ -693,6 +695,7 @@ function payload(ph){
   if(cat==='ARPAN')return o;
   var cl=closed();o.nameOther=cat==='Other'||$('place').value===OTHER_PLACE;o.addr=address();o.status=getF('st').split(' / ')[0];o.outcome=$('outcome').value.trim();
   o.q=cl?[]:C().q.map(function(q,i){return q[2].map(function(f,j){return getF('c'+(i+1)+'_'+j);}).filter(Boolean).join('; ');});
+  if(cat==='Builders'&&!cl){var tk=[];if(getF('c3_0'))tk.push('Flat Rs '+getF('c3_0')+' lakh');if(getF('c3_1'))tk.push('Villa Rs '+getF('c3_1')+' lakh');o.q.splice(1,2,'Unsold units '+getF('c2_0')+'; Avg ticket: '+tk.join(', '));}
   var y=getF('r3_0')==='Yes',v=getF('r4_0')==='Yes',e=function(x){return x.split(' / ')[0];};
   o.r=cl?{}:{met:getF('r1_0'),desig:getF('r1_1'),mobile:getF('r1_2'),resp:e(getF('r2_0')),lead:getF('r3_0'),prod:y?getF('r3_s0'):'',amt:y?getF('r3_s1'):'',conv:getF('r4_0'),what:v?getF('r4_s0'):'',acno:v?getF('r4_s1').replace(/\s/g,''):'',acdate:v?dmy(getF('r4_s2')):'',follow:dmy(getF('r5_0'))};
   return o;
