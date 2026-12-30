@@ -1200,7 +1200,7 @@ $('pSend').addEventListener('click',function(){
   }).catch(function(e){B.disabled=false;B.textContent='Submit Pulse Check / सबमिट करें';$('pErr').textContent='Not submitted. Please check internet and press Submit again. / सबमिट नहीं हुआ, इंटरनेट देखकर दोबारा सबमिट करें।';});
 });
 /* ---------- MO Reports and CAC Reports ---------- */
-var RKEY=(function(){var k='';try{k=(/[?&]k=([A-Za-z0-9]{6,40})/.exec(location.search)||[])[1]||'';if(k)localStorage.setItem('mor_k',k);else k=localStorage.getItem('mor_k')||'';}catch(e){}return k;})();
+var RKEY=(function(){var k='';try{k=(/[?&]v=(\d\d[a-z0-9]{4})(?:&|$)/.exec(location.search)||[])[1]||'';if(k)localStorage.setItem('mor_k',k);else k=localStorage.getItem('mor_k')||'';}catch(e){}return k;})();
 var RT=[['day','rday',"Today's Visit Report","Today's Visit Report",'#FFE9D2','#F1CBA2'],['week','rweek','Weekly Visit Report','Weekly Visit Report','#E9E4FF','#C9BFF3'],['month','rdash','Monthly Visit Report','Monthly Visit Report','#DDF1FF','#A9D3F2'],
  ['cat','rcat','Category Report','Category Report','#FFF3CC','#EFD88F'],['arpan','arpan','ARPAN Report','ARPAN Report','#FFEBD3','#F2CFA3'],['lead','rlead','My Leads','CAC Leads','#FFF0C9','#EFD592']];
 var RP={mode:'mo',id:'',opt:{},from:'',model:null,back:null},RC={},RSEQ=0;
