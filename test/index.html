@@ -345,6 +345,13 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
 @media (max-width:350px){.cats button img{width:70px;height:70px}.hrow .scene img:nth-of-type(1){width:84px;height:84px}}
 .logo{padding:9px 9px 11px}.logo img{max-width:none;width:100%}
 
+/* logo and department name: plain, no plate, no flash */
+.logo,.dept{background:none!important;box-shadow:none!important;animation:none!important;border-radius:0;padding:0;overflow:visible;min-height:0}
+.logo:after,.dept:after{display:none}
+.logo img{filter:none;border-radius:4px}
+.dept b{font-size:clamp(21px,7.4vw,32px);filter:none}
+.top{gap:14px}.hrow{margin-top:18px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -707,7 +714,7 @@ function closed(){return false;}
 
 var LOOK={'ARPAN':['arpan','#FFEBD3','#F2CFA3'],'Builders':['builders','#FFF3CC','#EFD88F'],'Vehicle Dealers':['dealers','#FFE3E3','#F2BDBD'],'TASC':['tasc','#FFF0C9','#EFD592'],'Transport Operators':['transport','#FFE9D2','#F1CBA2'],'Schools':['schools','#DDF5E8','#AEDFC5'],'Colleges':['colleges','#E9E4FF','#C9BFF3'],'Hospitals':['hospitals','#FFE2EC','#F3BCD0'],'Trusts':['trusts','#DDF6F3','#ABDDD7'],'Chartered Accountants':['ca','#E2EFFF','#B7D2F2'],'Govt Bodies':['govt','#E6EBF7','#C0CBE3'],'Other':['other','#FFF1D2','#EDD49B']};
 function ico(n){var i=el('img');i.src='ui/'+n+'.webp?v=10';i.alt='';i.width=i.height=54;return i;}
-CATS.forEach(function(c){var b=el('button'),l=LOOK[c.k];b.type='button';b.setAttribute('data-k',c.k);b.style.setProperty('--a',l[1]);b.style.setProperty('--b',l[2]);b.style.setProperty('--d',($('cats').children.length*.16)+'s');b.appendChild(el('i','fl'));b.appendChild(ico(l[0]));b.appendChild(el('span','',c.k));b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){setCat(c.k);});$('cats').appendChild(b);});
+CATS.forEach(function(c){var b=el('button'),l=LOOK[c.k];b.type='button';b.setAttribute('data-k',c.k);b.style.setProperty('--a',l[1]);b.style.setProperty('--b',l[2]);b.style.setProperty('--d',($('cats').children.length*.16)+'s');b.appendChild(el('i','fl'));b.appendChild(ico(l[0]));b.appendChild(el('span','',c.k));b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){setCat(cat===c.k?'':c.k);});$('cats').appendChild(b);});
 (function(){var w=field('st',O(['Functioning / चालू','Closed / बंद','Address wrong / पता गलत']));w.style.margin='0';$('status').className='';$('status').appendChild(w);w.addEventListener('change',layout);})();
 buildQs();
 
