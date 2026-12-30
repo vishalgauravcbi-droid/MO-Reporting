@@ -153,7 +153,10 @@ input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;paddin
   <form id="frm" class="hidden" autocomplete="off" novalidate>
     <div class="card" id="c1">
       <div class="ch"><b>1</b><div>Visit details<small>विज़िट विवरण</small></div></div>
-      <label class="f first" for="vdate">Date of Visit / विज़िट की तारीख <span class="req">*</span></label>
+      <label class="f first" id="catL">Category of visit / विज़िट की श्रेणी <span class="req">*</span></label>
+      <div class="cats" id="cats" role="group" aria-labelledby="catL"></div>
+
+      <label class="f" for="vdate">Date of Visit / विज़िट की तारीख <span class="req">*</span></label>
       <input type="date" id="vdate">
       <div class="hint">Change it if the visit was on an earlier day. / अगर विज़िट पहले की है तो तारीख बदलें।</div>
 
@@ -166,9 +169,6 @@ input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;paddin
       <label class="f" for="mo">Name of Marketing Officer / मार्केटिंग ऑफिसर का नाम <span class="req">*</span></label>
       <div class="sel dis"><select id="mo" disabled><option value="">Select your name</option></select></div>
       <input type="text" id="moOther" class="other hidden" maxlength="80" placeholder="Type your full name / अपना पूरा नाम लिखें">
-
-      <label class="f" id="catL">Category / श्रेणी <span class="req">*</span></label>
-      <div class="cats" id="cats" role="group" aria-labelledby="catL"></div>
 
       <div id="placeBox" class="hidden">
         <label class="f" for="place"><span id="placeL">Name</span> <span class="req">*</span></label>
@@ -539,10 +539,9 @@ function address(){
 function missing(){
   var m=[];
   function need(id,ok){if(!ok)m.push(id);}
-  var vd=$('vdate').value;need('vdate',/^\d{4}-\d{2}-\d{2}$/.test(vd)&&vd<=todayISO()&&vd>='2025-01-01');
+  var vd=$('vdate').value;need('cats',cat);need('vdate',/^\d{4}-\d{2}-\d{2}$/.test(vd)&&vd<=todayISO()&&vd>='2025-01-01');
   need('zone',$('zone').value);need('cac',$('cac').value);need('mo',$('mo').value);
   if($('mo').value===OTHER_MO)need('moOther',$('moOther').value.trim());
-  need('cats',cat);
   if(cat){
     if(cat!=='Other')need('place',$('place').value);
     if(cat==='Other'||$('place').value===OTHER_PLACE){need('placeOther',$('placeOther').value.trim());if(cat!=='ARPAN')need('addrOther',$('addrOther').value.trim());}
@@ -563,6 +562,7 @@ function missing(){
 function progress(){
   var m=missing(),tot=7+(cat==='ARPAN'?10:cat&&!closed()?active().length:2),p=Math.max(0,Math.min(100,Math.round(100*(1-m.length/tot))));
   if(!m.length)p=100;else if(p>99)p=99;
+  if(!cat||!$('mo').value)p=8*[cat,$('zone').value,$('cac').value,$('mo').value].filter(Boolean).length;
   $('progB').style.width=p+'%';$('progN').textContent=p+'%';
   var f=m[0]||'';
   $('progT').textContent=!m.length?'Ready to submit':/^(vdate|zone|cac|mo|moOther|cats|place|placeOther|addrOther|f:st)$/.test(f)?'Visit details':f==='camBtn'?'Photo is pending':f==='locBtn'?'Location is pending':/^f:r/.test(f)?'Result of the visit':f==='outcome'?'Brief outcome':(cat||'')+' questions';
