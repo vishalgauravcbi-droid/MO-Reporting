@@ -372,6 +372,7 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
 .cats button.wide span{display:block;min-height:0;font-size:18px;text-align:left}
 .cats button.wide small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:3px}
 @media (max-width:350px){.cats button.wide span{font-size:16px}.cats button.wide img{width:88px;height:88px}}
+@media (max-width:350px){input[type=number]::placeholder{font-size:13.5px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -577,7 +578,7 @@ var CATS=[
 {k:'Builders',s:'Builder',n:'Name of Builder / बिल्डर का नाम',q:[
  ['Name of the project and RERA number?','प्रोजेक्ट का नाम और RERA नंबर?',[X('Project name / प्रोजेक्ट का नाम'),X('RERA number (if available) / अगर हो तो','',1)]],
  ['How many units are still unsold?','कितनी यूनिट अभी बिकनी बाकी हैं?',[N()]],
- ['What is the average ticket size of one unit (Rs in lakh)?','एक यूनिट की औसत कीमत (टिकट साइज़) कितनी है, रुपये लाख में? जो लागू हो वही भरें।',[{t:'num',l:'One flat / एक फ्लैट',ph:'Rs in lakh / लाख में',opt:1,any:1},{t:'num',l:'One villa / एक विला',ph:'Rs in lakh / लाख में',opt:1,any:1}]],
+ ['What is the average ticket size of one unit (Rs in Lakhs)?','एक यूनिट की औसत कीमत (टिकट साइज़) कितनी है, रुपये लाख में? जो लागू हो वही भरें।',[{t:'num',l:'One flat / एक फ्लैट',ph:'Enter Amount in Rs Lakhs',opt:1,any:1},{t:'num',l:'One villa / एक विला',ph:'Enter Amount in Rs Lakhs',opt:1,any:1}]],
  ['With which bank is the home loan tie-up?','होम लोन टाई-अप किस बैंक से है?',[B()]],
  ['In which bank is the project account?','प्रोजेक्ट अकाउंट किस बैंक में है?',[B()]],
  ['Are they ready for a tie-up with our bank?','क्या वे हमारे बैंक से टाई-अप के लिए तैयार हैं?',[YN]]]},
@@ -591,7 +592,7 @@ var CATS=[
  ['Type of institution?','संस्था का प्रकार?',[O(['Trust','Association','Society','Club','Other'])]],
  ['How many members are there?','कितने सदस्य हैं?',[N()]],
  ['In which bank is the account?','खाता किस बैंक में है?',[B()]],
- ['Surplus funds / FD (Rs in lakh)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Rs in lakh / लाख में')]],
+ ['Surplus funds / FD (Rs in Lakhs)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Enter Amount in Rs Lakhs')]],
  ['Are they ready to open an account or FD with us?','क्या वे हमारे यहाँ खाता या FD के लिए तैयार हैं?',[YN]]]},
 {k:'Transport Operators',s:'Transport Operator',n:'Name of Transport Operator / ट्रांसपोर्ट ऑपरेटर का नाम',q:[
  ['How many vehicles do they own?','कितने वाहन हैं?',[N()]],
@@ -620,7 +621,7 @@ var CATS=[
 {k:'Trusts',s:'Trust',n:'Name of Trust / ट्रस्ट का नाम',q:[
  ['What is the work of the trust?','ट्रस्ट का काम क्या है?',[M(['Religious','Education','Health','Social service','Other'])]],
  ['In which bank is the account?','खाता किस बैंक में है?',[B()]],
- ['Surplus funds / FD (Rs in lakh)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Rs in lakh / लाख में')]],
+ ['Surplus funds / FD (Rs in Lakhs)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Enter Amount in Rs Lakhs')]],
  ['How are donations received?','दान कैसे आता है?',[M(['Cash','QR code','Online / NEFT','Cheque'])]],
  ['Are they ready for an account, FD or QR code with us?','क्या वे हमारे यहाँ खाता, FD या QR कोड के लिए तैयार हैं?',[YN]]]},
 {k:'Chartered Accountants',s:'Chartered Accountant',n:'Name of CA or firm / सीए या फर्म का नाम',q:[
@@ -633,7 +634,7 @@ var CATS=[
  ['Type of office?','कार्यालय का प्रकार?',[O(['Central Govt','State Govt','Municipal / Panchayat','PSU / Board / Corporation','Other'])]],
  ['Number of employees and their salary account?','कर्मचारियों की संख्या और उनका सैलरी अकाउंट?',STAFF],
  ['In which bank is the department or scheme account?','विभाग या योजना का खाता किस बैंक में है?',[B()]],
- ['Surplus funds / FD (Rs in lakh)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Rs in lakh / लाख में')]],
+ ['Surplus funds / FD (Rs in Lakhs)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Enter Amount in Rs Lakhs')]],
  ['What do they need from us?','उन्हें हमसे क्या ज़रूरत है?',[M(['Salary accounts','NPS','Department account','FD','Tax / fee collection','QR / POS','Nothing now'])]]]},
 {k:'Other',s:'Other',n:'Name of place or firm / जगह या फर्म का नाम',q:[
  ['What type of place is it?','यह किस प्रकार की जगह है?',[X('Hotel, petrol pump, factory, housing society…')]],
@@ -653,7 +654,7 @@ var RESULT=[
  ['Whom did you meet?','आप किनसे मिले?',[X('Name / नाम'),{t:'sel',o:['Owner / Partner / Director','President / Secretary / Trustee','Principal / Administrator','Manager','Accountant / Finance officer','Staff','Other'],l:'Designation / पद'},{t:'tel',ph:'10 digit mobile (optional / वैकल्पिक)',opt:1}]],
  ['Did you exchange your visiting cards?','क्या आपने विज़िटिंग कार्ड का आदान-प्रदान किया?',[YN]],
  ['What was their response?','उनका जवाब क्या रहा?',[O(['Ready / तैयार हैं','Interested, will decide later / बाद में बताएँगे','Not interested / मना किया','Decision-maker not met / निर्णय लेने वाले नहीं मिले'])]],
- ['Was a lead received?','क्या लीड मिली?',[YN],[M(PRODUCTS,'Product / प्रोडक्ट'),N('Expected amount, Rs in lakh / अनुमानित राशि, लाख में','Rs in lakh / लाख में')]],
+ ['Was a lead received?','क्या लीड मिली?',[YN],[M(PRODUCTS,'Product / प्रोडक्ट'),N('Expected amount, Rs in Lakhs / अनुमानित राशि, लाख में','Enter Amount in Rs Lakhs')]],
  ['Has an account been opened or a tie-up done?','क्या खाता खुला या टाई-अप हुआ?',[YN],[O(['Account opened','Tie-up done','Both'],'What was done / क्या हुआ'),{t:'txt',ph:'Account number / खाता संख्या',l:'Account No (if account opened) / खाता संख्या',opt:1,ac:1},{t:'date',l:'Date / तारीख'}]],
  ['Next follow-up date','अगली फॉलो-अप तारीख',[{t:'date',opt:1,fut:1,l:'Optional / वैकल्पिक'}]]
 ];
@@ -706,7 +707,7 @@ function okF(id){
   var f=$('w_'+id)._f,v=getF(id);
   if(!v)return !!f.opt;
   if(oxOn($('w_'+id))&&!$(id+'_x').value.trim())return false;
-  if(f.t==='num')return isFinite(+v)&&+v>=0&&(/lakh/.test((f.l||'')+f.ph)||+v%1===0);
+  if(f.t==='num')return isFinite(+v)&&+v>=0&&(/lakh/i.test((f.l||'')+f.ph)||+v%1===0);
   if(f.t==='tel')return /^[6-9]\d{9}$/.test(v);
   if(f.ac)return /^\d{9,18}$/.test(v.replace(/\s/g,''));
   if(f.t==='date')return f.fut?v>=todayISO():v<=todayISO()&&v>='2000-01-01';
