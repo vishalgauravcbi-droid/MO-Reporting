@@ -183,6 +183,7 @@ input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;paddin
       </div>
     </div>
 
+    <p id="nextH" class="hint" style="text-align:center;margin:16px 20px 0;font-size:14px">Select the category and your name to open the questions. / सवाल खोलने के लिए श्रेणी और अपना नाम चुनें।</p>
     <div class="card hidden" id="cq"><div class="ch"><b>2</b><div><span id="cqT">Questions</span><small>प्रश्न</small></div></div><div id="cqB"></div></div>
 
     <div class="card hidden" id="res"><div class="ch"><b>3</b><div>Result of the visit<small>विज़िट का परिणाम</small></div></div><div id="resB"></div></div>
@@ -191,7 +192,7 @@ input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;paddin
       <div class="ch"><b>2</b><div>Questions<small>प्रश्न · Tap Yes or No / हाँ या नहीं चुनें</small></div></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="outCard">
       <div class="ch"><b id="nOut">3</b><div>Brief outcome of the visit<small id="outS">विज़िट का संक्षिप्त परिणाम (optional / वैकल्पिक)</small></div></div>
       <textarea id="outcome" maxlength="1500" placeholder="Write here if you wish / चाहें तो यहाँ लिखें"></textarea>
     </div>
@@ -463,10 +464,11 @@ function setCat(k){
   layout();fillPlace();
 }
 function layout(){
-  var a=cat==='ARPAN',o=!!cat&&!a,cl=closed();
-  $('wm').classList.toggle('hidden',!a);$('qs').classList.toggle('hidden',!a);
+  var rd=!!cat&&!!$('mo').value,a=cat==='ARPAN'&&rd,o=rd&&!a,cl=closed();
+  ['outCard','photo','btn'].forEach(function(i){$(i).classList.toggle('hidden',!rd);});$('nextH').classList.toggle('hidden',rd);
+  $('wm').classList.toggle('hidden',cat!=='ARPAN');$('qs').classList.toggle('hidden',!a);
   $('cq').classList.toggle('hidden',!o||cl);$('res').classList.toggle('hidden',!o||cl);
-  $('statusBox').classList.toggle('hidden',!o);$('placeBox').classList.toggle('hidden',!cat);
+  $('statusBox').classList.toggle('hidden',!o);$('placeBox').classList.toggle('hidden',!rd);
   $('nOut').textContent=a?3:cl?2:4;$('nPh').textContent=a?4:cl?3:5;
   $('outS').textContent=cl?'विज़िट का संक्षिप्त परिणाम (write what you found / क्या मिला लिखें)':'विज़िट का संक्षिप्त परिणाम (optional / वैकल्पिक)';
   progress();
@@ -477,6 +479,7 @@ function clearArpan(){
   $('qq4').classList.remove('na');$('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';clearQrsb();
 }
 function fillPlace(){
+  layout();
   var z=$('zone').value,c=$('cac').value,m=$('mo').value,k=C();
   ['placeOther','addrOther','addr'].forEach(function(i){$(i).classList.add('hidden');});$('placeOther').value='';$('addrOther').value='';ROWS=[];
   $('placeSel').classList.toggle('hidden',cat==='Other');
