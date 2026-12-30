@@ -68,6 +68,8 @@ textarea{min-height:104px;resize:vertical}
 .conv{margin:10px 0 0 32px;padding:12px;border:1.5px dashed #9DB3D3;border-radius:12px;background:#F5F8FD}
 .conv label.f{margin:0 0 6px;font-size:14px}
 .conv label.f+input{margin-bottom:12px}
+.conv .yn{margin:0 0 2px}
+.conv .yn.bad-t label{border-color:var(--err);background:var(--errbg)}
 input[type=date]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #C5CEDA;border-radius:12px;background:#fff;color:var(--ink);min-height:48px;-webkit-appearance:none;appearance:none}
 .q.na .yn{opacity:.35;pointer-events:none}
 .na-note{display:none;font-size:13px;color:var(--mute);margin:8px 0 0 32px;font-style:italic}
@@ -179,6 +181,7 @@ function opts(sel,first,items,extra){
 }
 function reset(sel,first){sel.innerHTML='<option value="">'+first+'</option>';sel.disabled=true;wrapOf(sel).classList.add('dis');}
 function sortA(a){return a.slice().sort(function(x,y){return x.localeCompare(y);});}
+function clearQrsb(){var g=document.getElementsByName('qrsb');for(var j=0;j<g.length;j++){g[j].checked=false;g[j].parentNode.className='';}$('qrsbBox').classList.remove('bad-t');}
 function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
 
 function todayISO(){var td=new Date(),z=function(x){return (x<10?'0':'')+x;};return td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());}
@@ -203,7 +206,7 @@ function buildQs(){
       '<div class="qh">'+q[1]+'</div>'+
       '<div class="yn"><label><input type="radio" name="q'+n+'" value="Yes">Yes / हाँ</label>'+
       '<label><input type="radio" name="q'+n+'" value="No">No / नहीं</label></div>'+
-      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acno">Account No / खाता संख्या <span class="req">*</span></label><input type="text" id="acno" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Account number / खाता संख्या"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"></div>':'')+
+      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acno">Account No / खाता संख्या <span class="req">*</span></label><input type="text" id="acno" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Account number / खाता संख्या"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"><label class="f" style="margin-top:12px">Has the QR Code / Sound Box been delivered? / क्या QR कोड / साउंड बॉक्स दे दिया गया है? <span class="req">*</span></label><div class="yn" id="qrsbBox"><label><input type="radio" name="qrsb" value="Yes">Yes / हाँ</label><label><input type="radio" name="qrsb" value="No">No / नहीं</label></div></div>':'')+
       (n===4?'<div class="na-note">Not applicable, as the trust has no bank account. / लागू नहीं, क्योंकि ट्रस्ट का कोई बैंक खाता नहीं है।</div>':'');
     box.appendChild(d);
   });
@@ -212,10 +215,11 @@ function buildQs(){
     var grp=document.getElementsByName(e.target.name);
     for(var k=0;k<grp.length;k++){var r=grp[k];r.parentNode.className=r.checked?(r.value==='Yes'?'on-yes':'on-no'):'';}
     var qd=e.target.closest?e.target.closest('.q'):e.target.parentNode.parentNode.parentNode;qd.classList.remove('bad-q');
+    if(e.target.name==='qrsb'){$('qrsbBox').classList.remove('bad-t');}
     if(e.target.name==='q10'){
       var cb=$('convBox');
       if(e.target.value==='Yes'){cb.classList.remove('hidden');var td=new Date(),z=function(x){return (x<10?'0':'')+x;};$('acdate').max=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());$('acdate').min='2000-01-01';}
-      else{cb.classList.add('hidden');$('acno').value='';$('acdate').value='';$('acno').classList.remove('bad');$('acdate').classList.remove('bad');}
+      else{cb.classList.add('hidden');$('acno').value='';$('acdate').value='';$('acno').classList.remove('bad');$('acdate').classList.remove('bad');clearQrsb();}
     }
     if(e.target.name==='q3'){
       var q4=$('qq4');
@@ -265,13 +269,14 @@ $('frm').addEventListener('submit',function(e){
   var vd=f.vdate,vok=/^\d{4}-\d{2}-\d{2}$/.test(vd);
   if(vok){var vp=vd.split('-'),vdd=new Date(+vp[0],+vp[1]-1,+vp[2]);vok=vdd.getFullYear()===+vp[0]&&vdd.getMonth()===+vp[1]-1&&vdd.getDate()===+vp[2]&&vd<=todayISO()&&+vp[0]>=2025;}
   if(!vok){$('vdate').classList.add('bad');bad.unshift($('vdate'));}
-  f.acno='';f.acdate='';
+  f.acno='';f.acdate='';f.qrsb='';
   if(f.q10==='Yes'){
     var an=$('acno').value.replace(/\s+/g,''),ad=$('acdate').value,td=new Date(),z=function(x){return (x<10?'0':'')+x;},today=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());
     if(!/^\d{9,18}$/.test(an)){$('acno').classList.add('bad');bad.push($('acno'));}
     var okd=/^\d{4}-\d{2}-\d{2}$/.test(ad);
     if(okd){var p=ad.split('-'),dd=new Date(+p[0],+p[1]-1,+p[2]);okd=dd.getFullYear()===+p[0]&&dd.getMonth()===+p[1]-1&&dd.getDate()===+p[2]&&ad<=today&&+p[0]>=2000;}
     if(!okd){$('acdate').classList.add('bad');bad.push($('acdate'));}
+    f.qrsb=val('qrsb');if(!f.qrsb){$('qrsbBox').classList.add('bad-t');bad.push($('qrsbBox'));}
     f.acno=an;f.acdate=ad;
   }
   if(bad.length){
@@ -294,7 +299,7 @@ $('again').addEventListener('click',function(){
   // keep Zone, CAC and name; clear place, answers and outcome
   var rs=document.querySelectorAll('#qs input[type=radio]');for(var k=0;k<rs.length;k++){rs[k].checked=false;rs[k].parentNode.className='';}
   $('qq4').classList.remove('na');
-  $('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';setVdate();$('vdate').classList.remove('bad');
+  $('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';clearQrsb();setVdate();$('vdate').classList.remove('bad');
   $('place').value='';$('placeOther').value='';$('placeOther').classList.add('hidden');$('outcome').value='';
   $('btn').disabled=false;$('btn').textContent='Submit Visit Report / सबमिट करें';
   $('done').classList.add('hidden');$('frm').classList.remove('hidden');$('prog').classList.remove('hidden');progress();window.scrollTo(0,0);
