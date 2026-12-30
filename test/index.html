@@ -168,13 +168,17 @@ input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;paddin
 
       <label class="f" for="mo">Name of Marketing Officer / मार्केटिंग ऑफिसर का नाम <span class="req">*</span></label>
       <div class="sel dis"><select id="mo" disabled><option value="">Select your name</option></select></div>
-      <input type="text" id="moOther" class="other hidden" maxlength="80" placeholder="Type your full name / अपना पूरा नाम लिखें">
+      <input type="text" id="moOther" class="other hidden" maxlength="80" placeholder="Write your full name / अपना पूरा नाम लिखें">
 
+    </div>
+
+    <div class="card hidden" id="pc">
+      <div class="ch"><b>2</b><div><span id="pcT"></span><small id="pcS"></small></div></div>
       <div id="placeBox" class="hidden">
-        <label class="f" for="place"><span id="placeL">Name</span> <span class="req">*</span></label>
+        <label class="f first" for="place"><span id="placeL">Name</span> <span class="req">*</span></label>
         <div class="sel dis" id="placeSel"><select id="place" disabled><option value="">Select</option></select></div>
         <input type="text" id="placeOther" class="other hidden" maxlength="200" placeholder="Name / नाम">
-        <input type="text" id="addrOther" class="other hidden" maxlength="250" placeholder="Address / पता">
+        <input type="text" id="addrOther" class="other hidden" maxlength="250" placeholder="Write the address / पता लिखें">
         <div id="addr" class="addr hidden"></div>
       </div>
       <div id="statusBox" class="hidden">
@@ -184,12 +188,12 @@ input[type=number],input[type=tel]{width:100%;font:inherit;font-size:16px;paddin
     </div>
 
     <p id="nextH" class="hint" style="text-align:center;margin:16px 20px 0;font-size:14px">Select the category and your name to open the questions. / सवाल खोलने के लिए श्रेणी और अपना नाम चुनें।</p>
-    <div class="card hidden" id="cq"><div class="ch"><b>2</b><div><span id="cqT">Questions</span><small>प्रश्न</small></div></div><div id="cqB"></div></div>
+    <div class="card hidden" id="cq"><div class="ch"><b>3</b><div><span id="cqT">Questions</span><small>प्रश्न</small></div></div><div id="cqB"></div></div>
 
-    <div class="card hidden" id="res"><div class="ch"><b>3</b><div>Result of the visit<small>विज़िट का परिणाम</small></div></div><div id="resB"></div></div>
+    <div class="card hidden" id="res"><div class="ch"><b>4</b><div>Result of the visit<small>विज़िट का परिणाम</small></div></div><div id="resB"></div></div>
 
     <div class="card hidden" id="qs">
-      <div class="ch"><b>2</b><div>Questions<small>प्रश्न · Tap Yes or No / हाँ या नहीं चुनें</small></div></div>
+      <div class="ch"><b>3</b><div>Questions<small>प्रश्न · Tap Yes or No / हाँ या नहीं चुनें</small></div></div>
     </div>
 
     <div class="card" id="outCard">
@@ -352,7 +356,7 @@ var CATS=[
  ['Surplus funds / FD (Rs in lakh)?','अतिरिक्त राशि / FD (रुपये लाख में)?',[N('','Rs in lakh / लाख में')]],
  ['How are donations received?','दान कैसे आता है?',[M(['Cash','QR code','Online / NEFT','Cheque'])]],
  ['Are they ready for an account, FD or QR code with us?','क्या वे हमारे यहाँ खाता, FD या QR कोड के लिए तैयार हैं?',[YN]]]},
-{k:'Chartered Accountants',s:'Chartered Accountant',n:'Name of CA / Firm / सीए या फर्म का नाम',q:[
+{k:'Chartered Accountants',s:'Chartered Accountant',n:'Name of CA or firm / सीए या फर्म का नाम',q:[
  ['About how many clients do they have?','लगभग कितने क्लाइंट हैं?',[N()]],
  ['Who are most of the clients?','ज़्यादातर क्लाइंट कौन हैं?',[M(['Traders','MSME','Professionals','Companies','Individuals'])]],
  ['To which bank do they send loan cases at present?','अभी लोन के लिए किस बैंक में भेजते हैं?',[B()]],
@@ -364,7 +368,7 @@ var CATS=[
  ['With which bank / NBFC do they work at present?','अभी किस बैंक / NBFC के साथ काम है?',[B()]],
  ['Are they interested in working with us?','क्या वे हमारे साथ काम करना चाहते हैं?',[YN]],
  ['Is any case ready now?','क्या अभी कोई केस तैयार है?',[YN]]]},
-{k:'Other',s:'Other',n:'Name of place / firm / जगह या फर्म का नाम',q:[
+{k:'Other',s:'Other',n:'Name of place or firm / जगह या फर्म का नाम',q:[
  ['What type of place is it?','यह किस प्रकार की जगह है?',[X('Hotel, petrol pump, factory, housing society…')]],
  ['What is their work / business?','उनका काम / व्यवसाय क्या है?',[X('Work or business / काम या व्यवसाय')]],
  ['In which bank is the account?','खाता किस बैंक में है?',[B()]],
@@ -384,6 +388,9 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function C(){for(var i=0;i<CATS.length;i++)if(CATS[i].k===cat)return CATS[i];return null;}
 function slug(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 
+var OX=/^(Other|Co-operative|NBFC)/;
+function picked(w){return w._f.t==='sel'?[w.querySelector('select').value]:[].map.call(w.querySelectorAll('input:checked'),function(r){return r.value;});}
+function oxOn(w){return !!w._x&&picked(w).some(function(v){return OX.test(v);});}
 /* one answer field; returns its element. Values are read back by getF(id) */
 function field(id,f){
   var w=el('div','fld');w.id='w_'+id;w._f=f;
@@ -392,7 +399,7 @@ function field(id,f){
     var g=el('div',f.t==='yn'?'yn':'chips'),o=f.t==='yn'?['Yes','No']:f.o;
     o.forEach(function(v,i){var L=el('label'),n=el('input');n.type=f.t==='multi'?'checkbox':'radio';n.name=id;n.value=v;n.id=id+'_'+i;
       L.appendChild(n);L.appendChild(document.createTextNode(f.t==='yn'?(v==='Yes'?'Yes / हाँ':'No / नहीं'):v));g.appendChild(L);});
-    g.addEventListener('change',function(){paint(g,f.t);g.classList.remove('bad-t');});
+    g.addEventListener('change',function(){paint(g,f.t);g.classList.remove('bad-t');[].forEach.call(g.children,function(l){l.style.borderColor='';});});
     w.appendChild(g);
   }else if(f.t==='sel'){
     var b=el('div','sel'),q=el('select');q.id=id;q.setAttribute('aria-label',f.l||'Select bank');b.appendChild(q);w.appendChild(b);
@@ -405,25 +412,30 @@ function field(id,f){
     n.maxLength=f.t==='tel'?10:f.ac?18:200;if(f.ph)n.placeholder=f.ph;n.setAttribute('aria-label',f.l||f.ph||'Answer');
     w.appendChild(n);
   }
+  if(f.o&&f.o.some(function(v){return OX.test(v);})){
+    var x=el('input','other hidden');x.type='text';x.id=id+'_x';x.maxLength=45;x.placeholder=f.o===BANKS?'Write the name of the bank / बैंक का नाम लिखें':'Please write the name / नाम लिखें';x.setAttribute('aria-label',x.placeholder);
+    w.appendChild(x);w._x=x;w.addEventListener('change',function(e){if(e.target===x)return;var on=oxOn(w);x.classList.toggle('hidden',!on);x.classList.remove('bad');if(!on)x.value='';});
+  }
   w.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad');});
   return w;
 }
 function paint(g,t){[].forEach.call(g.querySelectorAll('input'),function(r){r.parentNode.className=!r.checked?'':t==='yn'?(r.value==='Yes'?'on-yes':'on-no'):'on';});}
 function getF(id){
   var w=$('w_'+id);if(!w)return '';var t=w._f.t;
-  if(t==='yn'||t==='one'||t==='multi')return [].map.call(w.querySelectorAll('input:checked'),function(r){return r.value;}).join(', ');
+  if(t==='yn'||t==='one'||t==='multi'||t==='sel')return picked(w).map(function(v){return w._x&&OX.test(v)&&w._x.value.trim()?v+': '+w._x.value.trim():v;}).join(', ');
   return $(id).value.trim();
 }
 function okF(id){
   var f=$('w_'+id)._f,v=getF(id);
   if(!v)return !!f.opt;
+  if(oxOn($('w_'+id))&&!$(id+'_x').value.trim())return false;
   if(f.t==='num')return isFinite(+v)&&+v>=0&&(/lakh/.test((f.l||'')+f.ph)||+v%1===0);
   if(f.t==='tel')return /^[6-9]\d{9}$/.test(v);
   if(f.ac)return /^\d{9,18}$/.test(v.replace(/\s/g,''));
   if(f.t==='date')return f.fut?v>=todayISO():v<=todayISO()&&v>='2000-01-01';
   return true;
 }
-function markF(id){var w=$('w_'+id),g=w.querySelector('.yn,.chips');(g||$(id)).classList.add(g?'bad-t':'bad');if(g&&g.classList.contains('yn'))[].forEach.call(g.children,function(l){l.style.borderColor='#E9A39C';});}
+function markF(id){var w=$('w_'+id);if(oxOn(w)){w._x.classList.add('bad');return;}var g=w.querySelector('.yn,.chips');(g||$(id)).classList.add(g?'bad-t':'bad');if(g&&g.classList.contains('yn'))[].forEach.call(g.children,function(l){l.style.borderColor='#E9A39C';});}
 function render(box,list,pre){
   box.textContent='';
   list.forEach(function(q,i){
@@ -461,6 +473,7 @@ function setCat(k){
   $('cats').classList.remove('bad-t');
   var st=$('w_st').querySelectorAll('input');[].forEach.call(st,function(r){r.checked=false;});paint($('w_st').querySelector('.chips'),'one');
   if(k&&k!=='ARPAN'){render($('cqB'),C().q,'c');render($('resB'),RESULT,'r');$('cqT').textContent=k+' - Questions';}
+  ['place','placeOther','addrOther','outcome'].forEach(function(i){$(i).classList.remove('bad');});$('w_st').querySelector('.chips').classList.remove('bad-t');
   clearArpan();$('outcome').value='';$('err').textContent='';
   layout();fillPlace();
 }
@@ -470,7 +483,7 @@ function layout(){
   $('wm').classList.toggle('hidden',cat!=='ARPAN');$('qs').classList.toggle('hidden',!a);
   $('cq').classList.toggle('hidden',!o||cl);$('res').classList.toggle('hidden',!o||cl);
   $('statusBox').classList.toggle('hidden',!o);$('placeBox').classList.toggle('hidden',!rd);
-  $('nOut').textContent=a?3:cl?2:4;$('nPh').textContent=a?4:cl?3:5;
+  $('pc').classList.toggle('hidden',!rd);$('nOut').textContent=a?4:cl?3:5;$('nPh').textContent=a?5:cl?4:6;if(cat){var nm=C().n.split(' / ');$('pcT').textContent=nm[0];$('pcS').textContent=nm[1];}
   $('outS').textContent=cl?'विज़िट का संक्षिप्त परिणाम (write what you found / क्या मिला लिखें)':'विज़िट का संक्षिप्त परिणाम (optional / वैकल्पिक)';
   progress();
 }
@@ -484,8 +497,8 @@ function fillPlace(){
   var z=$('zone').value,c=$('cac').value,m=$('mo').value,k=C();
   ['placeOther','addrOther','addr'].forEach(function(i){$(i).classList.add('hidden');});$('placeOther').value='';$('addrOther').value='';ROWS=[];
   $('placeSel').classList.toggle('hidden',cat==='Other');
-  if(k)$('placeL').textContent=k.n;
-  if(cat==='Other'){reset($('place'),'Select');$('placeOther').classList.remove('hidden');$('addrOther').classList.remove('hidden');progress();return;}
+  if(k)$('placeL').textContent=cat==='Other'?'Write the name and address / नाम और पता लिखें':'Select the name from the list / सूची से नाम चुनें';
+  if(cat==='Other'){reset($('place'),'Select');$('placeOther').placeholder='Write the name of the place / जगह का नाम लिखें';$('placeOther').classList.remove('hidden');$('addrOther').classList.remove('hidden');progress();return;}
   reset($('place'),m?'Select / चुनें':'Select your name first / पहले अपना नाम चुनें');
   if(!k||!z||!c||!m){progress();return;}
   if(cat==='ARPAN'){
@@ -497,7 +510,7 @@ function fillPlace(){
   load(c).then(function(d){
     if($('cac').value+'|'+cat!==want||!$('mo').value)return;
     ROWS=d.filter(function(r){return r[0]===cat;});
-    opts($('place'),ROWS.length?'Select from '+ROWS.length+' names / नाम चुनें':'No names in the list / सूची में नाम नहीं',ROWS.map(function(r){return r[1];}),[OTHER_PLACE,'Other (name not in the list) / सूची में नहीं']);
+    opts($('place'),ROWS.length?'Select from '+ROWS.length+' names / नाम चुनें':'No names in the list / सूची में नाम नहीं',ROWS.map(function(r){return r[1];}),[OTHER_PLACE,'Other (name is not in the list) / सूची में नाम नहीं है']);
     if(PENDING){$('place').value=PENDING;PENDING='';$('place').dispatchEvent(new Event('change'));}
     progress();
   }).catch(function(){
@@ -527,7 +540,7 @@ $('mo').addEventListener('change',function(){
 $('place').addEventListener('change',function(){
   var o=this.value===OTHER_PLACE,v=this.value,r=ROWS.filter(function(x){return x[1]===v;})[0];
   $('placeOther').classList.toggle('hidden',!o);$('addrOther').classList.toggle('hidden',!o||cat==='ARPAN');
-  $('placeOther').placeholder=cat==='ARPAN'?'Name and location of the place / स्थल का नाम और जगह':'Name / नाम';
+  $('placeOther').placeholder=cat==='ARPAN'?'Write the name and location of the place / स्थल का नाम और जगह लिखें':'Write the name / नाम लिखें';
   $('addr').classList.toggle('hidden',!r);if(r)$('addr').textContent=r[2]||'Address not available / पता उपलब्ध नहीं';
   progress();stampSoon();
 });
