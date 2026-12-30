@@ -592,7 +592,7 @@ function locate(){
       $('locBtn').classList.remove('hidden');return;
     }
     geo=r;stamp();
-    return withTime(fetch(MOR+'?action=address&lat='+r[0].toFixed(6)+'&lng='+r[1].toFixed(6)).then(function(x){return x.json();}),12000).then(function(j){if(run===gRun&&j.ok)gaddr=j.address;}).catch(function(){}).then(function(){
+    return withTime(fetch(MOR+'?action=address&lat='+r[0].toFixed(6)+'&lng='+r[1].toFixed(6)).then(function(x){return x.json();}),12000).then(function(j){if(run===gRun&&j.ok)gaddr=j.address.replace(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3},?\s*/,'');}).catch(function(){}).then(function(){
       if(run!==gRun)return;gBusy=false;$('phMsg').textContent='';return stamp();
     });
   });
@@ -743,22 +743,12 @@ function pick(z,c,m){
   $('zone').value=z;$('zone').dispatchEvent(new Event('change'));$('cac').value=c;$('cac').dispatchEvent(new Event('change'));
   if(m&&(m===OTHER_MO||T[z][c].mos[m])){$('mo').value=m;$('mo').dispatchEvent(new Event('change'));}
 }
-/* keep a half-filled form when a new version of the page loads; the photo has to be taken again */
-function snap(){var v={};[].forEach.call(document.querySelectorAll('#frm input,#frm select,#frm textarea'),function(e){if(!e.id||e.type==='file'||e.id==='acno'||e.id==='r4_s1')return;if(/radio|checkbox/.test(e.type)){if(e.checked)v[e.id]=true;}else if(e.value)v[e.id]=e.value;});
-  [].forEach.call(document.querySelectorAll('#qs input:checked'),function(e){v['@'+e.name]=e.value;});return {cat:cat,v:v};}
-function start(d){
+function start(){
   var me=null;try{me=JSON.parse(localStorage.getItem('mor_me'));}catch(e){}
-  if(d&&d.v&&d.v.zone){
-    var v=d.v;pick(v.zone,v.cac,v.mo);if(d.cat){PENDING=v.place&&d.cat!=='ARPAN'&&d.cat!=='Other'?v.place:'';setCat(d.cat);}
-    Object.keys(v).forEach(function(i){if(/^(zone|cac|mo)$/.test(i)||(i==='place'&&PENDING))return;
-      var e=i[0]==='@'?document.querySelector('#qs input[name="'+i.slice(1)+'"][value="'+v[i]+'"]'):$(i);if(!e)return;
-      if(v[i]===true||i[0]==='@'){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}));}else{e.value=v[i];e.dispatchEvent(new Event('change',{bubbles:true}));}});
-  }else if(me&&me.length===3)pick(me[0],me[1],me[2]);
+  if(me&&me.length===3)pick(me[0],me[1],me[2]);
   $('loading').classList.add('hidden');$('frm').classList.remove('hidden');layout();
 }
-var hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(snap);
-if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+start();
 </script>
 </body>
 </html>
