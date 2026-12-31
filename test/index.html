@@ -411,6 +411,12 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
 #rvPdf:disabled{opacity:.55}
 @media (max-width:374px){.cats button.rb span{font-size:12.5px}.cats button.rb img{width:66px;height:66px}.rtiles b{font-size:16px}}
 
+.mapbtn{display:flex;align-items:center;gap:12px;min-height:60px;margin:14px 0 8px;padding:8px 16px;border-radius:20px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;line-height:1.25;background:linear-gradient(170deg,#fff,#E3F6EA 50%,#C9EFD8);box-shadow:inset 0 2px 0 #fff,0 6px 0 #9ED8B6,0 12px 16px rgba(60,160,110,.18);transition:transform .13s,box-shadow .13s;touch-action:manipulation}
+.mapbtn img{width:42px;height:42px;flex:none;filter:drop-shadow(0 5px 4px rgba(50,80,140,.28))}
+.mapbtn small{display:block;font-size:13px;font-weight:500;color:#41557A}
+.mapbtn:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #9ED8B6}
+.mapbtn:focus-visible{outline:3px solid #9DB3D3;outline-offset:2px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -465,6 +471,7 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
         <input type="text" id="placeOther" class="other hidden" maxlength="200" placeholder="Name / नाम">
         <input type="text" id="addrOther" class="other hidden" maxlength="250" placeholder="Write the address / पता लिखें">
         <div id="addr" class="addr hidden"></div>
+        <a id="mapBtn" class="mapbtn hidden" target="_blank" rel="noopener"><img src="ui/other.webp?v=19" alt=""><span>Open in Google Maps<small>रास्ता देखें</small></span></a>
       </div>
       <div id="statusBox" class="hidden">
         <div class="chips" id="status"></div>
@@ -833,10 +840,26 @@ function clearArpan(){
   var b=document.querySelectorAll('#qs .bad-q');for(k=0;k<b.length;k++)b[k].classList.remove('bad-q');
   $('qq4').classList.remove('na');$('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';clearQrsb();
 }
+/* Google Maps button for the selected place */
+var MCITY={"Bhopal":"Bhopal|Madhya Pradesh","Jabalpur":"Jabalpur|Madhya Pradesh","Indore":"Indore|Madhya Pradesh","Chhindwara":"Chhindwara|Madhya Pradesh","MMZO":"Mumbai|Maharashtra","Kolkata":"Kolkata|West Bengal","Siliguri":"Siliguri|West Bengal","Durgapur":"Durgapur|West Bengal","Patna":"Patna|Bihar","Gaya":"Gaya|Bihar","Ranchi":"Ranchi|Jharkhand","Siwan":"Siwan|Bihar","Rohtak":"Rohtak|Haryana","Chandigarh":"Chandigarh|","Ludhiana":"Ludhiana|Punjab","Amritsar":"Amritsar|Punjab","Karnal":"Karnal|Haryana","Jalandhar":"Jalandhar|Punjab","Delhi":"Delhi|","Bangalore":"Bengaluru|Karnataka","Hyderabad":"Hyderabad|Telangana","Vijayawada":"Vijayawada|Andhra Pradesh","Kota":"Kota|Rajasthan","Jodhpur":"Jodhpur|Rajasthan","Jaipur":"Jaipur|Rajasthan","Udaipur":"Udaipur|Rajasthan","Ahmedabad":"Ahmedabad|Gujarat","Surat":"Surat|Gujarat","Rajkot":"Rajkot|Gujarat","Jamnagar":"Jamnagar|Gujarat","Agra":"Agra|Uttar Pradesh","Lucknow":"Lucknow|Uttar Pradesh","Varanasi":"Varanasi|Uttar Pradesh","Kanpur":"Kanpur|Uttar Pradesh","Gorakhpur":"Gorakhpur|Uttar Pradesh","Meerut":"Meerut|Uttar Pradesh","Nagpur":"Nagpur|Maharashtra","Nashik":"Nashik|Maharashtra","Pune":"Pune|Maharashtra","Madurai":"Madurai|Tamil Nadu","Coimbatore":"Coimbatore|Tamil Nadu","Chennai":"Chennai|Tamil Nadu","Thiruvananthapuram":"Thiruvananthapuram|Kerala","Kochi":"Kochi|Kerala","Trichy":"Tiruchirappalli|Tamil Nadu","Guwahati":"Guwahati|Assam","Upper Assam":"|Assam","Bhubaneswar":"Bhubaneswar|Odisha","Raipur":"Raipur|Chhattisgarh"};
+var MTOWN=new RegExp('(^|[^a-z])(aairoli|adajan|adalaj|agartala|agra|ahmedabad|airoli|ajmer|alappuzha|aluva|alwar|ambala|amritsar|anandpur|araria|asansol|athwa|ayodhya|bahadurganj|balaghat|bangalore|banmankhi|bardhaman|barmer|barpeta|bas ghat|basukinath|bengaluru|betul|bhandara|bhilai|bhilwara|bhiwandi|bhiwani|bhojasar|bhopal|bhubaneswar|bikaner|bilaspur|bodhgaya|borunda|bundi|burdwan|calicut|chandigarh|chennai|cherthala|chhindwara|coimbatore|cuttack|dadri|darjeeling|dehradun|delhi|deoband|deoghar|dewas|dhanbad|dharamshala|dhenkanal|dibrugarh|dindoli|dispur|dombivli|durg|durgapur|eluru district|ernakulam|faridabad|fatehgarh|gandhinagar|gauhati|gaya|ghaziabad|ghod doad|gohana|gondal|gopalganj|gorakhpur|guntur|gurgaon|gurugram|guwahati|hajipur|hapur|haridwar|hirapur|hisar|howrah|hyderabad|indore|jabalpur|jaipur|jalandhar|jalpaiguri|jammu|jamnagar|jamshedpur|jatani|jatni|jhajjar|jind|jodhpur|jorhat|junagadh|kakkanad|kalyan|kamakhya|kamothe|kamrup|kangra|kanpur|kapodara|karnal|katargam|katihar|kharar|kharghar|khishanganj|khordha|kishanganj|kochi|kolkata|kollam|konark|kota|kozhikkode|kozhikode|kullu|kurukshetra|lucknow|ludhiana|machilipatnam|madhepura|madurai|manali|meerut|melmaruvathur|mirzapur|mohali|morbi|mumbai|muttom|muzaffarnagar|muzaffarpur|naghedi|nagpur|narnaul|nashik|nathdwara|noida|palasi|palghar|panchkula|panipat|panvel|parasia|pathanamthitta|patiala|patna|porbandar|prayagraj|pune|pupri|puri|purnea|raipur|rajkot|rajrappa|rampurhat|ranchi|raniganj|rewari|rohtak|saharanpur|sambalpur|saran|sarnath|satsangnagar|secunderabad|sehore|seoni|shamli|shimla|siliguri|simada|singheswar|sirmour|sitamarhi|sivasagar|siwan|sonipat|sonpur|srirangam|sujangarh|surat|thane|thawe|thiruvananthapuram|thrissur|tinsukia|tiruchirappalli|titwala|topchanchi|trichy|trivandrum|udaipur|udhna|ujjain|unnao|vaishali|varachha|varanasi|vasai|vellore|vesu|vijayawada|virar|wardha)(?![a-z])','i');
+var MFIX={"Shree Jwalaji Temple":"Kangra, Himachal Pradesh","Baba Balak Nath Temple":"Deotsidh, Hamirpur, Himachal Pradesh","Shri Naina Devi Temple":"Bilaspur, Himachal Pradesh","Shree Chamunda Devi Temple":"Kangra, Himachal Pradesh","Mata Shri Baglamukhi Temple":"Kangra, Himachal Pradesh","Jakhu Temple (lord Hanuman)":"Shimla, Himachal Pradesh","Shree Bajreshwari Devi Temple":"Kangra, Himachal Pradesh","Mata Shri Chintpurni Temple":"Una, Himachal Pradesh","Shree Shiv Baijnath Temple":"Baijnath, Kangra, Himachal Pradesh","Shrinathji Temple (temple Board)":"Nathdwara, Rajasthan","Shyam Mandir, VIP":"Surat, Gujarat","Isckon, ECR":"Chennai, Tamil Nadu"};
+function mapQuery(name,addr,c){
+  var t=(name+(addr?', '+addr:'')).replace(/\([^)]*code[^)]*\)/ig,' ').replace(/["\s]+/g,' ').trim(),h=(MCITY[c]||'').split('|');
+  if(MFIX[name])return t+', '+MFIX[name];
+  if(/(^|\D)[1-9]\d{2} ?\d{3}(?!\d)/.test(t)||MTOWN.test(t))return t+', India';
+  if(cat==='ARPAN'&&name.indexOf(',')<0&&/^(Patna|Siwan|Rohtak|Ludhiana|Guwahati)$/.test(c))return t+', '+h[1];
+  return t+', '+h.filter(Boolean).join(', ');
+}
+function showMap(r){
+  var v=$('place').value,on=!!v&&v!==OTHER_PLACE&&cat!=='Other';
+  $('mapBtn').classList.toggle('hidden',!on);
+  if(on)$('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery(v,r?r[2]:'',$('cac').value));else $('mapBtn').removeAttribute('href');
+}
 function fillPlace(){
   layout();
   var z=$('zone').value,c=$('cac').value,m=$('mo').value,k=C();
-  ['placeOther','addrOther','addr'].forEach(function(i){$(i).classList.add('hidden');});$('placeOther').value='';$('addrOther').value='';ROWS=[];
+  ['placeOther','addrOther','addr'].forEach(function(i){$(i).classList.add('hidden');});$('placeOther').value='';$('addrOther').value='';ROWS=[];$('mapBtn').classList.add('hidden');$('mapBtn').removeAttribute('href');
   $('placeSel').classList.toggle('hidden',cat==='Other');
   if(k)$('placeL').textContent=cat==='Other'?'Write the name and address / नाम और पता लिखें':'Select the name from the list / सूची से नाम चुनें';
   if(cat==='Other'){reset($('place'),'Select');$('placeOther').placeholder='Write the name of the place / जगह का नाम लिखें';$('placeOther').classList.remove('hidden');$('addrOther').classList.remove('hidden');progress();return;}
@@ -883,7 +906,7 @@ $('place').addEventListener('change',function(){
   $('placeOther').classList.toggle('hidden',!o);$('addrOther').classList.toggle('hidden',!o||cat==='ARPAN');
   $('placeOther').placeholder=cat==='ARPAN'?'Write the name and location of the place / स्थल का नाम और जगह लिखें':'Write the name / नाम लिखें';
   $('addr').classList.toggle('hidden',!r);if(r){$('addr').textContent='';if(r[3])$('addr').appendChild(el('b','',r[3]));$('addr').appendChild(el('div','',r[2]?(r[3]?'Address: ':'')+r[2]:'Address not available / पता उपलब्ध नहीं'));}
-  progress();stampSoon();
+  showMap(r);progress();stampSoon();
 });
 ['zone','cac','mo','place','moOther','placeOther','addrOther','outcome'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');progress();if(/Other$/.test(id))stampSoon();});});
 $('frm').addEventListener('input',progress);$('cqB').addEventListener('input',function(e){if(cat==='Builders'&&/^c3_/.test(e.target.id)){$('c3_0').classList.remove('bad');$('c3_1').classList.remove('bad');}});$('frm').addEventListener('change',progress);
