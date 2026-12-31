@@ -417,6 +417,26 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
 .mapbtn:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #9ED8B6}
 .mapbtn:focus-visible{outline:3px solid #9DB3D3;outline-offset:2px}
 
+/* dropdown with ticks */
+.ddb{position:relative;display:block;width:100%;min-height:52px;text-align:left;font:inherit;font-size:15px;font-weight:700;color:var(--navy);padding:13px 44px 13px 16px;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#fff,#EDF4FD);box-shadow:inset 0 3px 1px #fff,inset 0 -3px 5px rgba(120,155,205,.16),0 6px 0 #C6D7EC,0 12px 15px rgba(70,105,160,.15)}
+.ddb:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.ddb.open:after{transform:translateY(-20%) rotate(225deg)}
+.ddb.has{background:linear-gradient(180deg,#F5FAFF,#CDE2FF)}
+.ddb.bad-t{box-shadow:inset 0 0 0 2px #E08A80,0 5px 0 #F0C9C4!important}
+.ddb:focus-visible,.ddx:focus-visible{outline:3px solid #9DB3D3;outline-offset:2px}
+.ddp{margin-top:14px;padding:6px 14px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #D3E3F6,0 10px 20px rgba(70,105,160,.12)}
+.ddg{font-size:13px;font-weight:700;color:#33415A;margin:14px 0 2px}
+.ddp label{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;font-size:15px;font-weight:600;cursor:pointer;border-bottom:1px solid #EAF0F8;user-select:none;-webkit-user-select:none}
+.ddp input{position:absolute;opacity:0;width:1px;height:1px}
+.ddp i{flex:none;width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #A9BDD8;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;font-weight:700}
+.ddp label.on{color:var(--navy);font-weight:700}
+.ddp label.on i{background:#2E8B57;box-shadow:none}.ddp label.on i:before{content:"✓"}
+.ddp label:has(:focus-visible){outline:3px solid #9DB3D3;outline-offset:-1px;border-radius:8px}
+.ddx{display:block;width:100%;min-height:46px;margin-top:14px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;color:var(--navy);background:linear-gradient(180deg,#E8F8EE,#C9EBD6);box-shadow:0 4px 0 #A9D6BA;cursor:pointer}
+.ddt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.ddt:empty{display:none}
+.ddt span{font-size:13px;font-weight:600;color:#1E5B3A;background:#E3F5EA;border-radius:10px;padding:5px 10px}
+#arpB .q{border-top:1px dashed #DCE2EB;padding-top:16px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -644,9 +664,9 @@ var STAFF=[N('Number of staff / कर्मचारियों की सं�
 var CATS=[
 {k:'ARPAN',s:'ARPAN',n:'Religious place visited / विज़िट किया गया धार्मिक स्थल'},
 {k:'Builders',s:'Builder',n:'Name of Builder / बिल्डर का नाम',q:[
- ['Name of the project and RERA number?','प्रोजेक्ट का नाम और RERA नंबर?',[X('Project name / प्रोजेक्ट का नाम'),X('RERA number (if available) / अगर हो तो','',1)]],
+ ['Name of the project and RERA number?','प्रोजेक्ट का नाम और RERA नंबर?',[X('Project name / प्रोजेक्ट का नाम','Project name (optional) / प्रोजेक्ट का नाम (वैकल्पिक)',1),X('RERA number / RERA नंबर','RERA number (optional) / RERA नंबर (वैकल्पिक)',1)]],
  ['How many units are still unsold?','कितनी यूनिट अभी बिकनी बाकी हैं?',[N()]],
- ['What is the average ticket size of one unit (Rs in Lakhs)?','एक यूनिट की औसत कीमत (टिकट साइज़) कितनी है, रुपये लाख में? जो लागू हो वही भरें।',[{t:'num',l:'One flat / एक फ्लैट',ph:'Enter Amount in Rs Lakhs',opt:1,any:1},{t:'num',l:'One villa / एक विला',ph:'Enter Amount in Rs Lakhs',opt:1,any:1}]],
+ ['What is the average ticket size of one unit (Rs in Lakhs)?','एक यूनिट की औसत कीमत (टिकट साइज़) कितनी है, रुपये लाख में? जो लागू हो वही भरें।',[{t:'num',l:'One flat / एक फ्लैट',ph:'Enter Amount in Rs Lakhs',opt:1,any:1},{t:'num',l:'One villa / एक विला',ph:'Enter Amount in Rs Lakhs',opt:1,any:1},{t:'num',l:'One plot / एक प्लॉट',ph:'Enter Amount in Rs Lakhs',opt:1,any:1}]],
  ['With which bank is the home loan tie-up?','होम लोन टाई-अप किस बैंक से है?',[B()]],
  ['In which bank is the project account?','प्रोजेक्ट अकाउंट किस बैंक में है?',[B()]],
  ['Are they ready for a tie-up with our bank?','क्या वे हमारे बैंक से टाई-अप के लिए तैयार हैं?',[YN]]]},
@@ -717,17 +737,41 @@ var CATS=[
  ['What is holding up the current account with us?','हमारे यहाँ करंट अकाउंट खुलने में क्या रुकावट है?',[O(['Nothing, ready to open','Documents pending','Mobile number or KYC issue','Online process not completed','Prefers another bank','Other'])]],
  ['What do they need from us?','उन्हें हमसे क्या ज़रूरत है?',[M(['Current account','Salary accounts','QR / POS','MSME loan','Internet banking','Nothing now'])]]]}
 ];
-var PRODUCTS=['Current account','Savings / Salary accounts','TASC account','FD / Deposit','Home loan','Vehicle loan','Education loan','MSME / Business loan','QR / POS','Tie-up','Other'];
+/* one more question per category; id 9, shown first, saved in its own column so Q1 to Q5 stay where they are */
+var MORE_Q={
+ 'Builders':['What is the stage of the project?','प्रोजेक्ट किस स्थिति में है?',[O(['New launch','Under construction','Ready to move'])]],
+ 'Transport Operators':['Which vehicles do they run?','कौन से वाहन चलाते हैं?',[M(['Truck','Bus','Taxi / Cab','Tempo / Pickup','Other'])]],
+ 'Schools':['Type of school?','स्कूल का प्रकार?',[O(['Government','Govt aided','Private'])]],
+ 'Colleges':['Which courses are run?','कौन से कोर्स चलते हैं?',[M(['Engineering','Medical / Nursing','Arts / Science / Commerce','Management','ITI / Polytechnic','Other'])]],
+ 'Hospitals':['Type of hospital?','अस्पताल का प्रकार?',[O(['Government','Private','Trust / Charitable'])]],
+ 'Trusts':['Which documents are ready for the account?','खाते के लिए कौन से दस्तावेज़ तैयार हैं?',[M(['Trust deed','PAN of trust','12A / 80G','Resolution','None ready'])]],
+ 'Chartered Accountants':['What work do they do for clients?','वे क्लाइंट के लिए क्या काम करते हैं?',[M(['Audit','Income Tax / GST','Project report / CMA data','Company registration','Other'])]],
+ 'Govt Bodies':['Will they allow a salary account camp in the office?','क्या कार्यालय में सैलरी अकाउंट कैंप लगाने देंगे?',[YN]]
+};
+CATS.forEach(function(c){if(!c.q)return;c.q.forEach(function(q,i){q[4]=i+1;});var x=MORE_Q[c.k];if(x){x[4]=9;c.q.unshift(x);}});
+/* products in groups; the same list is used for the lead and for the customer's interest */
+var PGROUPS=[
+ ['Accounts and deposits / खाते और जमा',['Savings account','Current account','Salary account','TASC account','Government account','FD / Term deposit']],
+ ['Retail loans / रिटेल लोन',['Home loan','Vehicle loan','Education loan','Personal loan','Gold loan','Loan against property','Any other retail loan']],
+ ['Business and farm loans / बिज़नेस और कृषि लोन',['Business loan (MSME)','Equipment or building loan','Agriculture loan']],
+ ['Tie-ups / टाई-अप',['Builder tie-up','Vehicle dealer tie-up','Education loan tie-up']],
+ ['Other services / अन्य सेवाएँ',['QR / Sound box / POS','Mobile or internet banking','NPS / APY','PPF / Sukanya','Insurance','Mutual fund / SIP','Credit card','Locker','FASTag','Other']]
+];
+var NOINT='Not interested in any at present';
+var PRODUCTS=[].concat.apply([],PGROUPS.map(function(g){return g[1];}));
+function DP(no){return {t:'drop',o:PRODUCTS.concat(no?[NOINT]:[]),g:no?PGROUPS.concat([['None / कोई नहीं',[NOINT]]]):PGROUPS};}
+var INTQ=['In which of the following is the customer interested?','ग्राहक की रुचि इनमें से किसमें है? एक से ज़्यादा चुन सकते हैं।',[DP(1),X('Name and mobile / नाम और मोबाइल','If someone else there is interested (optional) / अगर वहाँ किसी और को चाहिए (वैकल्पिक)',1)]];INTQ[4]=7;
 var RESULT=[
  ['Whom did you meet?','आप किनसे मिले?',[X('Name / नाम'),{t:'sel',o:['Owner / Partner / Director','President / Secretary / Trustee','Principal / Administrator','Manager','Accountant / Finance officer','Staff','Other'],l:'Designation / पद'},{t:'tel',ph:'10 digit mobile (optional / वैकल्पिक)',opt:1}]],
  ['Did you exchange your visiting cards?','क्या आपने विज़िटिंग कार्ड का आदान-प्रदान किया?',[YN]],
  ['What was their response?','उनका जवाब क्या रहा?',[O(['Ready / तैयार हैं','Interested, will decide later / बाद में बताएँगे','Not interested / मना किया','Decision-maker not met / निर्णय लेने वाले नहीं मिले'])]],
- ['Was a lead received?','क्या लीड मिली?',[YN],[M(PRODUCTS,'Product / प्रोडक्ट'),N('Expected amount, Rs in Lakhs / अनुमानित राशि, लाख में','Enter Amount in Rs Lakhs')]],
+ ['Was a lead received?','क्या लीड मिली?',[YN],[{t:'drop',o:PRODUCTS,g:PGROUPS,l:'Product / प्रोडक्ट'},N('Expected amount, Rs in Lakhs / अनुमानित राशि, लाख में','Enter Amount in Rs Lakhs')]],
  ['Has an account been opened or a tie-up done?','क्या खाता खुला या टाई-अप हुआ?',[YN],[O(['Account opened','Tie-up done','Both'],'What was done / क्या हुआ'),{t:'txt',ph:'Account number / खाता संख्या',l:'Account No (if account opened) / खाता संख्या',opt:1,ac:1},{t:'date',l:'Date / तारीख'}]],
- ['Next follow-up date','अगली फॉलो-अप तारीख',[{t:'date',opt:1,fut:1,l:'Optional / वैकल्पिक'}]]
+ ['Next follow-up date','अगली फॉलो-अप तारीख',[{t:'date',opt:1,fut:1,l:'Optional / वैकल्पिक'}]],
+ INTQ
 ];
 /* fixed answer ids, so the order on screen can change without moving sheet columns */
-[1,6,2,3,4,5].forEach(function(n,i){RESULT[i][4]=n;});
+[1,6,2,3,4,5,7].forEach(function(n,i){RESULT[i][4]=n;});
 function qid(q,i){return q[4]||i+1;}
 var cat='',DATA={},ROWS=[],photo=null,shot=null,outBlob=null,serial=1;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -747,6 +791,16 @@ function field(id,f){
       L.appendChild(n);L.appendChild(document.createTextNode(f.t==='yn'?(v==='Yes'?'Yes / हाँ':'No / नहीं'):v));g.appendChild(L);});
     g.addEventListener('change',function(){paint(g,f.t);g.classList.remove('bad-t');[].forEach.call(g.children,function(l){l.style.borderColor='';});});
     w.appendChild(g);
+  }else if(f.t==='drop'){
+    var b=el('button','ddb'),p=el('div','ddp hidden'),tg=el('div','ddt'),n=0;b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',(f.l||'Products')+', select one or more');
+    f.g.forEach(function(gr){p.appendChild(el('div','ddg',gr[0]));gr[1].forEach(function(v){var L=el('label'),c=el('input');c.type='checkbox';c.name=id;c.value=v;c.id=id+'_'+n++;L.appendChild(c);L.appendChild(el('i'));L.appendChild(el('span','',v));p.appendChild(L);});});
+    var dn=el('button','ddx','Done / हो गया');dn.type='button';p.appendChild(dn);
+    var show=function(on){p.classList.toggle('hidden',!on);b.setAttribute('aria-expanded',on);b.classList.toggle('open',on);};
+    w._draw=function(){var a=picked(w);b.textContent=a.length?a.length+' selected / चुने गए':'Select one or more / एक या ज़्यादा चुनें';b.classList.toggle('has',a.length>0);tg.textContent='';a.forEach(function(v){tg.appendChild(el('span','',v));});[].forEach.call(p.querySelectorAll('input'),function(c){c.parentNode.className=c.checked?'on':'';});};
+    b.addEventListener('click',function(){show(p.classList.contains('hidden'));});
+    dn.addEventListener('click',function(){show(false);b.scrollIntoView({behavior:'smooth',block:'center'});});
+    p.addEventListener('change',function(e){var t=e.target;if(t.checked)[].forEach.call(p.querySelectorAll('input:checked'),function(c){if(c!==t&&(t.value===NOINT||c.value===NOINT))c.checked=false;});w._draw();b.classList.remove('bad-t');});
+    w.appendChild(b);w.appendChild(p);w.appendChild(tg);w._draw();
   }else if(f.t==='sel'){
     var b=el('div','sel'),q=el('select');q.id=id;q.setAttribute('aria-label',f.l||'Select bank');b.appendChild(q);w.appendChild(b);
     opts(q,f.o===BANKS?'Select bank / बैंक चुनें':'Select / चुनें',f.o);
@@ -768,7 +822,7 @@ function field(id,f){
 function paint(g,t){[].forEach.call(g.querySelectorAll('input'),function(r){r.parentNode.className=!r.checked?'':t==='yn'?(r.value==='Yes'?'on-yes':'on-no'):'on';});}
 function getF(id){
   var w=$('w_'+id);if(!w)return '';var t=w._f.t;
-  if(t==='yn'||t==='one'||t==='multi'||t==='sel')return picked(w).map(function(v){return w._x&&OX.test(v)&&w._x.value.trim()?v+': '+w._x.value.trim():v;}).join(', ');
+  if(t==='yn'||t==='one'||t==='multi'||t==='sel'||t==='drop')return picked(w).map(function(v){return w._x&&OX.test(v)&&w._x.value.trim()?v+': '+w._x.value.trim():v;}).join(', ');
   return $(id).value.trim();
 }
 function okF(id){
@@ -781,7 +835,7 @@ function okF(id){
   if(f.t==='date')return f.fut?v>=todayISO():v<=todayISO()&&v>='2000-01-01';
   return true;
 }
-function markF(id){var w=$('w_'+id);if(oxOn(w)){w._x.classList.add('bad');return;}var g=w.querySelector('.yn,.chips');(g||$(id)).classList.add(g?'bad-t':'bad');if(g&&g.classList.contains('yn'))[].forEach.call(g.children,function(l){l.style.borderColor='#E9A39C';});}
+function markF(id){var w=$('w_'+id);if(oxOn(w)){w._x.classList.add('bad');return;}var g=w.querySelector('.yn,.chips,.ddb');(g||$(id)).classList.add(g?'bad-t':'bad');if(g&&g.classList.contains('yn'))[].forEach.call(g.children,function(l){l.style.borderColor='#E9A39C';});}
 function render(box,list,pre,from){
   box.textContent='';
   list.forEach(function(q,i){
@@ -804,6 +858,7 @@ function active(){
     q[2].forEach(function(f,j){r.push([pre+N+'_'+j,q[0]+(f.l&&q[2].length>1?' ('+f.l.split(' / ')[0]+')':'')]);});
     if(q[3]&&getF(pre+N+'_0')==='Yes')q[3].forEach(function(f,j){r.push([pre+N+'_s'+j,(f.l||f.ph).split(' / ')[0]]);});
   });}
+  if(cat==='ARPAN')add([INTQ],'a');
   if(cat&&cat!=='ARPAN'&&!closed()){add(C().q,'c');add(RESULT,'r');}
   return r;
 }
@@ -814,6 +869,14 @@ function ico(n){var i=el('img');i.src='ui/'+n+'.webp?v=19';i.alt='';i.width=i.he
 CATS.forEach(function(c){var b=el('button'),l=LOOK[c.k];b.type='button';b.setAttribute('data-k',c.k);b.style.setProperty('--a',l[1]);b.style.setProperty('--b',l[2]);b.style.setProperty('--d',($('cats').children.length*.16)+'s');b.appendChild(el('i','fl'));b.appendChild(ico(l[0]));b.appendChild(el('span','',c.k));if(l[0]==='mca'){b.className=b._w='rb';}b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){setCat(cat===c.k?'':c.k);});$('cats').appendChild(b);});
 (function(){var w=field('st',O(['Functioning / चालू','Closed / बंद','Address wrong / पता गलत']));w.style.margin='0';$('status').className='';$('status').appendChild(w);w.addEventListener('change',layout);})();
 buildQs();
+(function(){var d=el('div');d.id='arpB';$('qs').appendChild(d);})();
+/* what is ticked as the lead's product is ticked in the interest question too */
+$('resB').addEventListener('change',function(e){
+  if(e.target.name!=='r3_s0'||e.target.type!=='checkbox')return;
+  var w=$('w_r7_0');[].forEach.call(w.querySelectorAll('input[type=checkbox]'),function(c){if(c.value===e.target.value)c.checked=e.target.checked;if(c.value===NOINT&&e.target.checked)c.checked=false;});
+  w._draw();if(w._x){var on=oxOn(w);w._x.classList.toggle('hidden',!on);if(!on)w._x.value='';}w.querySelector('.ddb').classList.remove('bad-t');
+});
+$('resB').addEventListener('input',function(e){if(e.target.id==='r3_s0_x')$('r7_0_x').value=e.target.value;});
 
 function setCat(k){
   if(k===cat)return;cat=k;
@@ -821,6 +884,7 @@ function setCat(k){
   $('cats').classList.remove('bad-t');
   var st=$('w_st').querySelectorAll('input');[].forEach.call(st,function(r){r.checked=false;});paint($('w_st').querySelector('.chips'),'one');
   if(k&&k!=='ARPAN'){render($('cqB'),C().q,'c');render($('resB'),RESULT,'r',C().q.length);$('cqT').textContent=k+' - Questions';}
+  $('arpB').textContent='';if(k==='ARPAN')render($('arpB'),[INTQ],'a',10);
   ['place','placeOther','addrOther','outcome'].forEach(function(i){$(i).classList.remove('bad');});$('w_st').querySelector('.chips').classList.remove('bad-t');
   clearArpan();$('outcome').value='';$('err').textContent='';
   layout();fillPlace();
@@ -909,7 +973,7 @@ $('place').addEventListener('change',function(){
   showMap(r);progress();stampSoon();
 });
 ['zone','cac','mo','place','moOther','placeOther','addrOther','outcome'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');progress();if(/Other$/.test(id))stampSoon();});});
-$('frm').addEventListener('input',progress);$('cqB').addEventListener('input',function(e){if(cat==='Builders'&&/^c3_/.test(e.target.id)){$('c3_0').classList.remove('bad');$('c3_1').classList.remove('bad');}});$('frm').addEventListener('change',progress);
+$('frm').addEventListener('input',progress);$('cqB').addEventListener('input',function(e){if(cat==='Builders'&&/^c3_/.test(e.target.id)){['c3_0','c3_1','c3_2'].forEach(function(i){$(i).classList.remove('bad');});}});$('frm').addEventListener('change',progress);
 
 function moName(){return $('mo').value===OTHER_MO?$('moOther').value.trim():$('mo').value;}
 function placeName(){return cat==='Other'||$('place').value===OTHER_PLACE?$('placeOther').value.trim():$('place').value;}
@@ -934,7 +998,7 @@ function missing(){
   }
   active().forEach(function(a){need('f:'+a[0],okF(a[0]));});
   if(getF('r4_0')==='Yes'&&/Account|Both/.test(getF('r4_s0'))&&!closed()&&cat!=='ARPAN'&&!getF('r4_s1')&&m.indexOf('f:r4_s1')<0)m.push('f:r4_s1');
-  if(cat==='Builders'&&!closed()&&!(+getF('c3_0')>0)&&!(+getF('c3_1')>0)&&m.indexOf('f:c3_0')<0){var ix=m.findIndex(function(v){return /^f:(c[4-9]|r)/.test(v);});m.splice(ix<0?m.length:ix,0,'f:c3_0');}
+  if(cat==='Builders'&&!closed()&&!(+getF('c3_0')>0)&&!(+getF('c3_1')>0)&&!(+getF('c3_2')>0)&&m.indexOf('f:c3_0')<0){var ix=m.findIndex(function(v){return /^f:(c[4-8]|r)/.test(v);});m.splice(ix<0?m.length:ix,0,'f:c3_0');}
   if(closed())need('outcome',$('outcome').value.trim());
   need('camBtn',outBlob);
   if(outBlob)need('locBtn',geo||gTry>=2);
@@ -942,7 +1006,7 @@ function missing(){
   return m;
 }
 function progress(){
-  var m=missing(),tot=7+(cat==='ARPAN'?10:cat&&!closed()?active().length:2),p=Math.max(0,Math.min(100,Math.round(100*(1-m.length/tot))));
+  var m=missing(),tot=7+(cat==='ARPAN'?11:cat&&!closed()?active().length:2),p=Math.max(0,Math.min(100,Math.round(100*(1-m.length/tot))));
   if(!m.length)p=100;else if(p>99)p=99;
   if(!cat||!$('mo').value)p=8*[cat,$('zone').value,$('cac').value,$('mo').value].filter(Boolean).length;
   $('progB').style.width=p+'%';$('progN').textContent=p+'%';
@@ -1057,7 +1121,7 @@ $('frm').addEventListener('submit',function(e){
   var d=$('vdate').value.split('-'),R=[['Date of Visit',d[2]+'.'+d[1]+'.'+d[0]],['Zone / CAC',$('zone').value+' / '+$('cac').value],['Marketing Officer',moName()],['Category',cat],['Name',placeName()]];
   if(address())R.push(['Address',address()]);
   if(cat==='ARPAN'){for(var i=1;i<=10;i++)R.push([QUESTIONS[i-1][0],i===4&&val('q3')==='No'?'NA':val('q'+i)]);if(val('q10')==='Yes')R.push(['Account No',$('acno').value],['Date of A/c Open',$('acdate').value.split('-').reverse().join('.')],['QR Code / Sound Box delivered',val('qrsb')]);}
-  else{active().forEach(function(a){var v=getF(a[0]);if(v)R.push([a[1],$('w_'+a[0])._f.t==='date'?v.split('-').reverse().join('.'):v]);});}
+  {active().forEach(function(a){var v=getF(a[0]);if(v)R.push([a[1],$('w_'+a[0])._f.t==='date'?v.split('-').reverse().join('.'):v]);});}
   if($('outcome').value.trim())R.push(['Brief outcome',$('outcome').value.trim()]);
   R.push(['Photo file',fname()],['Photo folder',folder()]);
   send(R);
@@ -1069,10 +1133,12 @@ function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function dmy(v){return v?v.split('-').reverse().join('.'):'';}
 function payload(ph){
   var o={id:SID,test:!LIVE,cat:cat,vdate:$('vdate').value,zone:$('zone').value,cac:$('cac').value,mo:moName(),moOther:$('mo').value===OTHER_MO,name:placeName(),geo:geo,gaddr:gaddr,photo:ph};
+  var P=cat==='ARPAN'?'a7_':'r7_';o.int=getF(P+'0');o.intBy=getF(P+'1');
   if(cat==='ARPAN'){if(!LIVE)o.x={qr:val('q1'),online:val('q2'),agreed:val('q9'),conv:val('q10'),acdate:val('q10')==='Yes'?dmy($('acdate').value):'',outcome:$('outcome').value.trim()};return o;}
   var cl=closed();o.nameOther=cat==='Other'||$('place').value===OTHER_PLACE;o.addr=address();o.status='';o.outcome=$('outcome').value.trim();
-  o.q=cl?[]:C().q.map(function(q,i){return q[2].map(function(f,j){return getF('c'+(i+1)+'_'+j);}).filter(Boolean).join('; ');});
-  if(cat==='Builders'&&!cl){var tk=[];if(getF('c3_0'))tk.push('Flat Rs '+getF('c3_0')+' lakh');if(getF('c3_1'))tk.push('Villa Rs '+getF('c3_1')+' lakh');o.q.splice(1,2,'Unsold units '+getF('c2_0')+'; Avg ticket: '+tk.join(', '));}
+  o.more=MORE_Q[cat]&&!cl?MORE_Q[cat][0].replace(/\?$/,'')+': '+getF('c9_0'):'';
+  o.q=cl?[]:C().q.filter(function(q){return q[4]!==9;}).map(function(q,i){return q[2].map(function(f,j){return getF('c'+(i+1)+'_'+j);}).filter(Boolean).join('; ');});
+  if(cat==='Builders'&&!cl){var tk=[];if(getF('c3_0'))tk.push('Flat Rs '+getF('c3_0')+' lakh');if(getF('c3_1'))tk.push('Villa Rs '+getF('c3_1')+' lakh');if(getF('c3_2'))tk.push('Plot Rs '+getF('c3_2')+' lakh');o.q.splice(1,2,'Unsold units '+getF('c2_0')+'; Avg ticket: '+tk.join(', '));}
   var y=getF('r3_0')==='Yes',v=getF('r4_0')==='Yes',e=function(x){return x.split(' / ')[0];};
   o.r=cl?{}:{met:getF('r1_0'),desig:getF('r1_1'),mobile:getF('r1_2'),resp:e(getF('r2_0')),lead:getF('r3_0'),prod:y?getF('r3_s0'):'',amt:y?getF('r3_s1'):'',conv:getF('r4_0'),what:v?getF('r4_s0'):'',acno:v?getF('r4_s1').replace(/\s/g,''):'',acdate:v?dmy(getF('r4_s2')):'',follow:dmy(getF('r5_0')),card:getF('r6_0')};
   return o;
