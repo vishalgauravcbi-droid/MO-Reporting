@@ -437,6 +437,28 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
 .ddt span{font-size:13px;font-weight:600;color:#1E5B3A;background:#E3F5EA;border-radius:10px;padding:5px 10px}
 #arpB .q{border-top:1px dashed #DCE2EB;padding-top:16px}
 
+/* nearby leads and places */
+.nb{margin:16px 0 8px}
+.nbt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 44px 8px 16px;border:0;border-radius:20px;text-align:left;font:inherit;font-weight:700;font-size:15px;line-height:1.25;color:var(--navy);cursor:pointer;background:linear-gradient(170deg,#fff,#FFF3D9 50%,#FFE4B3);box-shadow:inset 0 2px 0 #fff,0 6px 0 #EBC986,0 12px 16px rgba(190,140,50,.18);transition:transform .13s,box-shadow .13s;touch-action:manipulation}
+.nbt img{width:42px;height:42px;flex:none;filter:drop-shadow(0 5px 4px rgba(50,80,140,.28))}
+.nbt small{display:block;font-size:13px;font-weight:500;color:#5A4A26}
+.nbt:after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.nbt.open:after{transform:translateY(-20%) rotate(225deg)}
+.nbt:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #EBC986}
+.nbt:focus-visible,.nbc button:focus-visible,.nbmore:focus-visible,.nbm:focus-visible{outline:3px solid #9DB3D3;outline-offset:2px}
+.nbb{margin-top:16px;padding:4px 12px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #F0DFB8}
+.nbh{margin:14px 0 4px;font-size:14px;font-weight:700;color:var(--navy)}
+.nbr{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #EEF2F8}
+.nbr img{width:34px;height:34px;flex:none}
+.nbx{flex:1;min-width:0;overflow-wrap:anywhere}.nbx b{display:block;font-size:14px;line-height:1.35;color:var(--ink)}
+.nbx small{display:block;font-size:13px;line-height:1.4;color:#4A5872}.nbx .nba{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nbx .nbf{color:#1E5B3A;font-weight:700}
+.nbm{flex:none;display:flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;border-radius:14px;font-size:13.5px;font-weight:700;text-decoration:none;color:#1E5B3A;background:#E3F5EA}
+.nbc{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;-webkit-overflow-scrolling:touch}
+.nbc button{flex:none;min-height:42px;padding:6px 14px;border:0;border-radius:21px;font:inherit;font-size:13.5px;font-weight:700;color:var(--navy);background:#EEF4FC;cursor:pointer;touch-action:manipulation}
+.nbc button.on{background:#CDE2FF;box-shadow:inset 0 0 0 2px #6FA4E6}
+.nbmore{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:16px;font:inherit;font-size:14px;font-weight:700;color:var(--navy);background:#EEF4FC;cursor:pointer}
+.nbe{margin:8px 0 4px;font-size:14px;color:#4A5872}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -492,6 +514,7 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
         <input type="text" id="addrOther" class="other hidden" maxlength="250" placeholder="Write the address / पता लिखें">
         <div id="addr" class="addr hidden"></div>
         <a id="mapBtn" class="mapbtn hidden" target="_blank" rel="noopener"><img src="ui/other.webp?v=19" alt=""><span>Open in Google Maps<small>रास्ता देखें</small></span></a>
+        <div id="nb" class="nb hidden"><button type="button" id="nbT" class="nbt" aria-expanded="false" aria-controls="nbB"><img src="ui/arpan.webp?v=19" alt=""><span>Nearby Leads &amp; Places<small id="nbN"></small></span></button><div id="nbB" class="nbb hidden"></div></div>
       </div>
       <div id="statusBox" class="hidden">
         <div class="chips" id="status"></div>
@@ -908,11 +931,11 @@ function clearArpan(){
 var MCITY={"Bhopal":"Bhopal|Madhya Pradesh","Jabalpur":"Jabalpur|Madhya Pradesh","Indore":"Indore|Madhya Pradesh","Chhindwara":"Chhindwara|Madhya Pradesh","MMZO":"Mumbai|Maharashtra","Kolkata":"Kolkata|West Bengal","Siliguri":"Siliguri|West Bengal","Durgapur":"Durgapur|West Bengal","Patna":"Patna|Bihar","Gaya":"Gaya|Bihar","Ranchi":"Ranchi|Jharkhand","Siwan":"Siwan|Bihar","Rohtak":"Rohtak|Haryana","Chandigarh":"Chandigarh|","Ludhiana":"Ludhiana|Punjab","Amritsar":"Amritsar|Punjab","Karnal":"Karnal|Haryana","Jalandhar":"Jalandhar|Punjab","Delhi":"Delhi|","Bangalore":"Bengaluru|Karnataka","Hyderabad":"Hyderabad|Telangana","Vijayawada":"Vijayawada|Andhra Pradesh","Kota":"Kota|Rajasthan","Jodhpur":"Jodhpur|Rajasthan","Jaipur":"Jaipur|Rajasthan","Udaipur":"Udaipur|Rajasthan","Ahmedabad":"Ahmedabad|Gujarat","Surat":"Surat|Gujarat","Rajkot":"Rajkot|Gujarat","Jamnagar":"Jamnagar|Gujarat","Agra":"Agra|Uttar Pradesh","Lucknow":"Lucknow|Uttar Pradesh","Varanasi":"Varanasi|Uttar Pradesh","Kanpur":"Kanpur|Uttar Pradesh","Gorakhpur":"Gorakhpur|Uttar Pradesh","Meerut":"Meerut|Uttar Pradesh","Nagpur":"Nagpur|Maharashtra","Nashik":"Nashik|Maharashtra","Pune":"Pune|Maharashtra","Madurai":"Madurai|Tamil Nadu","Coimbatore":"Coimbatore|Tamil Nadu","Chennai":"Chennai|Tamil Nadu","Thiruvananthapuram":"Thiruvananthapuram|Kerala","Kochi":"Kochi|Kerala","Trichy":"Tiruchirappalli|Tamil Nadu","Guwahati":"Guwahati|Assam","Upper Assam":"|Assam","Bhubaneswar":"Bhubaneswar|Odisha","Raipur":"Raipur|Chhattisgarh"};
 var MTOWN=new RegExp('(^|[^a-z])(aairoli|adajan|adalaj|agartala|agra|ahmedabad|airoli|ajmer|alappuzha|aluva|alwar|ambala|amritsar|anandpur|araria|asansol|athwa|ayodhya|bahadurganj|balaghat|bangalore|banmankhi|bardhaman|barmer|barpeta|bas ghat|basukinath|bengaluru|betul|bhandara|bhilai|bhilwara|bhiwandi|bhiwani|bhojasar|bhopal|bhubaneswar|bikaner|bilaspur|bodhgaya|borunda|bundi|burdwan|calicut|chandigarh|chennai|cherthala|chhindwara|coimbatore|cuttack|dadri|darjeeling|dehradun|delhi|deoband|deoghar|dewas|dhanbad|dharamshala|dhenkanal|dibrugarh|dindoli|dispur|dombivli|durg|durgapur|eluru district|ernakulam|faridabad|fatehgarh|gandhinagar|gauhati|gaya|ghaziabad|ghod doad|gohana|gondal|gopalganj|gorakhpur|guntur|gurgaon|gurugram|guwahati|hajipur|hapur|haridwar|hirapur|hisar|howrah|hyderabad|indore|jabalpur|jaipur|jalandhar|jalpaiguri|jammu|jamnagar|jamshedpur|jatani|jatni|jhajjar|jind|jodhpur|jorhat|junagadh|kakkanad|kalyan|kamakhya|kamothe|kamrup|kangra|kanpur|kapodara|karnal|katargam|katihar|kharar|kharghar|khishanganj|khordha|kishanganj|kochi|kolkata|kollam|konark|kota|kozhikkode|kozhikode|kullu|kurukshetra|lucknow|ludhiana|machilipatnam|madhepura|madurai|manali|meerut|melmaruvathur|mirzapur|mohali|morbi|mumbai|muttom|muzaffarnagar|muzaffarpur|naghedi|nagpur|narnaul|nashik|nathdwara|noida|palasi|palghar|panchkula|panipat|panvel|parasia|pathanamthitta|patiala|patna|porbandar|prayagraj|pune|pupri|puri|purnea|raipur|rajkot|rajrappa|rampurhat|ranchi|raniganj|rewari|rohtak|saharanpur|sambalpur|saran|sarnath|satsangnagar|secunderabad|sehore|seoni|shamli|shimla|siliguri|simada|singheswar|sirmour|sitamarhi|sivasagar|siwan|sonipat|sonpur|srirangam|sujangarh|surat|thane|thawe|thiruvananthapuram|thrissur|tinsukia|tiruchirappalli|titwala|topchanchi|trichy|trivandrum|udaipur|udhna|ujjain|unnao|vaishali|varachha|varanasi|vasai|vellore|vesu|vijayawada|virar|wardha)(?![a-z])','i');
 var MFIX={"Shree Jwalaji Temple":"Kangra, Himachal Pradesh","Baba Balak Nath Temple":"Deotsidh, Hamirpur, Himachal Pradesh","Shri Naina Devi Temple":"Bilaspur, Himachal Pradesh","Shree Chamunda Devi Temple":"Kangra, Himachal Pradesh","Mata Shri Baglamukhi Temple":"Kangra, Himachal Pradesh","Jakhu Temple (lord Hanuman)":"Shimla, Himachal Pradesh","Shree Bajreshwari Devi Temple":"Kangra, Himachal Pradesh","Mata Shri Chintpurni Temple":"Una, Himachal Pradesh","Shree Shiv Baijnath Temple":"Baijnath, Kangra, Himachal Pradesh","Shrinathji Temple (temple Board)":"Nathdwara, Rajasthan","Shyam Mandir, VIP":"Surat, Gujarat","Isckon, ECR":"Chennai, Tamil Nadu"};
-function mapQuery(name,addr,c){
+function mapQuery(name,addr,c,k){k=k||cat;
   var t=(name+(addr?', '+addr:'')).replace(/\([^)]*code[^)]*\)/ig,' ').replace(/["\s]+/g,' ').trim(),h=(MCITY[c]||'').split('|');
   if(MFIX[name])return t+', '+MFIX[name];
   if(/(^|\D)[1-9]\d{2} ?\d{3}(?!\d)/.test(t)||MTOWN.test(t))return t+', India';
-  if(cat==='ARPAN'&&name.indexOf(',')<0&&/^(Patna|Siwan|Rohtak|Ludhiana|Guwahati)$/.test(c))return t+', '+h[1];
+  if(k==='ARPAN'&&name.indexOf(',')<0&&/^(Patna|Siwan|Rohtak|Ludhiana|Guwahati)$/.test(c))return t+', '+h[1];
   return t+', '+h.filter(Boolean).join(', ');
 }
 function showMap(r){
@@ -920,8 +943,86 @@ function showMap(r){
   $('mapBtn').classList.toggle('hidden',!on);
   if(on)$('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery(v,r?r[2]:'',$('cac').value));else $('mapBtn').removeAttribute('href');
 }
+/* ---------- nearby leads and places: within 3 km of the selected place ---------- */
+var NKM=3,GEO={},LEADS={},NB=null,nRun=0;
+function loadGeo(c){if(!GEO[c])GEO[c]=fetch('data/geo-'+slug(c)+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(e){delete GEO[c];throw e;});return GEO[c];}
+function kms(a,b){var p=Math.PI/180,x=(b[0]-a[0])*p,y=(b[1]-a[1])*p*Math.cos((a[0]+b[0])/2*p);return 6371*Math.sqrt(x*x+y*y);}
+function pt(v){return v?[v[0]/1e4,v[1]/1e4,v[2]]:null;}
+function dIso(v){var m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v||'');return m?m[3]+'-'+m[2]+'-'+m[1]:'';}
+function same(a,b){return String(a).toLowerCase().replace(/\s+/g,' ').trim()===String(b).toLowerCase().replace(/\s+/g,' ').trim();}
+function myLocal(){try{return JSON.parse(localStorage.getItem('mor_leads')||'[]');}catch(e){return [];}}
+/* the officer's last visit stays on this phone too, so that it shows at once */
+function keepLead(o){
+  if(o.cat==='ARPAN'||!o.r||!o.r.follow)return;
+  try{var l=myLocal().filter(function(x){return dIso(x.f)>=todayISO()&&!(x.c===o.cac&&x.k===o.cat&&same(x.n,o.name)&&same(x.m,o.mo));});
+    l.push({t:!LIVE,c:o.cac,m:o.mo,k:o.cat,n:o.name,a:o.addr,v:dmy(o.vdate),f:o.r.follow,r:o.r.resp,p:o.r.prod,g:o.geo?[o.geo[0],o.geo[1]]:null});localStorage.setItem('mor_leads',JSON.stringify(l.slice(-200)));}catch(e){}
+  delete LEADS[o.cac+'|'+o.mo];
+}
+function myLeads(c,m){
+  var k=c+'|'+m;
+  if(!LEADS[k])LEADS[k]=post({kind:'report',test:!LIVE,key:typeof RKEY==='undefined'?'':RKEY,cac:c,names:[m]},1).then(function(j){return j.v||[];}).catch(function(){setTimeout(function(){delete LEADS[k];},20000);return [];});
+  return LEADS[k].then(function(v){
+    var all=v.map(function(r,i){return {k:r[3],n:r[4],a:r[5],v:r[0],f:r[15],r:r[8],p:r[10],cv:r[12],g:r[18]&&r[19]?[+r[18],+r[19]]:null,i:i};});
+    myLocal().forEach(function(x){if(!!x.t===!LIVE&&x.c===c&&same(x.m,m))all.push({k:x.k,n:x.n,a:x.a,v:x.v,f:x.f,r:x.r,p:x.p,g:x.g,i:1e5});});
+    var last={};all.forEach(function(l){var q=l.k+'|'+l.n.toLowerCase().replace(/\s+/g,' ').trim(),o=last[q],d=dIso(l.v)||'';if(!o||d>(dIso(o.v)||'')||d===(dIso(o.v)||'')&&l.i>=o.i&&!(l.i===1e5&&o.f===l.f))last[q]=l;});
+    return Object.keys(last).map(function(q){return last[q];}).filter(function(l){return dIso(l.f)>=todayISO()&&!/^Not interested/.test(l.r||'');});
+  });
+}
+function nearHide(){nRun++;NB=null;$('nb').classList.add('hidden');$('nbB').classList.add('hidden');$('nbT').setAttribute('aria-expanded','false');$('nbT').classList.remove('open');$('nbB').textContent='';}
+function nearCount(t){$('nbN').textContent=t;}
+function findNear(org,name){
+  var run=nRun,c=$('cac').value,m=$('mo').value,z=$('zone').value,who=moName();
+  return Promise.all([load(c),loadGeo(c),myLeads(c,who)]).then(function(q){
+    if(run!==nRun)return;
+    var d=q[0],g=q[1],L=[],P=[],seen={},pos=function(k,n){if(k==='ARPAN')return pt(g.p[n]);for(var i=0;i<d.length;i++)if(d[i][0]===k&&d[i][1]===n)return pt(g.r[i]);return null;};
+    q[2].forEach(function(l){var p=pos(l.k,l.n)||l.g;if(!p||(l.k===cat&&same(l.n,name)))return;var km=kms(org,p);if(km<=NKM){L.push({k:l.k,n:l.n,a:l.a,d:km,f:l.f,v:l.v,r:l.r,p:l.p});seen[l.k+'|'+l.n]=1;}});
+    d.forEach(function(r,i){var p=g.r.length===d.length?pt(g.r[i]):null;if(!p||seen[r[0]+'|'+r[1]]||(r[4]&&m!==OTHER_MO&&r[4]!==m)||(r[0]===cat&&r[1]===name))return;var km=kms(org,p);if(km<=NKM)P.push({k:r[0],n:r[1],a:r[2],d:km,z:p[2]});});
+    var T0=T[z][c],mine=m===OTHER_MO||!T0.mos[m].length?T0.places:T0.mos[m].map(function(i){return T0.places[i];});
+    mine.forEach(function(n){var p=pt(g.p[n]);if(!p||(cat==='ARPAN'&&n===name))return;var km=kms(org,p);if(km<=NKM)P.push({k:'ARPAN',n:n,a:'',d:km});});
+    var by=function(a,b){return a.d-b.d;};L.sort(by);P.sort(by);NB={L:L,P:P,name:name,f:'',n:10};drawNear();
+  });
+}
+function kmT(d){return d<.1?'under 100 m':d<1?'about '+Math.round(d*10)*100+' m':'about '+d.toFixed(1)+' km';}
+function nearRow(x,lead){
+  var r=el('div','nbr'),b=el('div','nbx');r.appendChild(ico(LOOK[x.k][0]));r.appendChild(b);b.appendChild(el('b','',x.n));
+  b.appendChild(el('small','',catName(x.k)+' · '+(x.z?'same area / इसी इलाके में':kmT(x.d))));if(x.a)b.appendChild(el('small','nba',x.a));
+  if(lead){b.appendChild(el('small','nbf','Follow-up: '+x.f+' · Visited: '+x.v));if(x.r||x.p)b.appendChild(el('small','',[x.r,x.p].filter(Boolean).join(' · ')));}
+  var a=el('a','nbm','Map');a.target='_blank';a.rel='noopener';a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery(x.n,x.a,$('cac').value,x.k));a.setAttribute('aria-label','Map: '+x.n);r.appendChild(a);return r;
+}
+function catName(k){return k;}
+function drawNear(){
+  var B=$('nbB'),N=NB;B.textContent='';
+  nearCount((N.L.length?N.L.length+(N.L.length===1?' lead':' leads')+' · ':'')+N.P.length+(N.P.length===1?' place':' places')+' within 3 km / 3 km के अंदर');
+  if(N.L.length){B.appendChild(el('div','nbh','Your leads to follow up / आपकी लीड'));N.L.forEach(function(x){B.appendChild(nearRow(x,1));});}
+  B.appendChild(el('div','nbh','Other places you can visit / यहाँ भी विज़िट कर सकते हैं'));
+  if(!N.P.length){B.appendChild(el('p','nbe','No other place from the list within 3 km. / 3 km के अंदर सूची की कोई और जगह नहीं मिली।'));return;}
+  var ks={};N.P.forEach(function(x){ks[x.k]=(ks[x.k]||0)+1;});
+  var C0=el('div','nbc'),mk=function(k,t){var b=el('button',N.f===k?'on':'',t);b.type='button';b.setAttribute('aria-pressed',N.f===k);b.addEventListener('click',function(){N.f=k;N.n=10;drawNear();});C0.appendChild(b);};
+  mk('','All '+N.P.length);CATS.forEach(function(q){if(ks[q.k])mk(q.k,q.k+' '+ks[q.k]);});B.appendChild(C0);
+  var l=N.f?N.P.filter(function(x){return x.k===N.f;}):N.P;l.slice(0,N.n).forEach(function(x){B.appendChild(nearRow(x));});
+  if(l.length>N.n){var b=el('button','nbmore','Show more / और देखें ('+(l.length-N.n)+')');b.type='button';b.addEventListener('click',function(){N.n+=20;drawNear();});B.appendChild(b);}
+}
+function showNear(r){
+  nearHide();
+  var v=$('place').value,c=$('cac').value,run=nRun;if(!v||v===OTHER_PLACE||cat==='Other'||!$('mo').value)return;
+  $('nb').classList.remove('hidden');nearCount('Finding… / खोज रहे हैं…');
+  loadGeo(c).then(function(g){
+    var p=cat==='ARPAN'?pt(g.p[v]):null;
+    return p?p:cat==='ARPAN'?null:load(c).then(function(d){for(var i=0;i<d.length;i++)if(d[i][0]===cat&&d[i][1]===v&&g.r.length===d.length)return pt(g.r[i]);return null;});
+  }).then(function(p){
+    if(p||run!==nRun)return p;
+    return withTime(fetch(MOR+'?action=place&q='+encodeURIComponent(mapQuery(v,r?r[2]:'',c))).then(function(x){return x.json();}),12000).then(function(j){return j.ok?[j.lat,j.lng]:null;}).catch(function(){return null;});
+  }).then(function(p){
+    if(run!==nRun)return;if(p)return findNear(p,v);
+    nearCount('Tap to search around you / अपने आसपास खोजने के लिए दबाएँ');
+    var B=$('nbB');B.appendChild(el('p','nbe','The exact position of this place is not known. When you reach there, press the button to see what is within 3 km of you. / इस जगह की सही लोकेशन नहीं मिली। वहाँ पहुँचकर बटन दबाएँ।'));
+    var b=el('button','nbmore','Use my location / मेरी लोकेशन से खोजें');b.type='button';B.appendChild(b);
+    b.addEventListener('click',function(){b.disabled=true;b.textContent='Please wait… / रुकें…';getGeo().then(function(q){if(run!==nRun)return;if(Array.isArray(q))return findNear([q[0],q[1]],v);b.disabled=false;b.textContent='Location was not found, press again / लोकेशन नहीं मिली, फिर दबाएँ';});});
+  }).catch(function(){if(run===nRun)nearCount('Could not open. Please select the place again. / नहीं खुला, जगह दोबारा चुनें।');});
+}
+$('nbT').addEventListener('click',function(){var o=$('nbB').classList.toggle('hidden');this.setAttribute('aria-expanded',!o);this.classList.toggle('open',!o);});
 function fillPlace(){
-  layout();
+  layout();nearHide();
   var z=$('zone').value,c=$('cac').value,m=$('mo').value,k=C();
   ['placeOther','addrOther','addr'].forEach(function(i){$(i).classList.add('hidden');});$('placeOther').value='';$('addrOther').value='';ROWS=[];$('mapBtn').classList.add('hidden');$('mapBtn').removeAttribute('href');
   $('placeSel').classList.toggle('hidden',cat==='Other');
@@ -970,7 +1071,7 @@ $('place').addEventListener('change',function(){
   $('placeOther').classList.toggle('hidden',!o);$('addrOther').classList.toggle('hidden',!o||cat==='ARPAN');
   $('placeOther').placeholder=cat==='ARPAN'?'Write the name and location of the place / स्थल का नाम और जगह लिखें':'Write the name / नाम लिखें';
   $('addr').classList.toggle('hidden',!r);if(r){$('addr').textContent='';if(r[3])$('addr').appendChild(el('b','',r[3]));$('addr').appendChild(el('div','',r[2]?(r[3]?'Address: ':'')+r[2]:'Address not available / पता उपलब्ध नहीं'));}
-  showMap(r);progress();stampSoon();
+  showMap(r);showNear(r);progress();stampSoon();
 });
 ['zone','cac','mo','place','moOther','placeOther','addrOther','outcome'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');progress();if(/Other$/.test(id))stampSoon();});});
 $('frm').addEventListener('input',progress);$('cqB').addEventListener('input',function(e){if(cat==='Builders'&&/^c3_/.test(e.target.id)){['c3_0','c3_1','c3_2'].forEach(function(i){$(i).classList.remove('bad');});}});$('frm').addEventListener('change',progress);
@@ -1080,9 +1181,9 @@ function stamp(){
     x.font='bold '+(fs+2)+ff;
     wrapText(x,(cat?C().s+': ':'')+(placeName()||'Name of place'),W-2*pad,2).forEach(function(t){L.push([t,1]);});
     x.font=fs+ff;
-    var ad=address();
-    if(gaddr)wrapText(x,'Address: '+gaddr,W-2*pad,3).forEach(function(t){L.push([t]);});
-    else if(ad)wrapText(x,'Address (as per list): '+ad,W-2*pad,3).forEach(function(t){L.push([t]);});
+    /* only where the phone is: the address of the place in the list is never printed here */
+    if(gaddr)wrapText(x,'GPS address: '+gaddr,W-2*pad,3).forEach(function(t){L.push([t]);});
+    else if(geo)L.push([gBusy?'GPS address: please wait…':'GPS address: not available, see Lat Long']);
     L.push([geo?'Lat '+geo[0].toFixed(6)+', Long '+geo[1].toFixed(6)+' ('+Math.round(geo[2])+' m)':gBusy?'Location: please wait…':'Location not captured']);
     L.push([p2(at.getDate())+'-'+p2(at.getMonth()+1)+'-'+at.getFullYear()+', '+p2(h%12||12)+':'+p2(at.getMinutes())+(h<12?' AM':' PM')]);
     wrapText(x,'MO: '+(moName()||'-')+' | CAC: '+($('cac').value||'-'),W-2*pad,2).forEach(function(t){L.push([t]);});
@@ -1160,10 +1261,10 @@ function busy(on){$('btn').disabled=on;$('btn').textContent=on?'Submitting… / 
 function send(R){
   if($('btn').disabled)return;if(!SID)SID=newId();busy(true);
   var nm=moName();
-  b64(outBlob).then(function(ph){return post(payload(ph),3);}).then(function(j){
+  var sent;b64(outBlob).then(function(ph){sent=payload(ph);return post(sent,3);}).then(function(j){
     if(cat!=='ARPAN'||!LIVE||arpanSent===SID)return j;
     return withTime(fetch(API,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(arpanBody())}),25000).then(function(){arpanSent=SID;return j;});
-  }).then(function(j){if(j.file)R[R.length-2][1]=j.file;finish(R,nm);}).catch(function(e){
+  }).then(function(j){if(j.file)R[R.length-2][1]=j.file;keepLead(sent);finish(R,nm);}).catch(function(e){
     busy(false);$('err').textContent=e.stop?'The report could not be saved ('+e.message+'). Please check the form. / रिपोर्ट सेव नहीं हुई, फॉर्म जाँचें।':'Not submitted. Please check internet and press Submit again. / सबमिट नहीं हुआ, इंटरनेट देखकर दोबारा सबमिट करें।';
   });
 }
