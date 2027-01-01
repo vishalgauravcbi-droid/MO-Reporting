@@ -659,7 +659,7 @@ function buildQs(){
       '<div class="qh">'+q[1]+'</div>'+
       '<div class="yn"><label><input type="radio" name="q'+n+'" value="Yes">Yes / हाँ</label>'+
       '<label><input type="radio" name="q'+n+'" value="No">No / नहीं</label></div>'+
-      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acno">Account No / खाता संख्या <span class="req">*</span></label><input type="text" id="acno" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Account number / खाता संख्या"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"><label class="f" style="margin-top:12px">Has the QR Code / Sound Box been delivered? / क्या QR कोड / साउंड बॉक्स दे दिया गया है? <span class="req">*</span></label><div class="yn" id="qrsbBox"><label><input type="radio" name="qrsb" value="Yes">Yes / हाँ</label><label><input type="radio" name="qrsb" value="No">No / नहीं</label></div></div>':'')+
+      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"><label class="f" style="margin-top:12px">Has the QR Code / Sound Box been delivered? / क्या QR कोड / साउंड बॉक्स दे दिया गया है? <span class="req">*</span></label><div class="yn" id="qrsbBox"><label><input type="radio" name="qrsb" value="Yes">Yes / हाँ</label><label><input type="radio" name="qrsb" value="No">No / नहीं</label></div></div>':'')+
       (n===4?'<div class="na-note">Not applicable, as the trust has no bank account. / लागू नहीं, क्योंकि ट्रस्ट का कोई बैंक खाता नहीं है।</div>':'');
     box.appendChild(d);
   });
@@ -672,7 +672,7 @@ function buildQs(){
     if(e.target.name==='q10'){
       var cb=$('convBox');
       if(e.target.value==='Yes'){cb.classList.remove('hidden');var td=new Date(),z=function(x){return (x<10?'0':'')+x;};$('acdate').max=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());$('acdate').min='2000-01-01';}
-      else{cb.classList.add('hidden');$('acno').value='';$('acdate').value='';$('acno').classList.remove('bad');$('acdate').classList.remove('bad');clearQrsb();}
+      else{cb.classList.add('hidden');$('acdate').value='';$('acdate').classList.remove('bad');clearQrsb();}
     }
     if(e.target.name==='q3'){
       var q4=$('qq4');
@@ -797,7 +797,7 @@ var RESULT=[
  ['Did you exchange your visiting cards?','क्या आपने विज़िटिंग कार्ड का आदान-प्रदान किया?',[YN]],
  ['What was their response?','उनका जवाब क्या रहा?',[O(['Ready / तैयार हैं','Interested, will decide later / बाद में बताएँगे','Not interested / मना किया','Decision-maker not met / निर्णय लेने वाले नहीं मिले'])]],
  ['Was a lead received?','क्या लीड मिली?',[YN],[{t:'drop',o:PRODUCTS,g:PGROUPS,l:'Product / प्रोडक्ट'},N('Expected amount, Rs in Lakhs / अनुमानित राशि, लाख में','Enter Amount in Rs Lakhs')]],
- ['Has an account been opened or a tie-up done?','क्या खाता खुला या टाई-अप हुआ?',[YN],[O(['Account opened','Tie-up done','Both'],'What was done / क्या हुआ'),{t:'txt',ph:'Account number / खाता संख्या',l:'Account No (if account opened) / खाता संख्या',opt:1,ac:1},{t:'date',l:'Date / तारीख'}]],
+ ['Has an account been opened or a tie-up done?','क्या खाता खुला या टाई-अप हुआ?',[YN],[O(['Account opened','Tie-up done','Both'],'What was done / क्या हुआ'),{t:'date',l:'Date / तारीख'}]],
  ['Next follow-up date','अगली फॉलो-अप तारीख',[{t:'date',opt:1,fut:1,l:'Optional / वैकल्पिक'}]],
  INTQ
 ];
@@ -842,8 +842,7 @@ function field(id,f){
     var n=el('input');n.id=id;n.type=f.t==='num'?'number':f.t==='tel'?'tel':f.t==='date'?'date':'text';
     if(f.t==='num'){n.min=0;n.step='any';n.inputMode='decimal';}
     if(f.t==='date'){if(f.fut)n.min=todayISO();else n.max=todayISO();}
-    if(f.ac)n.inputMode='numeric';
-    n.maxLength=f.t==='tel'?10:f.ac?18:200;if(f.ph)n.placeholder=f.ph;n.setAttribute('aria-label',f.l||f.ph||'Answer');
+    n.maxLength=f.t==='tel'?10:200;if(f.ph)n.placeholder=f.ph;n.setAttribute('aria-label',f.l||f.ph||'Answer');
     w.appendChild(n);
     if(isLakh(f)){
       var wb=el('div','bigw hidden'),wt=el('p'),b1=el('button','bw1'),b2=el('button','bw2','Correct as written / सही है');b1.type=b2.type='button';wb.setAttribute('role','alert');wb.appendChild(wt);wb.appendChild(b1);wb.appendChild(b2);w.appendChild(wb);
@@ -877,7 +876,6 @@ function okF(id){
   if(oxOn($('w_'+id))&&!$(id+'_x').value.trim())return false;
   if(f.t==='num')return isFinite(+v)&&+v>=0&&(isLakh(f)||+v%1===0);
   if(f.t==='tel')return /^[6-9]\d{9}$/.test(v);
-  if(f.ac)return /^\d{9,18}$/.test(v.replace(/\s/g,''));
   if(f.t==='date')return f.fut?v>=todayISO():v<=todayISO()&&v>='2000-01-01';
   return true;
 }
@@ -948,7 +946,7 @@ function layout(){
 function clearArpan(){
   var rs=document.querySelectorAll('#qs input[type=radio]');for(var k=0;k<rs.length;k++){rs[k].checked=false;rs[k].parentNode.className='';}
   var b=document.querySelectorAll('#qs .bad-q');for(k=0;k<b.length;k++)b[k].classList.remove('bad-q');
-  $('qq4').classList.remove('na');$('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';clearQrsb();
+  $('qq4').classList.remove('na');$('convBox').classList.add('hidden');$('acdate').value='';clearQrsb();
 }
 /* Google Maps button for the selected place */
 var MCITY={"Bhopal":"Bhopal|Madhya Pradesh","Jabalpur":"Jabalpur|Madhya Pradesh","Indore":"Indore|Madhya Pradesh","Chhindwara":"Chhindwara|Madhya Pradesh","MMZO":"Mumbai|Maharashtra","Kolkata":"Kolkata|West Bengal","Siliguri":"Siliguri|West Bengal","Durgapur":"Durgapur|West Bengal","Patna":"Patna|Bihar","Gaya":"Gaya|Bihar","Ranchi":"Ranchi|Jharkhand","Siwan":"Siwan|Bihar","Rohtak":"Rohtak|Haryana","Chandigarh":"Chandigarh|","Ludhiana":"Ludhiana|Punjab","Amritsar":"Amritsar|Punjab","Karnal":"Karnal|Haryana","Jalandhar":"Jalandhar|Punjab","Delhi":"Delhi|","Bangalore":"Bengaluru|Karnataka","Hyderabad":"Hyderabad|Telangana","Vijayawada":"Vijayawada|Andhra Pradesh","Kota":"Kota|Rajasthan","Jodhpur":"Jodhpur|Rajasthan","Jaipur":"Jaipur|Rajasthan","Udaipur":"Udaipur|Rajasthan","Ahmedabad":"Ahmedabad|Gujarat","Surat":"Surat|Gujarat","Rajkot":"Rajkot|Gujarat","Jamnagar":"Jamnagar|Gujarat","Agra":"Agra|Uttar Pradesh","Lucknow":"Lucknow|Uttar Pradesh","Varanasi":"Varanasi|Uttar Pradesh","Kanpur":"Kanpur|Uttar Pradesh","Gorakhpur":"Gorakhpur|Uttar Pradesh","Meerut":"Meerut|Uttar Pradesh","Nagpur":"Nagpur|Maharashtra","Nashik":"Nashik|Maharashtra","Pune":"Pune|Maharashtra","Madurai":"Madurai|Tamil Nadu","Coimbatore":"Coimbatore|Tamil Nadu","Chennai":"Chennai|Tamil Nadu","Thiruvananthapuram":"Thiruvananthapuram|Kerala","Kochi":"Kochi|Kerala","Trichy":"Tiruchirappalli|Tamil Nadu","Guwahati":"Guwahati|Assam","Upper Assam":"|Assam","Bhubaneswar":"Bhubaneswar|Odisha","Raipur":"Raipur|Chhattisgarh"};
@@ -1120,10 +1118,9 @@ function missing(){
   }
   if(cat==='ARPAN'){
     for(var i=1;i<=10;i++){if(i===4&&val('q3')==='No')continue;need('qq'+i,val('q'+i));}
-    if(val('q10')==='Yes'){need('acno',/^\d{9,18}$/.test($('acno').value.replace(/\s+/g,'')));var d=$('acdate').value;need('acdate',d&&d<=todayISO()&&d>='2000-01-01');need('qrsbBox',val('qrsb'));}
+    if(val('q10')==='Yes'){var d=$('acdate').value;need('acdate',d&&d<=todayISO()&&d>='2000-01-01');need('qrsbBox',val('qrsb'));}
   }
   active().forEach(function(a){need('f:'+a[0],okF(a[0]));});
-  if(getF('r4_0')==='Yes'&&/Account|Both/.test(getF('r4_s0'))&&!closed()&&cat!=='ARPAN'&&!getF('r4_s1')&&m.indexOf('f:r4_s1')<0)m.push('f:r4_s1');
   if(cat==='Builders'&&!closed()&&!(+getF('c3_0')>0)&&!(+getF('c3_1')>0)&&!(+getF('c3_2')>0)&&m.indexOf('f:c3_0')<0){var ix=m.findIndex(function(v){return /^f:(c[4-8]|r)/.test(v);});m.splice(ix<0?m.length:ix,0,'f:c3_0');}
   if(closed())need('outcome',$('outcome').value.trim());
   need('camBtn',outBlob);
@@ -1267,7 +1264,7 @@ $('frm').addEventListener('submit',function(e){
   $('err').textContent='';
   var d=$('vdate').value.split('-'),R=[['Date of Visit',d[2]+'.'+d[1]+'.'+d[0]],['Zone / CAC',$('zone').value+' / '+$('cac').value],['Marketing Officer',moName()],['Category',cat],['Name',placeName()]];
   if(address())R.push(['Address',address()]);
-  if(cat==='ARPAN'){for(var i=1;i<=10;i++)R.push([QUESTIONS[i-1][0],i===4&&val('q3')==='No'?'NA':val('q'+i)]);if(val('q10')==='Yes')R.push(['Account No',$('acno').value],['Date of A/c Open',$('acdate').value.split('-').reverse().join('.')],['QR Code / Sound Box delivered',val('qrsb')]);}
+  if(cat==='ARPAN'){for(var i=1;i<=10;i++)R.push([QUESTIONS[i-1][0],i===4&&val('q3')==='No'?'NA':val('q'+i)]);if(val('q10')==='Yes')R.push(['Date of A/c Open',$('acdate').value.split('-').reverse().join('.')],['QR Code / Sound Box delivered',val('qrsb')]);}
   {active().forEach(function(a){var v=getF(a[0]);if(v)R.push([a[1],$('w_'+a[0])._f.t==='date'?v.split('-').reverse().join('.'):v]);});}
   if($('outcome').value.trim())R.push(['Brief outcome',$('outcome').value.trim()]);
   R.push(['Photo file',fname()],['Photo folder',folder()]);
@@ -1287,14 +1284,14 @@ function payload(ph){
   o.q=cl?[]:C().q.filter(function(q){return q[4]!==9;}).map(function(q,i){return q[2].map(function(f,j){return getF('c'+(i+1)+'_'+j);}).filter(Boolean).join('; ');});
   if(cat==='Builders'&&!cl){var tk=[];if(getF('c3_0'))tk.push('Flat Rs '+getF('c3_0')+' lakh');if(getF('c3_1'))tk.push('Villa Rs '+getF('c3_1')+' lakh');if(getF('c3_2'))tk.push('Plot Rs '+getF('c3_2')+' lakh');o.q.splice(1,2,'Unsold units '+getF('c2_0')+'; Avg ticket: '+tk.join(', '));}
   var y=getF('r3_0')==='Yes',v=getF('r4_0')==='Yes',e=function(x){return x.split(' / ')[0];};
-  o.r=cl?{}:{met:getF('r1_0'),desig:getF('r1_1'),mobile:getF('r1_2'),resp:e(getF('r2_0')),lead:getF('r3_0'),prod:y?getF('r3_s0'):'',amt:y?getF('r3_s1'):'',conv:getF('r4_0'),what:v?getF('r4_s0'):'',acno:v?getF('r4_s1').replace(/\s/g,''):'',acdate:v?dmy(getF('r4_s2')):'',follow:dmy(getF('r5_0')),card:getF('r6_0')};
+  o.r=cl?{}:{met:getF('r1_0'),desig:getF('r1_1'),mobile:getF('r1_2'),resp:e(getF('r2_0')),lead:getF('r3_0'),prod:y?getF('r3_s0'):'',amt:y?getF('r3_s1'):'',conv:getF('r4_0'),what:v?getF('r4_s0'):'',acno:'',acdate:v?dmy(getF('r4_s1')):'',follow:dmy(getF('r5_0')),card:getF('r6_0')};
   return o;
 }
 function arpanBody(){
   var f={vdate:$('vdate').value,zone:$('zone').value,cac:$('cac').value,mo:$('mo').value,moOther:$('moOther').value.trim(),place:$('place').value,placeOther:$('placeOther').value.trim(),outcome:$('outcome').value.trim()};
   var on=(OLDN[f.cac]||{})[f.mo];if(on===0){f.moOther=f.mo;f.mo=OTHER_MO;}else if(on)f.mo=on; /* the ARPAN sheet knows officers by its own list */
   for(var i=1;i<=10;i++)f['q'+i]=val('q'+i);if(f.q3==='No')f.q4='NA';
-  var y=f.q10==='Yes';f.acno=y?$('acno').value.replace(/\s+/g,''):'';f.acdate=y?$('acdate').value:'';f.qrsb=y?val('qrsb'):'';
+  var y=f.q10==='Yes';f.acno='';f.acdate=y?$('acdate').value:'';f.qrsb=y?val('qrsb'):'';
   return f;
 }
 var arpanSent='';
@@ -1333,7 +1330,7 @@ $('again').addEventListener('click',function(){
 });
 
 setVdate();
-['acno','acdate','vdate'].forEach(function(id){['input','change'].forEach(function(ev){$(id).addEventListener(ev,function(){this.classList.remove('bad');if(id==='vdate'&&this.value)stampSoon();progress();});});});
+['acdate','vdate'].forEach(function(id){['input','change'].forEach(function(ev){$(id).addEventListener(ev,function(){this.classList.remove('bad');if(id==='vdate'&&this.value)stampSoon();progress();});});});
 T=MAPPING;
 opts($('zone'),'Select Zone',sortA(Object.keys(T)));
 function pick(z,c,m){
