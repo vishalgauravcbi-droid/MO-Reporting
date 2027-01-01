@@ -1148,24 +1148,43 @@ function getGeo(){
     var best=null,end=false,w,fin=function(e){if(end)return;end=true;clearTimeout(t);try{navigator.geolocation.clearWatch(w);}catch(x){}if(best||e==='deny')return done(best||e);
       /* GPS gave nothing: one more try through the mobile network or Wi-Fi */
       var t2=setTimeout(function(){done('time');},12000);navigator.geolocation.getCurrentPosition(function(p){clearTimeout(t2);done([p.coords.latitude,p.coords.longitude,p.coords.accuracy]);},function(x){clearTimeout(t2);done(x.code===1?'deny':'no');},{enableHighAccuracy:false,timeout:10000,maximumAge:0});};
-    var t=setTimeout(function(){fin('time');},15000);
+    var t=setTimeout(function(){fin('time');},20000);
     w=navigator.geolocation.watchPosition(function(p){
       if(!best||p.coords.accuracy<best[2])best=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];
       if(best[2]<=30)fin();
-    },function(e){if(e.code===1||!best)fin(e.code===1?'deny':'no');},{enableHighAccuracy:true,timeout:14000,maximumAge:0});
+    },function(e){if(e.code===1)fin('deny');},{enableHighAccuracy:true,timeout:19000,maximumAge:0}); /* an iPhone can say 'not available' first and give the position a moment later, so only a refusal ends the wait */
   });
 }
+/* after the camera closes, an iPhone page is not in front for a moment and gets no location then */
+function shown(){return new Promise(function(ok){if(!document.hidden)return setTimeout(ok,300);var f=function(){if(document.hidden)return;document.removeEventListener('visibilitychange',f);setTimeout(ok,600);};document.addEventListener('visibilitychange',f);});}
+var UA=navigator.userAgent||'',IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
+function denyT(){
+  if(!IOS)return 'Location is blocked. The visit cannot be submitted without it. Tap the icon to the left of the web address, open Permissions, allow Location, then press the button below. / लोकेशन बंद है, इसके बिना सबमिट नहीं होगा। ऊपर वेब पते के बाईं ओर के निशान को दबाएँ, Permissions में Location को Allow करें, फिर नीचे का बटन दबाएँ।';
+  var n=/CriOS/.test(UA)?'Chrome':'Safari Websites';
+  return 'Location is off for this page. The visit cannot be submitted without it. On the iPhone open Settings > Privacy & Security > Location Services, turn it on, tap '+n+' and choose While Using the App. Then come back and press the button below. / इस पेज के लिए लोकेशन बंद है, इसके बिना सबमिट नहीं होगा। iPhone में Settings > Privacy & Security > Location Services खोलें, उसे On करें, '+n+' दबाएँ और While Using the App चुनें। फिर यहाँ लौटकर नीचे का बटन दबाएँ।';
+}
+/* location is asked for when a category is opened, so that a blocked phone is known before the form is filled */
+var lBox=null,lAsk=0;
+function locOff(on){
+  if(!lBox){if(!on)return;lBox=el('div','bigw');lBox.setAttribute('role','alert');lBox.appendChild(el('p'));var b=el('button','bw1','Check location again / लोकेशन फिर जाँचें');b.type='button';b.addEventListener('click',function(){b.disabled=true;askLoc(function(){b.disabled=false;});});lBox.appendChild(b);$('cats').parentNode.insertBefore(lBox,$('cats').nextSibling);}
+  lBox.firstChild.textContent=denyT();lBox.classList.toggle('hidden',!on);
+}
+function askLoc(end){
+  if(!navigator.geolocation)return end&&end();
+  navigator.geolocation.getCurrentPosition(function(){locOff(0);if(end)end();},function(e){locOff(e.code===1);if(end)end();},{enableHighAccuracy:true,timeout:20000,maximumAge:60000});
+}
+$('cats').addEventListener('click',function(e){if(!lAsk&&e.target.closest&&e.target.closest('button')){lAsk=1;askLoc();}});
 function withTime(p,ms){return Promise.race([p,new Promise(function(r,j){setTimeout(function(){j(new Error('time'));},ms);})]);}
 function locate(){
   var run=++gRun;gBusy=true;geo=null;gaddr='';$('locBtn').classList.add('hidden');$('phMsg').textContent='Getting location… / लोकेशन ली जा रही है…';progress();
-  return getGeo().then(function(r){
+  return shown().then(getGeo).then(function(r){
     if(run!==gRun)return;
     if(!Array.isArray(r)){
       gBusy=false;stamp();progress();
-      $('phMsg').textContent=(r==='deny'?'Location is blocked. The visit cannot be submitted without it. Tap the icon to the left of the web address, open Permissions, allow Location, then press the button below. / लोकेशन बंद है, इसके बिना सबमिट नहीं होगा। ऊपर वेब पते के बाईं ओर के निशान को दबाएँ, Permissions में Location को Allow करें, फिर नीचे का बटन दबाएँ।':'Location was not found. The visit cannot be submitted without it. Turn on GPS, stand near a window or outside and press the button below. / लोकेशन नहीं मिली, इसके बिना सबमिट नहीं होगा। GPS चालू करें, खिड़की के पास या बाहर जाकर नीचे का बटन दबाएँ।');
+      $('phMsg').textContent=r==='deny'?denyT():'Location was not found. The visit cannot be submitted without it. Turn on GPS, stand near a window or outside and press the button below. / लोकेशन नहीं मिली, इसके बिना सबमिट नहीं होगा। GPS चालू करें, खिड़की के पास या बाहर जाकर नीचे का बटन दबाएँ।';if(r==='deny')locOff(1);
       $('locBtn').classList.remove('hidden');return;
     }
-    geo=r;stamp();
+    geo=r;locOff(0);stamp();
     return withTime(fetch(MOR+'?action=address&lat='+r[0].toFixed(6)+'&lng='+r[1].toFixed(6)).then(function(x){return x.json();}),12000).then(function(j){if(run===gRun&&j.ok)gaddr=j.address.replace(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3},?\s*/,'');}).catch(function(){}).then(function(){
       if(run!==gRun)return;gBusy=false;$('phMsg').textContent='';return stamp();
     });
