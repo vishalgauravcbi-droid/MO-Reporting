@@ -944,7 +944,7 @@ function showMap(r){
   if(on)$('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapQuery(v,r?r[2]:'',$('cac').value));else $('mapBtn').removeAttribute('href');
 }
 /* ---------- nearby leads and places: within 3 km of the selected place ---------- */
-var NKM=3,GEO={},LEADS={},NB=null,nRun=0;
+var NKM=3,GEO={},LEADS={},NB=null,nRun=0,AT=null; /* AT = exact position of the selected place, for the distance in the Sheet */
 function loadGeo(c){if(!GEO[c])GEO[c]=fetch('data/geo-'+slug(c)+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(e){delete GEO[c];throw e;});return GEO[c];}
 function kms(a,b){var p=Math.PI/180,x=(b[0]-a[0])*p,y=(b[1]-a[1])*p*Math.cos((a[0]+b[0])/2*p);return 6371*Math.sqrt(x*x+y*y);}
 function pt(v){return v?[v[0]/1e4,v[1]/1e4,v[2]]:null;}
@@ -968,7 +968,7 @@ function myLeads(c,m){
     return Object.keys(last).map(function(q){return last[q];}).filter(function(l){return dIso(l.f)>=todayISO()&&!/^Not interested/.test(l.r||'');});
   });
 }
-function nearHide(){nRun++;NB=null;$('nb').classList.add('hidden');$('nbB').classList.add('hidden');$('nbT').setAttribute('aria-expanded','false');$('nbT').classList.remove('open');$('nbB').textContent='';}
+function nearHide(){nRun++;NB=null;AT=null;$('nb').classList.add('hidden');$('nbB').classList.add('hidden');$('nbT').setAttribute('aria-expanded','false');$('nbT').classList.remove('open');$('nbB').textContent='';}
 function nearCount(t){$('nbN').textContent=t;}
 function findNear(org,name){
   var run=nRun,c=$('cac').value,m=$('mo').value,z=$('zone').value,who=moName();
@@ -976,7 +976,7 @@ function findNear(org,name){
     if(run!==nRun)return;
     var d=q[0],g=q[1],L=[],P=[],seen={},pos=function(k,n){if(k==='ARPAN')return pt(g.p[n]);for(var i=0;i<d.length;i++)if(d[i][0]===k&&d[i][1]===n)return pt(g.r[i]);return null;};
     q[2].forEach(function(l){var p=pos(l.k,l.n)||l.g;if(!p||(l.k===cat&&same(l.n,name)))return;var km=kms(org,p);if(km<=NKM){L.push({k:l.k,n:l.n,a:l.a,d:km,f:l.f,v:l.v,r:l.r,p:l.p});seen[l.k+'|'+l.n]=1;}});
-    d.forEach(function(r,i){var p=g.r.length===d.length?pt(g.r[i]):null;if(!p||seen[r[0]+'|'+r[1]]||(r[4]&&m!==OTHER_MO&&r[4]!==m)||(r[0]===cat&&r[1]===name))return;var km=kms(org,p);if(km<=NKM)P.push({k:r[0],n:r[1],a:r[2],d:km,z:p[2]});});
+    d.forEach(function(r,i){var p=g.r.length===d.length?pt(g.r[i]):null;if(!p||seen[r[0]+'|'+r[1]]||(r[4]&&m!==OTHER_MO&&r[4]!==m)||(r[0]===cat&&r[1]===name))return;var km=kms(org,p);if(km<=NKM)P.push({k:r[0],n:r[1],a:r[2],d:km,z:p[2]===1});});
     var T0=T[z][c],mine=m===OTHER_MO||!T0.mos[m].length?T0.places:T0.mos[m].map(function(i){return T0.places[i];});
     mine.forEach(function(n){var p=pt(g.p[n]);if(!p||(cat==='ARPAN'&&n===name))return;var km=kms(org,p);if(km<=NKM)P.push({k:'ARPAN',n:n,a:'',d:km});});
     var by=function(a,b){return a.d-b.d;};L.sort(by);P.sort(by);NB={L:L,P:P,name:name,f:'',n:10};drawNear();
@@ -1010,10 +1010,12 @@ function showNear(r){
     var p=cat==='ARPAN'?pt(g.p[v]):null;
     return p?p:cat==='ARPAN'?null:load(c).then(function(d){for(var i=0;i<d.length;i++)if(d[i][0]===cat&&d[i][1]===v&&g.r.length===d.length)return pt(g.r[i]);return null;});
   }).then(function(p){
-    if(p||run!==nRun)return p;
-    return withTime(fetch(MOR+'?action=place&q='+encodeURIComponent(mapQuery(v,r?r[2]:'',c))).then(function(x){return x.json();}),12000).then(function(j){return j.ok?[j.lat,j.lng]:null;}).catch(function(){return null;});
+    if(run!==nRun||p&&!p[2])return p;
+    var ask=withTime(fetch(MOR+'?action=place&q='+encodeURIComponent(mapQuery(v,r?r[2]:'',c))).then(function(x){return x.json();}),12000).then(function(j){return j.ok?[j.lat,j.lng,j.z]:null;}).catch(function(){return null;});
+    if(!p)return ask;
+    ask.then(function(q){if(run===nRun&&q&&!q[2]&&kms(p,q)<=6)AT=[q[0],q[1]];});return p; /* the list opens at once; the exact spot is looked up behind it */
   }).then(function(p){
-    if(run!==nRun)return;if(p)return findNear(p,v);
+    if(run!==nRun)return;AT=p&&!p[2]?[p[0],p[1]]:null;if(p)return findNear(p,v);
     nearCount('Tap to search around you / अपने आसपास खोजने के लिए दबाएँ');
     var B=$('nbB');B.appendChild(el('p','nbe','The exact position of this place is not known. When you reach there, press the button to see what is within 3 km of you. / इस जगह की सही लोकेशन नहीं मिली। वहाँ पहुँचकर बटन दबाएँ।'));
     var b=el('button','nbmore','Use my location / मेरी लोकेशन से खोजें');b.type='button';B.appendChild(b);
@@ -1233,7 +1235,7 @@ function b64(b){return new Promise(function(ok,no){var r=new FileReader();r.onlo
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function dmy(v){return v?v.split('-').reverse().join('.'):'';}
 function payload(ph){
-  var o={id:SID,test:!LIVE,cat:cat,vdate:$('vdate').value,zone:$('zone').value,cac:$('cac').value,mo:moName(),moOther:$('mo').value===OTHER_MO,name:placeName(),geo:geo,gaddr:gaddr,photo:ph};
+  var o={id:SID,test:!LIVE,cat:cat,vdate:$('vdate').value,zone:$('zone').value,cac:$('cac').value,mo:moName(),moOther:$('mo').value===OTHER_MO,name:placeName(),geo:geo,at:AT,gaddr:gaddr,photo:ph};
   var P=cat==='ARPAN'?'a7_':'r7_';o.int=getF(P+'0');o.intBy=getF(P+'1');
   if(cat==='ARPAN'){if(!LIVE)o.x={qr:val('q1'),online:val('q2'),agreed:val('q9'),conv:val('q10'),acdate:val('q10')==='Yes'?dmy($('acdate').value):'',outcome:$('outcome').value.trim()};return o;}
   var cl=closed();o.nameOther=cat==='Other'||$('place').value===OTHER_PLACE;o.addr=address();o.status='';o.outcome=$('outcome').value.trim();
