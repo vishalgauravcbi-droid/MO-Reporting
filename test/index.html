@@ -459,6 +459,14 @@ footer{margin-top:30px;font-size:12.500px;color:var(--mute)}
 .nbmore{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:16px;font:inherit;font-size:14px;font-weight:700;color:var(--navy);background:#EEF4FC;cursor:pointer}
 .nbe{margin:8px 0 4px;font-size:14px;color:#4A5872}
 
+/* amount that looks like rupees, not lakhs */
+.bigw{margin-top:10px;padding:12px;border-radius:16px;background:#FFF6DF;border:1px solid #F0D48A}
+.bigw p{margin:0 0 10px;font-size:15px;line-height:1.45;color:#5A4300;font-weight:600}
+.bigw button{display:block;width:100%;min-height:48px;padding:10px 12px;border-radius:14px;border:0;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.bw1{background:var(--navy);color:#fff}
+.bw2{margin-top:8px;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px #C9D6EA}
+.bigw button:focus-visible{outline:3px solid #9DB3D3;outline-offset:2px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -804,6 +812,9 @@ function slug(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-
 var OX=/^(Other|Co-operative|NBFC)/;
 function picked(w){return w._f.t==='sel'?[w.querySelector('select').value]:[].map.call(w.querySelectorAll('input:checked'),function(r){return r.value;});}
 function oxOn(w){return !!w._x&&picked(w).some(function(v){return OX.test(v);});}
+/* amounts are in Rs lakhs: from Rs 10 crore up the officer is asked once, since a figure in rupees is the usual mistake */
+var BIG=1000;
+function isLakh(f){return f.t==='num'&&/lakh/i.test((f.l||'')+(f.ph||''));}
 /* one answer field; returns its element. Values are read back by getF(id) */
 function field(id,f){
   var w=el('div','fld');w.id='w_'+id;w._f=f;
@@ -834,6 +845,17 @@ function field(id,f){
     if(f.ac)n.inputMode='numeric';
     n.maxLength=f.t==='tel'?10:f.ac?18:200;if(f.ph)n.placeholder=f.ph;n.setAttribute('aria-label',f.l||f.ph||'Answer');
     w.appendChild(n);
+    if(isLakh(f)){
+      var wb=el('div','bigw hidden'),wt=el('p'),b1=el('button','bw1'),b2=el('button','bw2','Correct as written / सही है');b1.type=b2.type='button';wb.setAttribute('role','alert');wb.appendChild(wt);wb.appendChild(b1);wb.appendChild(b2);w.appendChild(wb);
+      w._big=function(){
+        var v=n.value.trim(),on=+v>=BIG&&isFinite(+v)&&w._sure!==v;wb.classList.toggle('hidden',!on);if(!on)return false;
+        var k=+(+v/1e5).toFixed(5);wt.textContent='This means Rs '+(+v).toLocaleString('en-IN')+' lakh, that is Rs '+(+v/100).toLocaleString('en-IN')+' crore. Is it correct? / इसका मतलब है '+(+v/100).toLocaleString('en-IN')+' करोड़ रुपये। क्या यह सही है?';
+        b1.textContent='No, change to '+k+' lakh (Rs '+(+v).toLocaleString('en-IN')+') / '+k+' लाख करें';b1._k=k;return true;
+      };
+      b1.addEventListener('click',function(){n.value=b1._k;n.classList.remove('bad');w._big();progress();});
+      b2.addEventListener('click',function(){w._sure=n.value.trim();n.classList.remove('bad');w._big();progress();});
+      n.addEventListener('input',function(){w._big();});
+    }
   }
   if(f.o&&f.o.some(function(v){return OX.test(v);})){
     var x=el('input','other hidden');x.type='text';x.id=id+'_x';x.maxLength=45;x.placeholder=f.o===BANKS?'Write the name of the bank / बैंक का नाम लिखें':'Please write the name / नाम लिखें';x.setAttribute('aria-label',x.placeholder);
@@ -850,9 +872,10 @@ function getF(id){
 }
 function okF(id){
   var f=$('w_'+id)._f,v=getF(id);
+  if($('w_'+id)._big&&$('w_'+id)._big())return false;
   if(!v)return !!f.opt;
   if(oxOn($('w_'+id))&&!$(id+'_x').value.trim())return false;
-  if(f.t==='num')return isFinite(+v)&&+v>=0&&(/lakh/i.test((f.l||'')+f.ph)||+v%1===0);
+  if(f.t==='num')return isFinite(+v)&&+v>=0&&(isLakh(f)||+v%1===0);
   if(f.t==='tel')return /^[6-9]\d{9}$/.test(v);
   if(f.ac)return /^\d{9,18}$/.test(v.replace(/\s/g,''));
   if(f.t==='date')return f.fut?v>=todayISO():v<=todayISO()&&v>='2000-01-01';
@@ -1219,7 +1242,7 @@ $('frm').addEventListener('submit',function(e){
   var m=missing();
   if(m.length){
     m.forEach(function(id){if(id.slice(0,2)==='f:')markF(id.slice(2));else $(id).classList.add(/^qq/.test(id)?'bad-q':id==='cats'||id==='qrsbBox'?'bad-t':id==='camBtn'?'bad-c':'bad');});
-    $('err').textContent=m.length===1&&m[0]==='locBtn'?(gBusy?'Please wait, location is being taken. / कृपया रुकें, लोकेशन ली जा रही है।':'Please press the Get Location button below the photo. / फोटो के नीचे Get Location बटन दबाएँ।'):m.length===1&&m[0]==='camBtn'?'Please capture the photo of the visit. / कृपया विज़िट की फोटो लें।':'Please fill all required fields marked *. / कृपया * वाले सभी विवरण भरें।';
+    $('err').textContent=m.length===1&&m[0]==='locBtn'?(gBusy?'Please wait, location is being taken. / कृपया रुकें, लोकेशन ली जा रही है।':'Please press the Get Location button below the photo. / फोटो के नीचे Get Location बटन दबाएँ।'):m.every(function(i){return i.slice(0,2)==='f:'&&$('w_'+i.slice(2))._big&&$('w_'+i.slice(2))._big();})?'Please check the amount, it should be in Rs Lakhs. / कृपया राशि जाँचें, रुपये लाख में भरनी है।':m.length===1&&m[0]==='camBtn'?'Please capture the photo of the visit. / कृपया विज़िट की फोटो लें।':'Please fill all required fields marked *. / कृपया * वाले सभी विवरण भरें।';
     var f=m[0].slice(0,2)==='f:'?$('w_'+m[0].slice(2)):$(m[0]);f.scrollIntoView({behavior:'smooth',block:'center'});return;
   }
   $('err').textContent='';
