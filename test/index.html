@@ -1104,7 +1104,7 @@ function missing(){
   if(cat==='Builders'&&!closed()&&!(+getF('c3_0')>0)&&!(+getF('c3_1')>0)&&!(+getF('c3_2')>0)&&m.indexOf('f:c3_0')<0){var ix=m.findIndex(function(v){return /^f:(c[4-8]|r)/.test(v);});m.splice(ix<0?m.length:ix,0,'f:c3_0');}
   if(closed())need('outcome',$('outcome').value.trim());
   need('camBtn',outBlob);
-  if(outBlob)need('locBtn',geo||gTry>=2);
+  if(outBlob)need('locBtn',geo);
   if(gBusy&&m.indexOf('locBtn')<0)m.push('locBtn');
   return m;
 }
@@ -1118,11 +1118,13 @@ function progress(){
 }
 
 /* photo: camera, shrink to 800 px, strip with place, address, lat-long, time */
-var geo=null,gaddr='',gTry=0,gBusy=false,gRun=0;
+var geo=null,gaddr='',gBusy=false,gRun=0;
 function getGeo(){
   return new Promise(function(done){
     if(!navigator.geolocation)return done('no');
-    var best=null,end=false,w,fin=function(e){if(end)return;end=true;clearTimeout(t);try{navigator.geolocation.clearWatch(w);}catch(x){}done(best||e||'no');};
+    var best=null,end=false,w,fin=function(e){if(end)return;end=true;clearTimeout(t);try{navigator.geolocation.clearWatch(w);}catch(x){}if(best||e==='deny')return done(best||e);
+      /* GPS gave nothing: one more try through the mobile network or Wi-Fi */
+      var t2=setTimeout(function(){done('time');},12000);navigator.geolocation.getCurrentPosition(function(p){clearTimeout(t2);done([p.coords.latitude,p.coords.longitude,p.coords.accuracy]);},function(x){clearTimeout(t2);done(x.code===1?'deny':'no');},{enableHighAccuracy:false,timeout:10000,maximumAge:0});};
     var t=setTimeout(function(){fin('time');},15000);
     w=navigator.geolocation.watchPosition(function(p){
       if(!best||p.coords.accuracy<best[2])best=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];
@@ -1136,8 +1138,8 @@ function locate(){
   return getGeo().then(function(r){
     if(run!==gRun)return;
     if(!Array.isArray(r)){
-      gTry++;gBusy=false;stamp();progress();
-      $('phMsg').textContent=(r==='deny'?'Location is blocked. Allow location for this page in the browser settings, then press the button below. / लोकेशन बंद है। ब्राउज़र सेटिंग में Allow करें और नीचे का बटन दबाएँ।':'Location was not found. Turn on GPS and press the button below. / लोकेशन नहीं मिली। GPS चालू करें और नीचे का बटन दबाएँ।')+(gTry>=2?' You can also submit without it. / इसके बिना भी सबमिट कर सकते हैं।':'');
+      gBusy=false;stamp();progress();
+      $('phMsg').textContent=(r==='deny'?'Location is blocked. The visit cannot be submitted without it. Tap the icon to the left of the web address, open Permissions, allow Location, then press the button below. / लोकेशन बंद है, इसके बिना सबमिट नहीं होगा। ऊपर वेब पते के बाईं ओर के निशान को दबाएँ, Permissions में Location को Allow करें, फिर नीचे का बटन दबाएँ।':'Location was not found. The visit cannot be submitted without it. Turn on GPS, stand near a window or outside and press the button below. / लोकेशन नहीं मिली, इसके बिना सबमिट नहीं होगा। GPS चालू करें, खिड़की के पास या बाहर जाकर नीचे का बटन दबाएँ।');
       $('locBtn').classList.remove('hidden');return;
     }
     geo=r;stamp();
@@ -1156,7 +1158,7 @@ $('cam').addEventListener('change',function(){
     c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
     var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
     shot={c:c,at:new Date(),orig:size};
-    gTry=0;stamp();locate();
+    stamp();locate();
   };
   img.onerror=function(){URL.revokeObjectURL(u);$('phMsg').textContent='This photo could not be opened. Please take it again. / फोटो नहीं खुली, दोबारा लें।';};
   img.src=u;
@@ -1210,7 +1212,7 @@ function stamp(){
   }
   next();
 }
-function clearPhoto(){job++;gRun++;gBusy=false;gTry=0;gaddr='';shot=null;outBlob=null;geo=null;$('locBtn').classList.add('hidden');if(photo)URL.revokeObjectURL(photo);photo=null;$('pv').classList.add('hidden');$('pvI').removeAttribute('src');$('camT').textContent='Click to Capture Image';$('camS').textContent='फोटो लेने के लिए दबाएँ';$('phMsg').textContent='';$('camBtn').classList.remove('bad-c');}
+function clearPhoto(){job++;gRun++;gBusy=false;gaddr='';shot=null;outBlob=null;geo=null;$('locBtn').classList.add('hidden');if(photo)URL.revokeObjectURL(photo);photo=null;$('pv').classList.add('hidden');$('pvI').removeAttribute('src');$('camT').textContent='Click to Capture Image';$('camS').textContent='फोटो लेने के लिए दबाएँ';$('phMsg').textContent='';$('camBtn').classList.remove('bad-c');}
 
 $('frm').addEventListener('submit',function(e){
   e.preventDefault();
