@@ -206,7 +206,7 @@ function buildQs(){
       '<div class="qh">'+q[1]+'</div>'+
       '<div class="yn"><label><input type="radio" name="q'+n+'" value="Yes">Yes / हाँ</label>'+
       '<label><input type="radio" name="q'+n+'" value="No">No / नहीं</label></div>'+
-      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acno">Account No / खाता संख्या <span class="req">*</span></label><input type="text" id="acno" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Account number / खाता संख्या"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"><label class="f" style="margin-top:12px">Has the QR Code / Sound Box been delivered? / क्या QR कोड / साउंड बॉक्स दे दिया गया है? <span class="req">*</span></label><div class="yn" id="qrsbBox"><label><input type="radio" name="qrsb" value="Yes">Yes / हाँ</label><label><input type="radio" name="qrsb" value="No">No / नहीं</label></div></div>':'')+
+      (n===10?'<div class="conv hidden" id="convBox"><label class="f" for="acdate">Date of A/c Open / खाता खुलने की तारीख <span class="req">*</span></label><input type="date" id="acdate"><label class="f" style="margin-top:12px">Has the QR Code / Sound Box been delivered? / क्या QR कोड / साउंड बॉक्स दे दिया गया है? <span class="req">*</span></label><div class="yn" id="qrsbBox"><label><input type="radio" name="qrsb" value="Yes">Yes / हाँ</label><label><input type="radio" name="qrsb" value="No">No / नहीं</label></div></div>':'')+
       (n===4?'<div class="na-note">Not applicable, as the trust has no bank account. / लागू नहीं, क्योंकि ट्रस्ट का कोई बैंक खाता नहीं है।</div>':'');
     box.appendChild(d);
   });
@@ -219,7 +219,7 @@ function buildQs(){
     if(e.target.name==='q10'){
       var cb=$('convBox');
       if(e.target.value==='Yes'){cb.classList.remove('hidden');var td=new Date(),z=function(x){return (x<10?'0':'')+x;};$('acdate').max=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());$('acdate').min='2000-01-01';}
-      else{cb.classList.add('hidden');$('acno').value='';$('acdate').value='';$('acno').classList.remove('bad');$('acdate').classList.remove('bad');clearQrsb();}
+      else{cb.classList.add('hidden');$('acdate').value='';$('acdate').classList.remove('bad');clearQrsb();}
     }
     if(e.target.name==='q3'){
       var q4=$('qq4');
@@ -271,13 +271,12 @@ $('frm').addEventListener('submit',function(e){
   if(!vok){$('vdate').classList.add('bad');bad.unshift($('vdate'));}
   f.acno='';f.acdate='';f.qrsb='';
   if(f.q10==='Yes'){
-    var an=$('acno').value.replace(/\s+/g,''),ad=$('acdate').value,td=new Date(),z=function(x){return (x<10?'0':'')+x;},today=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());
-    if(!/^\d{9,18}$/.test(an)){$('acno').classList.add('bad');bad.push($('acno'));}
+    var ad=$('acdate').value,td=new Date(),z=function(x){return (x<10?'0':'')+x;},today=td.getFullYear()+'-'+z(td.getMonth()+1)+'-'+z(td.getDate());
     var okd=/^\d{4}-\d{2}-\d{2}$/.test(ad);
     if(okd){var p=ad.split('-'),dd=new Date(+p[0],+p[1]-1,+p[2]);okd=dd.getFullYear()===+p[0]&&dd.getMonth()===+p[1]-1&&dd.getDate()===+p[2]&&ad<=today&&+p[0]>=2000;}
     if(!okd){$('acdate').classList.add('bad');bad.push($('acdate'));}
     f.qrsb=val('qrsb');if(!f.qrsb){$('qrsbBox').classList.add('bad-t');bad.push($('qrsbBox'));}
-    f.acno=an;f.acdate=ad;
+    f.acdate=ad;
   }
   if(bad.length){
     $('err').textContent='Please fill all required fields marked *. / कृपया * वाले सभी विवरण भरें।';
@@ -299,7 +298,7 @@ $('again').addEventListener('click',function(){
   // keep Zone, CAC and name; clear place, answers and outcome
   var rs=document.querySelectorAll('#qs input[type=radio]');for(var k=0;k<rs.length;k++){rs[k].checked=false;rs[k].parentNode.className='';}
   $('qq4').classList.remove('na');
-  $('convBox').classList.add('hidden');$('acno').value='';$('acdate').value='';clearQrsb();setVdate();$('vdate').classList.remove('bad');
+  $('convBox').classList.add('hidden');$('acdate').value='';clearQrsb();setVdate();$('vdate').classList.remove('bad');
   $('place').value='';$('placeOther').value='';$('placeOther').classList.add('hidden');$('outcome').value='';
   $('btn').disabled=false;$('btn').textContent='Submit Visit Report / सबमिट करें';
   $('done').classList.add('hidden');$('frm').classList.remove('hidden');$('prog').classList.remove('hidden');progress();window.scrollTo(0,0);
@@ -307,7 +306,7 @@ $('again').addEventListener('click',function(){
 
 buildQs();
 setVdate();
-['acno','acdate','vdate'].forEach(function(id){['input','change'].forEach(function(ev){$(id).addEventListener(ev,function(){this.classList.remove('bad');});});});
+['acdate','vdate'].forEach(function(id){['input','change'].forEach(function(ev){$(id).addEventListener(ev,function(){this.classList.remove('bad');});});});
 T=MAPPING;
 opts($('zone'),'Select Zone',sortA(Object.keys(T)));
 $('loading').classList.add('hidden');$('frm').classList.remove('hidden');progress();
